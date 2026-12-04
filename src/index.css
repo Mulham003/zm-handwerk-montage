@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 96%;
+    --foreground: 27 16% 14%;
+    --card: 40 36% 99%;
+    --card-foreground: 27 16% 14%;
+    --popover: 40 36% 99%;
+    --popover-foreground: 27 16% 14%;
+    --primary: 45 64% 47%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 35 45% 61%;
+    --secondary-foreground: 27 16% 14%;
+    --muted: 38 28% 90%;
+    --muted-foreground: 30 12% 42%;
+    --accent: 35 45% 61%;
+    --accent-foreground: 27 16% 14%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 40 33% 98%;
+    --border: 35 28% 84%;
+    --input: 35 28% 84%;
+    --ring: 45 64% 47%;
+    --chart-1: 45 64% 47%;
+    --chart-2: 35 45% 61%;
+    --chart-3: 27 16% 40%;
+    --chart-4: 40 33% 96%;
+    --chart-5: 30 25% 70%;
+    --radius: 0.5rem;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 40 33% 96%;
+    --sidebar-foreground: 27 16% 14%;
+    --sidebar-primary: 45 64% 47%;
+    --sidebar-primary-foreground: 40 33% 98%;
+    --sidebar-accent: 35 45% 61%;
+    --sidebar-accent-foreground: 27 16% 14%;
+    --sidebar-border: 35 28% 84%;
+    --sidebar-ring: 45 64% 47%;
+  }
+
+  .dark {
+    --background: 27 16% 10%;
+    --foreground: 40 33% 96%;
+    --card: 27 16% 13%;
+    --card-foreground: 40 33% 96%;
+    --popover: 27 16% 13%;
+    --popover-foreground: 40 33% 96%;
+    --primary: 45 64% 52%;
+    --primary-foreground: 27 16% 12%;
+    --secondary: 35 35% 48%;
+    --secondary-foreground: 40 33% 96%;
+    --muted: 27 12% 22%;
+    --muted-foreground: 38 20% 72%;
+    --accent: 35 35% 48%;
+    --accent-foreground: 40 33% 96%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 33% 98%;
+    --border: 27 12% 24%;
+    --input: 27 12% 24%;
+    --ring: 45 64% 52%;
+    --sidebar-background: 27 16% 12%;
+    --sidebar-foreground: 40 33% 96%;
+    --sidebar-primary: 45 64% 52%;
+    --sidebar-primary-foreground: 27 16% 12%;
+    --sidebar-accent: 35 35% 48%;
+    --sidebar-accent-foreground: 40 33% 96%;
+    --sidebar-border: 27 12% 24%;
+    --sidebar-ring: 45 64% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- عربي-Ansicht (Weltkugel im Admin) ---------- */
+/* Bearbeitungs-Stifte ausblenden, damit keine deutschen Inhalte überschrieben werden */
+html[data-zm-lang="ar"] .zm-edit-pencil {
+  display: none !important;
+}
+
+/* Admin-Werkzeuge (Steuerleiste, Super-Assistent, Werkzeug-Dialoge) bleiben Deutsch/LtoR */
+html[data-zm-lang="ar"] [data-zm-ltr] {
+  direction: ltr;
+}
+
+/* Werkzeug-Dialoge (Termine/Bewertungen/Teilen/Passwort) liegen als Portale außerhalb
+   der Vorschau – Richtung für sie explizit links-bündig halten. */
+html[data-zm-lang="ar"] [role="dialog"],
+html[data-zm-lang="ar"] [role="alertdialog"],
+html[data-zm-lang="ar"] [data-radix-popper-content-wrapper] {
+  direction: ltr;
+}
