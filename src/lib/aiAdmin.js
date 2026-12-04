@@ -620,7 +620,7 @@ function undoLast(ctx, lang) {
 
 /* ---------- Fragen ---------- */
 
-const SITE_URL = "https://zm-handwerk-montage.github.io/";
+const SITE_URL = "https://zm-handwerk-und-montage.github.io/";
 
 /** Erkennt App-/Installations-/PWA-Fragen (de + ar), bevor sie unbekannt durchfallen. */
 function isAppQuestion(t, tb) {
@@ -643,12 +643,12 @@ function appInstallReply(lang) {
         "📲 موقع ZM تعمل كتطبيق حقيقي (PWA) – يُثبَّت من المتصفح مباشرة، من غير متجر وتحميل:",
         "",
         "**أندرويد (Chrome):**",
-        "1. افتح هذا الرابط في كروم:\n   https://zm-handwerk-montage.github.io/",
+        "1. افتح هذا الرابط في كروم:\n   https://zm-handwerk-und-montage.github.io/",
         "2. قائمة ⋮ أعلى اليمين",
         "3. «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»",
         "",
         "**آيفون (Safari):**",
-        "1. افتح هذا الرابط في سفاري:\n   https://zm-handwerk-montage.github.io/",
+        "1. افتح هذا الرابط في سفاري:\n   https://zm-handwerk-und-montage.github.io/",
         "2. أيقونة المشاركة ⬆️ بالأسفل في المنتصف",
         "3. «إضافة إلى الشاشة الرئيسية»",
         "",
@@ -666,12 +666,12 @@ function appInstallReply(lang) {
       "📲 Die ZM-Website ist eine echte App (PWA) – herunterladen geht direkt aus dem Browser, ganz ohne Store:",
       "",
       "**Android (Chrome):**",
-      "1. Diesen Link in Chrome öffnen:\n   https://zm-handwerk-montage.github.io/",
+      "1. Diesen Link in Chrome öffnen:\n   https://zm-handwerk-und-montage.github.io/",
       "2. Oben rechts ⋮ (drei Punkte)",
       "3. »Zum Startbildschirm hinzufügen« (bzw. »App installieren«)",
       "",
       "**iPhone (Safari):**",
-      "1. Diesen Link in Safari öffnen:\n   https://zm-handwerk-montage.github.io/",
+      "1. Diesen Link in Safari öffnen:\n   https://zm-handwerk-und-montage.github.io/",
       "2. Unten mittig Teilen ⬆️",
       "3. »Zum Home-Bildschirm«",
       "",

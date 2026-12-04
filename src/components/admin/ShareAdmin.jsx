@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 // Funktioniert komplett im Browser: Web-Share (Handy), WhatsApp/E-Mail-Deeplinks,
 // Copy-Fallback am PC. Keine Kontaktdaten werden gelesen oder gespeichert.
 
-const SITE_URL = "https://zm-handwerk-montage.github.io/";
+const SITE_URL = "https://zm-handwerk-und-montage.github.io/";
 
 const DEFAULTS = {
   de: [

@@ -18,7 +18,7 @@ const TOKEN_KEY = "zmhw_git_token";
 const REPO_KEY = "zmhw_git_repo";
 const VERSION_KEY = "zmhw_site_version";
 const HISTORY_KEY = "zmhw_site_history";
-const DEFAULT_REPO = "zm-handwerk-montage/zm-handwerk-montage.github.io";
+const DEFAULT_REPO = "zm-handwerk-montage/zm-handwerk-und-montage.github.io";
 const BRANCH = "main";
 const API = "https://api.github.com";
 
