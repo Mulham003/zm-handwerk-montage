@@ -32,8 +32,10 @@ backup-*.zip
 .vite
 base44/.app.jsonc
 
-# Flyer: aus den Quellen erzeugte HTML-Vorlagen (nur PDF/JPG/PNG werden versioniert)
-Flyer_offiziell/quellen/*.html
+# Flyer: aus den Quellen erzeugte Zwischendateien (nur PDF/JPG werden versioniert)
+Flyer_offiziell/*.html
+Flyer_offiziell/*.png
+Flyer_offiziell/quellen/_*.mjs
 
 # Lokale Sicherungen (ZIP-Backups, Altlasten)
 Sicherungen/

@@ -1,14 +1,11 @@
-# Erzeugt alle Flyer-Dateien aus den HTML-Vorlagen.
+# Erzeugt die Flyer-Dateien aus flyer-bild.html / flyer-druck.html
 #
-#   npm run flyer                      (aus Website_offiziell)
 #   powershell -ExecutionPolicy Bypass -File make-flyer.ps1
 #
-# Ergebnis in ..\ (Ordner Flyer_offiziell):
-#   Flyer_ZM_A5.pdf             2 Seiten A5, ohne Beschnitt  -> Copyshop / A5-Drucker
-#   Flyer_ZM_A5_Druckerei.pdf   2 Seiten 154x216 mm, 3 mm Beschnitt + Schneidemarken
-#   Flyer_ZM_A4_Druckbogen.pdf  2 Seiten A4, je 1 A5 + Schneidemarken -> Heimdrucker
-#   Flyer_ZM_Vorderseite.jpg    Vorderseite 1750x2481 px (~300 dpi)
-#   Flyer_ZM_Rueckseite.jpg     Rückseite 1750x2481 px (~300 dpi)
+# Ergebnis (Ordner ..\ = Flyer_offiziell):
+#   Flyer_ZM_148x148.pdf   Druckvorlage, 148 x 148 mm, 1 Seite (Vektor-Text)
+#   Flyer_ZM.jpg           2508 x 2508 px (~430 dpi) - zum Teilen/WhatsApp
+#   Flyer_ZM.png           gleiches Bild als PNG
 #
 # Voraussetzung: Microsoft Edge oder Google Chrome.
 
@@ -24,9 +21,9 @@ $edge = @(
 
 if (-not $edge) { throw "Weder Edge noch Chrome gefunden." }
 
-$src = (Resolve-Path $PSScriptRoot).Path.Replace('\', '/')
-$out = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path.Replace('\', '/')
-$profile = Join-Path $env:TEMP "zm-flyer-chrome-profile"
+$src = (Resolve-Path $PSScriptRoot).Path
+$out = (Resolve-Path (Join-Path $src "..")).Path
+$profile = Join-Path $env:TEMP "zm-flyer-profile"
 
 function Invoke-Chrome {
   param([string[]]$Argumente)
@@ -35,75 +32,59 @@ function Invoke-Chrome {
   $ErrorActionPreference = "Stop"
 }
 
-& node "$src/build-flyer.mjs"
+& node (Join-Path $src "build-flyer.mjs")
 
-# ---------------------------------------------------------------- PDFs
-$pdfJobs = @(
-  @{ html = "flyer-a5";       pdf = "Flyer_ZM_A5" },
-  @{ html = "flyer-a5-druck"; pdf = "Flyer_ZM_A5_Druckerei" },
-  @{ html = "flyer-a4";       pdf = "Flyer_ZM_A4_Druckbogen" }
+# ------------------------------------------------------------------ PDF
+$pdf = Join-Path $out "Flyer_ZM_148x148.pdf"
+if (Test-Path $pdf) { Remove-Item $pdf -Force }
+
+Invoke-Chrome @(
+  "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+  "--no-first-run", "--no-default-browser-check", "--disable-extensions",
+  "--user-data-dir=$profile", "--virtual-time-budget=20000",
+  "--print-to-pdf=$pdf", "file:///$($src.Replace('\','/'))/../flyer-druck.html"
 )
 
-foreach ($j in $pdfJobs) {
-  $pdf = "$out/$($j.pdf).pdf"
-  if (Test-Path $pdf) { Remove-Item $pdf -Force }
-
-  Invoke-Chrome @(
-    "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-    "--no-first-run", "--no-default-browser-check", "--disable-extensions",
-    "--user-data-dir=$profile", "--virtual-time-budget=20000",
-    "--print-to-pdf=$pdf", "file:///$src/$($j.html).html"
-  )
-
-  if (Test-Path $pdf) {
-    Write-Host ("{0,-30} {1,8} KB" -f "$($j.pdf).pdf", [math]::Round((Get-Item $pdf).Length / 1KB, 1))
-  } else {
-    Write-Host ("FEHLT: {0}" -f "$($j.pdf).pdf") -ForegroundColor Red
-  }
+if (Test-Path $pdf) {
+  Write-Host ("{0,-24} {1,8} KB" -f "Flyer_ZM_148x148.pdf", [math]::Round((Get-Item $pdf).Length / 1KB, 1))
+} else {
+  Write-Host "FEHLT: Flyer_ZM_148x148.pdf" -ForegroundColor Red
 }
 
-# ---------------------------------------------------------------- Bilder (300 dpi)
-$bildJobs = @(
-  @{ html = "bild-front"; name = "Flyer_ZM_Vorderseite" },
-  @{ html = "bild-back";  name = "Flyer_ZM_Rueckseite" }
+# ------------------------------------------------------------------ Bilder
+$png = Join-Path $out "Flyer_ZM.png"
+$jpg = Join-Path $out "Flyer_ZM.jpg"
+foreach ($f in @($png, $jpg)) { if (Test-Path $f) { Remove-Item $f -Force } }
+
+Invoke-Chrome @(
+  "--headless=new", "--disable-gpu", "--hide-scrollbars",
+  "--no-first-run", "--no-default-browser-check", "--disable-extensions",
+  "--user-data-dir=$profile",
+  "--force-device-scale-factor=2",
+  "--window-size=1254,1254",
+  "--virtual-time-budget=20000",
+  "--screenshot=$png", "file:///$($src.Replace('\','/'))/../flyer-bild.html"
 )
 
-$jpgCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() |
-  Where-Object { $_.MimeType -eq "image/jpeg" } | Select-Object -First 1
-
-foreach ($b in $bildJobs) {
-  $png = "$out/$($b.name).png"
-  $jpg = "$out/$($b.name).jpg"
-  if (Test-Path $png) { Remove-Item $png -Force }
-  if (Test-Path $jpg) { Remove-Item $jpg -Force }
-
-  Invoke-Chrome @(
-    "--headless=new", "--disable-gpu", "--hide-scrollbars",
-    "--no-first-run", "--no-default-browser-check", "--disable-extensions",
-    "--user-data-dir=$profile",
-    "--force-device-scale-factor=3.125",
-    "--window-size=560,794",
-    "--virtual-time-budget=20000",
-    "--screenshot=$png", "file:///$src/$($b.html).html"
-  )
-
-  if (-not (Test-Path $png)) { Write-Host "FEHLT: $png" -ForegroundColor Red; continue }
-
-  $img = [System.Drawing.Image]::FromFile($png)
-  $bmp = New-Object System.Drawing.Bitmap($img.Width, $img.Height, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+if (Test-Path $png) {
+  $bild = [System.Drawing.Image]::FromFile($png)
+  $bmp = New-Object System.Drawing.Bitmap($bild.Width, $bild.Height, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
   $g = [System.Drawing.Graphics]::FromImage($bmp)
-  $g.Clear([System.Drawing.Color]::FromArgb(247, 243, 234))
-  $g.DrawImage($img, 0, 0, $img.Width, $img.Height)
+  $g.Clear([System.Drawing.Color]::White)
+  $g.DrawImage($bild, 0, 0, $bild.Width, $bild.Height)
   $g.Dispose()
 
+  $codec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() |
+    Where-Object { $_.MimeType -eq "image/jpeg" } | Select-Object -First 1
   $ep = New-Object System.Drawing.Imaging.EncoderParameters(1)
-  $ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter(
-    [System.Drawing.Imaging.Encoder]::Quality, [long]92)
-  $bmp.Save($jpg, $jpgCodec, $ep)
+  $ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, [long]94)
+  $bmp.Save($jpg, $codec, $ep)
 
   $w = $bmp.Width; $h = $bmp.Height
-  $bmp.Dispose(); $img.Dispose()
+  $bmp.Dispose(); $bild.Dispose()
 
-  Write-Host ("{0,-30} {1}x{2} px  {3} KB" -f "$($b.name).jpg", $w, $h,
+  Write-Host ("{0,-24} {1}x{2} px  {3} KB" -f "Flyer_ZM.jpg", $w, $h,
     [math]::Round((Get-Item $jpg).Length / 1KB, 1))
+} else {
+  Write-Host "FEHLT: Flyer_ZM.png" -ForegroundColor Red
 }
