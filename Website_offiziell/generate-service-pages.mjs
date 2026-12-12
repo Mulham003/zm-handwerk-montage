@@ -4,18 +4,18 @@ import { join } from "node:path";
 const BASE = "https://zm-handwerk-und-montage.de";
 const PHONE = "+49 176 49622096";
 const PHONE_HREF = "tel:+4917649622096";
-const EMAIL = "zm.handwerk.montage.berlin@gmail.com";
-const ADDRESS = "Märkische Zeile, 13439 Berlin-Reinickendorf";
+const EMAIL = "zakariamaat67@gmail.com";
+const ADDRESS = "Märkische Zeile, 13439 Berlin";
 const LOGO = `${BASE}/logo.jpg`;
 
 const services = [
   {
-    slug: "montage-moebelaufbau-berlin-reinickendorf",
+    slug: "montage-moebelaufbau-berlin",
     name: "Montage & Möbelaufbau",
     short: "Montage",
     price: "ab 70 €/h",
     priceSpec: { price: "70", unitText: "Stunde" },
-    description: "Professionelle Montage von Möbeln, Regalen, Schränken und Küchen in Berlin-Reinickendorf. Schnell, sauber und zum fairen Festpreis oder Stundensatz.",
+    description: "Professionelle Montage von Möbeln, Regalen, Schränken und Küchen in Berlin. Schnell, sauber und zum fairen Festpreis oder Stundensatz.",
     features: [
       "Möbelmontage aller Marken (IKEA, Höffner, Porta, individuelle Schreinerarbeiten)",
       "Küchenmontage inkl. Anschluss von Spüle, Herd, Geschirrspüler",
@@ -24,20 +24,20 @@ const services = [
       "Transport & Entsorgung von Verpackungsmaterial auf Wunsch"
     ],
     faq: [
-      { q: "Was kostet Möbelmontage in Berlin-Reinickendorf?", a: "Ab 70 €/Stunde. Für größere Aufträge (z. B. komplette Küchen) machen wir gerne ein Festpreis-Angebot nach Besichtigung oder Fotos." },
+      { q: "Was kostet Möbelmontage in Berlin?", a: "Ab 70 €/Stunde. Für größere Aufträge (z. B. komplette Küchen) machen wir gerne ein Festpreis-Angebot nach Besichtigung oder Fotos." },
       { q: "Müssen wir das Werkzeug stellen?", a: "Nein, wir bringen komplettes Profi-Werkzeug mit. Sie müssen nichts vorbereiten." },
       { q: "Bauen Sie auch IKEA-Möbel auf?", a: "Ja, wir montieren alle gängigen Möbelmarken – IKEA, Höffner, Porta, Roller, Home24, aber auch Massivholzmöbel und Maßanfertigungen." },
       { q: "Entsorgen Sie das Verpackungsmaterial?", a: "Auf Wunsch nehmen wir Kartons, Folien und Styropor mit und entsorgen sie fachgerecht." }
     ],
-    keywords: "Montage Berlin Reinickendorf, Möbelmontage Berlin, Möbelaufbau Reinickendorf, Küchenmontage Berlin, Schrankmontage"
+    keywords: "Montage Berlin, Möbelmontage Berlin, Möbelaufbau Berlin, Küchenmontage Berlin, Schrankmontage Berlin"
   },
   {
-    slug: "elektro-geraeteservice-berlin-reinickendorf",
+    slug: "elektro-geraeteservice-berlin",
     name: "Elektro & Geräteservice",
     short: "Elektro",
     price: "ab 85 €/h",
     priceSpec: { price: "85", unitText: "Stunde" },
-    description: "Elektro-Kleinreparaturen, Geräteanschlüsse, Steckdosen, Schalter, Lampen und Fehlerfindung in Berlin-Reinickendorf. Sicher, VDE-konform, fair kalkuliert.",
+    description: "Elektro-Kleinreparaturen, Geräteanschlüsse, Steckdosen, Schalter, Lampen und Fehlerfindung in Berlin. Sicher, VDE-konform, fair kalkuliert.",
     features: [
       "Anschließen von Herd, Backofen, Geschirrspüler, Dunstabzugshaube",
       "Steckdosen & Schalter tauschen, neue legen, USB-Steckdosen nachrüsten",
@@ -47,19 +47,19 @@ const services = [
     ],
     faq: [
       { q: "Darf ich Steckdosen selbst tauschen?", a: "In Deutschland dürfen nur elektrotechnisch unterwiesene Personen an spannungsführenden Teilen arbeiten. Aus Haftungs- und Versicherungsgründen empfehlen wir: Fachmann beauftragen." },
-      { q: "Was kostet der Herdanschluss in Reinickendorf?", a: "Ab 85 €/Stunde. Ein Standard-Herdanschluss dauert ca. 30–60 Min. → ca. 45–85 €. Festpreis nach kurzer Absprache möglich." },
+      { q: "Was kostet der Herdanschluss in Berlin?", a: "Ab 85 €/Stunde. Ein Standard-Herdanschluss dauert ca. 30–60 Min. → ca. 45–85 €. Festpreis nach kurzer Absprache möglich." },
       { q: "Machen Sie auch E-Check / DGUV V3?", a: "Ja, wir prüfen ortsfeste und ortsveränderliche elektrische Geräte nach DGUV V3 für Gewerbe & Vermieter." },
       { q: "Reparieren Sie auch Waschmaschinen / Geschirrspüler?", a: "Ja, bei vielen gängigen Fehlern (Pumpe, Heizung, Elektronik, Türverriegelung) lohnt sich die Reparatur gegenüber Neukauf." }
     ],
-    keywords: "Elektriker Berlin Reinickendorf, Elektroinstallation Berlin, Herdanschluss Reinickendorf, Steckdose tauschen, Lampenmontage Berlin"
+    keywords: "Elektriker Berlin, Elektroinstallation Berlin, Herdanschluss Berlin, Steckdose tauschen Berlin, Lampenmontage Berlin"
   },
   {
-    slug: "hausmeisterservice-kleinreparaturen-berlin-reinickendorf",
+    slug: "hausmeisterservice-kleinreparaturen-berlin",
     name: "Hausmeister & Kleinreparaturen",
     short: "Hausmeister",
     price: "ab 60 €/h",
     priceSpec: { price: "60", unitText: "Stunde" },
-    description: "Hausmeisterservice für Wohnanlagen & Gewerbe in Berlin-Reinickendorf: Treppenhausreinigung, Mülltonnendienst, Winterdienst, Kleinreparaturen, Objektbetreuung – zuverlässig & versichert.",
+    description: "Hausmeisterservice für Wohnanlagen & Gewerbe in Berlin: Treppenhausreinigung, Mülltonnendienst, Winterdienst, Kleinreparaturen, Objektbetreuung – zuverlässig & versichert.",
     features: [
       "Regelmäßige Treppenhaus- & Flurreinigung (wöchentlich / 14-tägig)",
       "Mülltonnen rausstellen / reinholen, Müllplatz sauber halten",
@@ -68,20 +68,20 @@ const services = [
       "Objektbegehungen & Protokolle für Eigentümer / Hausverwaltungen"
     ],
     faq: [
-      { q: "Was kostet Hausmeisterservice in Berlin-Reinickendorf?", a: "Ab 60 €/Stunde. Pauschalen für wöchentliche Betreuung (z. B. 2 h/Woche) ab ca. 480 €/Monat. Individuelles Angebot nach Begehung." },
+      { q: "Was kostet Hausmeisterservice in Berlin?", a: "Ab 60 €/Stunde. Pauschalen für wöchentliche Betreuung (z. B. 2 h/Woche) ab ca. 480 €/Monat. Individuelles Angebot nach Begehung." },
       { q: "Übernehmen Sie auch den Winterdienst?", a: "Ja, wir räumen und streuen Gehwege, Hofzufahrten und Hauseingänge termingerecht nach Berliner Streupflicht." },
       { q: "Arbeiten Sie auch für Hausverwaltungen?", a: "Ja, wir betreuen mehrere Wohnanlagen für Berliner Hausverwaltungen – mit monatlichen Begehungsprotokollen und fester Ansprechperson." },
       { q: "Was fällt unter Kleinreparaturen?", a: "Alles bis ca. 2 Std.: Armaturen tauschen, Türen einstellen, Silikon erneuern, Leuchtmittel, kleine Fliesenreparaturen, Möbel justieren." }
     ],
-    keywords: "Hausmeisterservice Berlin Reinickendorf, Hausmeister Reinickendorf, Winterdienst Berlin, Treppenhausreinigung, Kleinreparaturen Berlin"
+    keywords: "Hausmeisterservice Berlin, Hausmeister Berlin, Winterdienst Berlin, Treppenhausreinigung Berlin, Kleinreparaturen Berlin"
   },
   {
-    slug: "kuechenmontage-berlin-reinickendorf",
+    slug: "kuechenmontage-berlin",
     name: "Küchenmontage",
     short: "Küchen",
     price: "ab 200 €/lfm",
     priceSpec: { price: "200", unitText: "laufender Meter" },
-    description: "Komplette Küchenmontage in Berlin-Reinickendorf: Aufbau, Ausrichtung, Anschlüsse (Wasser, Strom, Ablauf), Arbeitsplatten, Nischenverkleidung, Geräteeinbau – alles aus einer Hand.",
+    description: "Komplette Küchenmontage in Berlin: Aufbau, Ausrichtung, Anschlüsse (Wasser, Strom, Ablauf), Arbeitsplatten, Nischenverkleidung, Geräteeinbau – alles aus einer Hand.",
     features: [
       "Aufbau aller Korpusse, Schübe, Türen, Auszüge, Apothekerschränke",
       "Arbeitsplatten zuschneiden & montieren (Laminat, Stein, Kompakt, Massivholz)",
@@ -90,20 +90,20 @@ const services = [
       "Entsorgung alter Küche & Verpackung auf Wunsch"
     ],
     faq: [
-      { q: "Was kostet Küchenmontage pro Laufmeter in Reinickendorf?", a: "Ab 200 €/lfm (nur Aufbau). Mit Anschlüssen, Arbeitsplatte, Nische, Geräten: ca. 350–550 €/lfm. Festpreis nach Aufmaß oder Fotos." },
+      { q: "Was kostet Küchenmontage pro Laufmeter in Berlin?", a: "Ab 200 €/lfm (nur Aufbau). Mit Anschlüssen, Arbeitsplatte, Nische, Geräten: ca. 350–550 €/lfm. Festpreis nach Aufmaß oder Fotos." },
       { q: "Müssen Wasser/Strom schon liegen?", a: "Idealerweise ja. Falls Versetzungen nötig sind, koordinieren wir den Installateur / Elektriker (kostenpflichtig, aber aus einer Hand)." },
       { q: "Bauen Sie auch IKEA-Küchen (METOD/ENHET) auf?", a: "Ja, wir kennen alle IKEA-Systeme inkl. Innenauszüge, Beleuchtung, Schubladendämpfung. Auch Nischenpaneele & Arbeitsplatten-Zuschnitt." },
       { q: "Entsorgen Sie die alte Küche?", a: "Ja, auf Wunsch demontieren & entsorgen wir die Altküche inkl. Elektrogeräte (nach ElektroG)." }
     ],
-    keywords: "Küchenmontage Berlin Reinickendorf, Küche aufbauen Berlin, Küchenmonteur Reinickendorf, IKEA Küche montieren, Arbeitsplatte zuschneiden"
+    keywords: "Küchenmontage Berlin, Küche aufbauen Berlin, Küchenmonteur Berlin, IKEA Küche montieren Berlin, Arbeitsplatte zuschneiden Berlin"
   },
   {
-    slug: "sanitaerarbeiten-berlin-reinickendorf",
+    slug: "sanitaerarbeiten-berlin",
     name: "Sanitärarbeiten",
     short: "Sanitär",
     price: "ab 80 €/h",
     priceSpec: { price: "80", unitText: "Stunde" },
-    description: "Sanitär-Kleinreparaturen & Installationen in Berlin-Reinickendorf: Armaturen, WC, Spülkasten, Siphon, Dichtungen, Waschbecken, Dusche, Rohrverstopfungen – schnell & sauber.",
+    description: "Sanitär-Kleinreparaturen & Installationen in Berlin: Armaturen, WC, Spülkasten, Siphon, Dichtungen, Waschbecken, Dusche, Rohrverstopfungen – schnell & sauber.",
     features: [
       "Armaturen tauschen (Waschtisch, Spüle, Badewanne, Dusche)",
       "WC & Spülkasten reparieren / tauschen (Spülung läuft nicht, undicht)",
@@ -112,20 +112,20 @@ const services = [
       "Waschbecken, Bidets, Duschwannen montieren & anschließen"
     ],
     faq: [
-      { q: "Was kostet Armaturentausch in Berlin-Reinickendorf?", a: "Ab 80 €/Stunde + Material. Standard-Waschtischarmatur ca. 45–90 € Arbeitszeit. Festpreis nach Foto möglich." },
+      { q: "Was kostet Armaturentausch in Berlin?", a: "Ab 80 €/Stunde + Material. Standard-Waschtischarmatur ca. 45–90 € Arbeitszeit. Festpreis nach Foto möglich." },
       { q: "Beseitigen Sie auch Rohrverstopfungen?", a: "Ja, bei Verstopfungen im Siphon, Ablaufrohr oder Grundleitung (bis DN 50) mit Spirale / Hochdruck. Tieferliegende Kanäle → Partnerbetrieb." },
       { q: "Tauschen Sie auch Spülkästen (Geberit, Grohe, etc.)?", a: "Ja, wir tauschen Unterputz- und Aufputz-Spülkästen gängiger Marken. Meist in 1–2 Std. erledigt." },
       { q: "Machen Sie auch Badsanierung?", a: "Kleinere Sanierungen (Armaturen, Accessoires, Silikon, Fliesenausbesserung) ja. Komplettbadsanierung → wir koordinieren Fliesenleger, Elektriker, Trockenbauer." }
     ],
-    keywords: "Sanitär Berlin Reinickendorf, Klempner Reinickendorf, Armatur tauschen Berlin, WC reparieren, Rohrverstopfung beseitigen"
+    keywords: "Sanitär Berlin, Klempner Berlin, Armatur tauschen Berlin, WC reparieren Berlin, Rohrverstopfung beseitigen Berlin"
   },
   {
-    slug: "fenster-tueren-montage-berlin-reinickendorf",
+    slug: "fenster-tueren-montage-berlin",
     name: "Fenster & Türen",
     short: "Fenster/Türen",
     price: "ab 120 €/Stk.",
     priceSpec: { price: "120", unitText: "Stück" },
-    description: "Fenster- & Türmontage in Berlin-Reinickendorf: Neue Fenster einbauen, Türen setzen, Einstellung, Dichtung, Beschläge, Rollläden – fachgerecht nach RAL.",
+    description: "Fenster- & Türmontage in Berlin: Neue Fenster einbauen, Türen setzen, Einstellung, Dichtung, Beschläge, Rollläden – fachgerecht nach RAL.",
     features: [
       "Fenster einbauen (Kunststoff, Holz, Alu, Holz-Alu) nach RAL-Montage",
       "Innentüren & Wohnungseingangstüren setzen (Zarge, Blatt, Drücker, Schloss)",
@@ -134,12 +134,12 @@ const services = [
       "Fliegengitter, Insektenschutz, Katzensicherungen nachrüsten"
     ],
     faq: [
-      { q: "Was kostet Fenstermontage in Reinickendorf?", a: "Ab 120 €/Fenster (Standardgröße, Einbau in Altbestand). Große Hebeschiebetüren, Festverglasungen → individuelles Angebot." },
+      { q: "Was kostet Fenstermontage in Berlin?", a: "Ab 120 €/Fenster (Standardgröße, Einbau in Altbestand). Große Hebeschiebetüren, Festverglasungen → individuelles Angebot." },
       { q: "Bauen Sie auch Innentüren ein?", a: "Ja, Zargen setzen, Türblatt hängen, Drücker/ Schloss montieren, justieren. Auch Schiebetüren, Glastüren, Brandschutztüren." },
       { q: "Machen Sie auch RAL-Montage (EnEV / GEG)?", a: "Ja, wir montieren nach RAL-Gütezeichen: Dämmung, Dichtung, Befestigung protokolliert – wichtig für Förderung & Energieausweis." },
       { q: "Reparieren Sie auch Rollläden / Jalousien?", a: "Ja, Gurt tauschen, Motor nachrüsten, Lamellen tauschen, Kästen dämmen. Bei Totalschaden → Neuanlage." }
     ],
-    keywords: "Fenstermontage Berlin Reinickendorf, Fenster einbauen Berlin, Türen montieren Reinickendorf, Innentüren einbauen, RAL-Montage Berlin"
+    keywords: "Fenstermontage Berlin, Fenster einbauen Berlin, Türen montieren Berlin, Innentüren einbauen Berlin, RAL-Montage Berlin"
   }
 ];
 
@@ -149,7 +149,7 @@ function renderPage(svc) {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${url}#service`,
-    name: `${svc.name} – ZM Handwerk & Montage Berlin-Reinickendorf`,
+    name: `${svc.name} – ZM Handwerk & Montage Berlin`,
     description: svc.description,
     provider: {
       "@type": "HomeAndConstructionBusiness",
@@ -166,8 +166,7 @@ function renderPage(svc) {
         addressCountry: "DE"
       },
       areaServed: [
-        { "@type": "City", "name": "Berlin" },
-        { "@type": "AdministrativeArea", "name": "Berlin-Reinickendorf" }
+        { "@type": "City", "name": "Berlin" }
       ]
     },
     offers: {
@@ -180,8 +179,7 @@ function renderPage(svc) {
       availability: "https://schema.org/InStock"
     },
     areaServed: [
-      { "@type": "City", "name": "Berlin" },
-      { "@type": "AdministrativeArea", "name": "Berlin-Reinickendorf" }
+      { "@type": "City", "name": "Berlin" }
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -210,22 +208,22 @@ function renderPage(svc) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="${svc.description} ${svc.price}. Jetzt Termin buchen: ${PHONE}" />
-  <meta name="keywords" content="${svc.keywords}, ZM Handwerk, Handwerker Berlin Reinickendorf" />
+  <meta name="keywords" content="${svc.keywords}, ZM Handwerk, Handwerker Berlin" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="geo.region" content="DE-BE" />
-  <meta name="geo.placename" content="Berlin-Reinickendorf" />
+  <meta name="geo.placename" content="Berlin" />
   <link rel="canonical" href="${url}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:title" content="${svc.name} Berlin-Reinickendorf | ZM Handwerk & Montage" />
+  <meta property="og:title" content="${svc.name} Berlin | ZM Handwerk & Montage" />
   <meta property="og:description" content="${svc.description} ${svc.price}. Anfahrt kostenlos. Jetzt anfragen!" />
   <meta property="og:image" content="${LOGO}" />
   <meta property="og:site_name" content="ZM Handwerk & Montage" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="${svc.name} Berlin-Reinickendorf | ZM Handwerk & Montage" />
+  <meta name="twitter:title" content="${svc.name} Berlin | ZM Handwerk & Montage" />
   <meta name="twitter:description" content="${svc.description} ${svc.price}." />
   <meta name="twitter:image" content="${LOGO}" />
-  <title>${svc.name} Berlin-Reinickendorf | ZM Handwerk & Montage</title>
+  <title>${svc.name} Berlin | ZM Handwerk & Montage</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -249,7 +247,7 @@ function renderPage(svc) {
   </header>
   <main>
     <section>
-      <h1>${svc.name} in Berlin-Reinickendorf</h1>
+      <h1>${svc.name} in Berlin</h1>
       <p class="lead">${svc.description}</p>
       <div class="price-box">
         <div class="amount">${svc.priceSpec.price}</div>
@@ -283,7 +281,7 @@ function renderPage(svc) {
 </html>`;
 }
 
-const outDir = join("Website_offiziell", "public", "services");
+const outDir = join("public", "services");
 mkdirSync(outDir, { recursive: true });
 
 const urls = [];
@@ -296,7 +294,7 @@ for (const svc of services) {
 }
 
 // Sitemap aktualisieren
-const sitemapPath = join("Website_offiziell", "public", "sitemap.xml");
+const sitemapPath = join("public", "sitemap.xml");
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>

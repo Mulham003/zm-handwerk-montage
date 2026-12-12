@@ -31,6 +31,7 @@ export function getIcon(name) {
 }
 
 // Service-Karten auf der Startseite. "hourly" ist der Rechenansatz je Bereich.
+// seoSlug: Verweis auf die statische SEO-Landingpage unter /services/*.html
 export const SERVICES = [
   {
     name: "Montage & Möbelaufbau",
@@ -39,7 +40,8 @@ export const SERVICES = [
     price_from: `${RATES.montage} €/h`,
     price_note: "je Monteur, Mindestbuchung 1 h",
     hourly: RATES.montage,
-    order: 1
+    order: 1,
+    seoSlug: "montage-moebelaufbau-berlin"
   },
   {
     name: "Hausmeister-Service",
@@ -48,7 +50,8 @@ export const SERVICES = [
     price_from: `${RATES.hausmeister} €/h`,
     price_note: "nach Aufwand",
     hourly: RATES.hausmeister,
-    order: 2
+    order: 2,
+    seoSlug: "hausmeisterservice-kleinreparaturen-berlin"
   },
   {
     name: "Elektro & Geräteservice",
@@ -57,7 +60,8 @@ export const SERVICES = [
     price_from: `${RATES.elektro} €/h`,
     price_note: "Geräteanschlüsse ab 80 €",
     hourly: RATES.elektro,
-    order: 3
+    order: 3,
+    seoSlug: "elektro-geraeteservice-berlin"
   },
   {
     name: "Küchen- & Arbeitsplattenmontage",
@@ -66,7 +70,8 @@ export const SERVICES = [
     price_from: "200 €/lfm",
     price_note: "alle Küchen · Anfahrt kostenlos",
     hourly: RATES.montage,
-    order: 4
+    order: 4,
+    seoSlug: "kuechenmontage-berlin"
   },
   {
     name: "Maler- & Spachtelarbeiten",
@@ -76,6 +81,7 @@ export const SERVICES = [
     price_note: "inkl. Raufaser-Montage, Material extra",
     hourly: 60,
     order: 5
+    // keine eigene SEO-Seite vorhanden
   },
   {
     name: "Zäune & Bodenrückbau",
@@ -85,6 +91,7 @@ export const SERVICES = [
     price_note: "Montage 70 €/h",
     hourly: RATES.montage,
     order: 6
+    // keine eigene SEO-Seite vorhanden
   },
   {
     name: "Alarm- & Sicherheitstechnik",
@@ -94,5 +101,16 @@ export const SERVICES = [
     price_note: "Material & Komponenten extra",
     hourly: RATES.sicherheit,
     order: 7
+    // keine eigene SEO-Seite vorhanden
   }
+];
+
+// Alle 6 SEO-Landingpages (für Footer/Navbar-Links)
+export const SEO_SERVICE_PAGES = [
+  { name: "Montage & Möbelaufbau", slug: "montage-moebelaufbau-berlin" },
+  { name: "Elektro & Geräteservice", slug: "elektro-geraeteservice-berlin" },
+  { name: "Hausmeister & Kleinreparaturen", slug: "hausmeisterservice-kleinreparaturen-berlin" },
+  { name: "Küchenmontage", slug: "kuechenmontage-berlin" },
+  { name: "Sanitärarbeiten", slug: "sanitaerarbeiten-berlin" },
+  { name: "Fenster & Türen", slug: "fenster-tueren-montage-berlin" }
 ];

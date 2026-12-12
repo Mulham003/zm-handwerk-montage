@@ -1,7 +1,8 @@
-import { Phone, Mail, MapPin, Hammer } from "lucide-react";
+import { Phone, Mail, MapPin, Hammer, Wrench, Zap, Home, UtensilsCrossed, Droplet, DoorOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { phoneHref } from "@/lib/siteDefaults";
+import { SEO_SERVICE_PAGES } from "@/lib/services";
 import EditableSection from "@/components/site/EditableSection";
 
 const FOOTER_FIELDS = [
@@ -11,6 +12,19 @@ const FOOTER_FIELDS = [
   { key: "email", label: "E-Mail" },
   { key: "location", label: "Standort" }
 ];
+
+const SERVICE_ICONS = {
+  "montage-moebelaufbau-berlin": Hammer,
+  "elektro-geraeteservice-berlin": Zap,
+  "hausmeisterservice-kleinreparaturen-berlin": Home,
+  "kuechenmontage-berlin": UtensilsCrossed,
+  "sanitaerarbeiten-berlin": Droplet,
+  "fenster-tueren-montage-berlin": DoorOpen
+};
+
+function serviceSeoUrl(slug) {
+  return `/services/${slug}.html`;
+}
 
 export default function SiteFooter() {
   const { content, save } = useSiteContent();
@@ -25,8 +39,8 @@ export default function SiteFooter() {
     >
       <footer id="kontakt" className="bg-foreground text-background">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <div className="grid gap-10 md:grid-cols-2">
-            <div>
+          <div className="grid gap-10 md:grid-cols-4">
+            <div className="md:col-span-2">
               <h3 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
                 {taglineLines.map((l, i) => (
                   <span key={i}>
@@ -58,6 +72,26 @@ export default function SiteFooter() {
               <p className="inline-flex items-center gap-3 text-background/90">
                 <Hammer className="h-5 w-5 text-primary" /> ZM – Handwerk & Montage
               </p>
+            </div>
+
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">Service-Seiten</p>
+              <nav className="grid gap-2 mt-2">
+                {SEO_SERVICE_PAGES.map((page) => {
+                  const Icon = SERVICE_ICONS[page.slug] || Wrench;
+                  return (
+                    <a
+                      key={page.slug}
+                      href={serviceSeoUrl(page.slug)}
+                      className="inline-flex items-center gap-2 text-sm text-background/80 transition-colors hover:text-primary"
+                      title={page.name}
+                    >
+                      <Icon className="h-4 w-4 text-primary" />
+                      {page.name}
+                    </a>
+                  );
+                })}
+              </nav>
             </div>
           </div>
 

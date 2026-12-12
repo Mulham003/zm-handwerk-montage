@@ -97,7 +97,7 @@ async function createGuide() {
   y -= 20;
   writeText('Version 1.0 - Dezember 2026', { size: 11, color: rgb(0.5, 0.5, 0.5) });
   writeText('Kostenlos erstellt fuer: ZM Handwerk & Montage, Berlin-Reinickendorf', { size: 11, color: rgb(0.5, 0.5, 0.5) });
-  writeText('Telefon: +49 176 49622096 - E-Mail: zm.handwerk.montage.berlin@gmail.com', { size: 11, color: rgb(0.5, 0.5, 0.5) });
+  writeText('Telefon: +49 176 49622096 - E-Mail: zakariamaat67@gmail.com', { size: 11, color: rgb(0.5, 0.5, 0.5) });
 
   page = addPage();
 
@@ -259,7 +259,7 @@ async function createGuide() {
 
   y -= 20;
   writeText('--- Ende der Anleitung ---', { font: fontBold, size: 12, color: rgb(0.5, 0.5, 0.5) });
-  writeText('Bei Fragen: +49 176 49622096 - zm.handwerk.montage.berlin@gmail.com', { size: 10, color: rgb(0.6, 0.6, 0.6) });
+  writeText('Bei Fragen: +49 176 49622096 - zakariamaat67@gmail.com', { size: 10, color: rgb(0.6, 0.6, 0.6) });
 
   // Save
   const pdfBytes = await pdfDoc.save();

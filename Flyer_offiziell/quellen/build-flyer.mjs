@@ -14,7 +14,7 @@ const QR = `data:image/png;base64,${b64("qr-neu.png")}`;
 
 const KONTAKT = {
   tel: "+49 176 49622096",
-  mail: "zm.handwerk.montage.berlin@gmail.com",
+  mail: "zakariamaat67@gmail.com",
   web: "www.zm-handwerk-und-montage.de",
   ort: "Berlin"
 };

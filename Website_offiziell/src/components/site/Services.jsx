@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { useServices } from "@/hooks/useServices";
 import { getIcon } from "@/lib/services";
 import { Image } from "@/components/ui/image";
@@ -12,6 +12,10 @@ const SERVICE_FIELDS = [
   { key: "hourly", label: "Stundensatz (€)", type: "number" },
   { key: "icon_image", label: "Eigenes Icon", type: "image" }
 ];
+
+function serviceSeoUrl(slug) {
+  return `/services/${slug}.html`;
+}
 
 export default function Services() {
   const { services, updateService } = useServices();
@@ -31,6 +35,7 @@ export default function Services() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => {
             const Icon = getIcon(s.icon);
+            const hasSeoPage = s.seoSlug;
             return (
               <EditableSection
                 key={s.id || s.name}
@@ -55,9 +60,19 @@ export default function Services() {
                       {s.price_note}{!/h/.test(s.price_from || "") && s.hourly ? ` · ${s.hourly} €/h Lohn` : ""}
                     </p>
                   </div>
-                  <a href="#termin" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:gap-2.5">
-                    Termin anfragen <ArrowRight className="h-4 w-4" />
-                  </a>
+                  {hasSeoPage ? (
+                    <a
+                      href={serviceSeoUrl(s.seoSlug)}
+                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:gap-2.5"
+                      title={`Zur Detailseite: ${s.name}`}
+                    >
+                      Mehr erfahren <ExternalLink className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <a href="#termin" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors group-hover:gap-2.5">
+                      Termin anfragen <ArrowRight className="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
               </EditableSection>
             );
