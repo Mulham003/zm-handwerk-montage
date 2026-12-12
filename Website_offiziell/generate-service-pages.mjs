@@ -140,6 +140,50 @@ const services = [
       { q: "Reparieren Sie auch Rollläden / Jalousien?", a: "Ja, Gurt tauschen, Motor nachrüsten, Lamellen tauschen, Kästen dämmen. Bei Totalschaden → Neuanlage." }
     ],
     keywords: "Fenstermontage Berlin, Fenster einbauen Berlin, Türen montieren Berlin, Innentüren einbauen Berlin, RAL-Montage Berlin"
+  },
+  {
+    slug: "maler-tapezierarbeiten-berlin",
+    name: "Maler- & Tapezierarbeiten",
+    short: "Maler",
+    price: "ab 18 €/m²",
+    priceSpec: { price: "18", unitText: "Quadratmeter" },
+    description: "Maler- & Tapezierarbeiten in Berlin: Wände & Decken streichen, tapezieren, lackieren, spachteln – sauber, termingerecht, fairer Preis pro m².",
+    features: [
+      "Innenanstrich Wände & Decken (weiß, farbig, Spezialfarben, Latex)",
+      "Tapezieren: Vlies, Papier, Struktur, Fototapeten, Akzentwände",
+      "Lackieren: Türen, Fenster, Zargen, Heizkörper, Treppengeländer",
+      "Spachtelarbeiten, Grundieren, Risssanierung, Schimmelprävention",
+      "Abkleben, Abdecken, saubere Übergabe – besenrein"
+    ],
+    faq: [
+      { q: "Was kostet Streichen pro m² in Berlin?", a: "Ab 18 €/m² (einfacher Anstrich weiß). Mehrere Anstriche, Farben, Spezialbeschichtungen → individuell. Festpreis nach Besichtigung/Fotos." },
+      { q: "Tapezieren Sie auch Vlies- und Fototapeten?", a: "Ja, alle gängigen Tapetenarten: Vlies (einfach, maßhaltig), Papiertapeten, Strukturtapeten, Fototapeten, Akzentwände." },
+      { q: "Machen Sie auch Lackierarbeiten (Türen, Fenster)?", a: "Ja, wir lackieren Türen, Zargen, Fenster, Heizkörper, Geländer – seidenmatt, seidenglänzend, hochglanz, wasser- oder lösemittelbasiert." },
+      { q: "Entfernen Sie alte Tapeten / Farbe?", a: "Ja, wir lösen alte Tapeten, schleifen lose Farbreste, spachteln, grundieren – sauberer Untergrund für neues Ergebnis." }
+    ],
+    keywords: "Maler Berlin, Malerbetrieb Berlin, Tapezierarbeiten Berlin, Wände streichen Berlin, Lackierarbeiten Berlin"
+  },
+  {
+    slug: "zaun-torbau-berlin",
+    name: "Zaun- & Torbau",
+    short: "Zaun/Tor",
+    price: "ab 45 €/lfm",
+    priceSpec: { price: "45", unitText: "laufender Meter" },
+    description: "Zaun- & Torbau in Berlin: Doppelstabmatten, Gabionen, Holzzäune, Tore, Torantriebe – Fundamente, Montage, Einmessung, alles aus einer Hand.",
+    features: [
+      "Doppelstabmattenzaun (6/5/6, 8/6/8) mit Pfosten, Klemmen, Abdeckleisten",
+      "Gabionenzäune: Körbe stellen, befüllen (Basalt, Granit, Kalkstein), verbinden",
+      "Holzzäune: Lattenzaun, Jägerzaun, Schieferzaun, Rhombuszaun, imprägniert",
+      "Tore: Drehtore, Schiebetore, Gartentore, Torantriebe (Sommer, Nice, Hörmann)",
+      "Fundamente bohren/betonieren, Pfosten einbetonieren, Nivellieren, Endmontage"
+    ],
+    faq: [
+      { q: "Was kostet Doppelstabmattenzaun pro Meter in Berlin?", a: "Ab 45 €/lfm (Material + Montage, 6/5/6, Standardhöhe 1,0–2,0 m). Inkl. Fundamente, Pfosten, Klemmen. Tor extra." },
+      { q: "Bauen Sie auch Gabionenzäune?", a: "Ja, wir stellen Gabionenkörbe (verzinkt/alu-zink), befüllen mit Edelsplit (Basalt, Granit, Kalkstein), verbinden spiralförmig oder mit Clips." },
+      { q: "Machen Sie auch Torantriebe (elektrisch)?", a: "Ja, wir montieren Drehtor- und Schiebetorantriebe (Sommer, Nice, Hörmann, FAAC) inkl. Handsender, Lichtschranke, Notentriegelung." },
+      { q: "Kümmern Sie sich um Fundamente & Einmessung?", a: "Ja, wir bohren/betonieren Fundamente, setzen Pfosten lotrecht, richten aus – alles nach Plan oder Aufmaß vor Ort." }
+    ],
+    keywords: "Zaunbau Berlin, Zaun montieren Berlin, Doppelstabmattenzaun Berlin, Gabionenzaun Berlin, Torantrieb Berlin"
   }
 ];
 
@@ -192,6 +236,16 @@ function renderPage(svc) {
     }
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", "position": 1, "name": "Startseite", "item": BASE },
+      { "@type": "ListItem", "position": 2, "name": "Leistungen", "item": `${BASE}/#leistungen` },
+      { "@type": "ListItem", "position": 3, "name": svc.name, "item": url }
+    ]
+  };
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -228,6 +282,7 @@ function renderPage(svc) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">${JSON.stringify(jsonLd, null, 2)}</script>
+  <script type="application/ld+json">${JSON.stringify(breadcrumbJsonLd, null, 2)}</script>
   <script type="application/ld+json">${JSON.stringify(faqJsonLd, null, 2)}</script>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}:root{--bg:#faf9f7;--fg:#1a1a1a;--muted:#6b6b6b;--primary:#c9a44c;--primary-dark:#b8933a;--card:#fff;--border:#e8e4dc;--radius:12px}@media(prefers-color-scheme:dark){:root{--bg:#121110;--fg:#f5f5f5;--muted:#a8a8a8;--primary:#d4b85c;--primary-dark:#c9a44c;--card:#1c1b19;--border:#2a2825}}body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}.nav{max-width:1100px;margin:0 auto;padding:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.25rem;color:var(--fg);text-decoration:none}.logo span{color:var(--primary)}nav a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;margin-left:1.5rem;transition:color .2s}nav a:hover,nav a:focus{color:var(--primary)}.cta-btn{background:var(--primary);color:#121110;padding:.6rem 1.2rem;border-radius:999px;font-weight:600;font-size:.875rem;text-decoration:none;transition:background .2s,transform .2s}.cta-btn:hover{background:var(--primary-dark);transform:scale(1.02)}main{max-width:1100px;margin:0 auto;padding:3rem 1rem}section{margin-bottom:3rem}h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.15;margin-bottom:1rem}h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,3vw,2rem);font-weight:600;margin:2.5rem 0 1rem;color:var(--fg)}p{color:var(--muted);margin-bottom:1rem;max-width:75ch}.lead{font-size:1.125rem;color:var(--fg);font-weight:500}.features{list-style:none;display:grid;gap:.75rem}.features li{display:flex;gap:.75rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;transition:box-shadow .2s,border-color .2s}.features li:hover{box-shadow:0 4px 12px -4px rgba(0,0,0,.1);border-color:var(--primary)}.features svg{flex-shrink:0;color:var(--primary);margin-top:.125rem}.price-box{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#121110;border-radius:var(--radius);padding:2rem;text-align:center;margin:2rem 0}.price-box .amount{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:700}.price-box .unit{font-size:1.125rem;opacity:.8}.faq details{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:.75rem}.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}.faq summary::after{content:'+';font-size:1.25rem;color:var(--primary);transition:transform .2s}.faq details[open] summary::after{transform:rotate(45deg)}.faq .answer{margin-top:1rem;color:var(--muted);line-height:1.7}.contact-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;align-items:center;margin-top:2rem}.contact-bar a{color:var(--fg);text-decoration:none;font-weight:500;display:flex;align-items:center;gap:.5rem}.contact-bar a:hover{color:var(--primary)}.contact-bar svg{color:var(--primary)}footer{background:var(--card);border-top:1px solid var(--border);padding:2rem 1rem;text-align:center;color:var(--muted);font-size:.875rem}@media(min-width:768px){.features{grid-template-columns:repeat(2,1fr)}}

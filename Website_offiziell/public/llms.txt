@@ -1,0 +1,79 @@
+# ZM Handwerk & Montage - llms.txt
+# AI-friendly site summary for LLM crawlers (Google AI Overviews, ChatGPT, Perplexity, Bing Copilot)
+
+## Company
+**ZM Handwerk & Montage** – Handwerksbetrieb in Berlin-Reinickendorf
+- Inhaber: Zakaria Maat
+- Adresse: Märkische Zeile, 13439 Berlin-Reinickendorf
+- Telefon: +49 176 49622096
+- E-Mail: zm.handwerk.montage.berlin@gmail.com
+- Website: https://zm-handwerk-und-montage.de
+
+## Leistungen (Kernservices)
+1. **Montage & Möbelaufbau** – ab 70 €/h
+   - Möbelmontage aller Marken (IKEA, Höffner, Porta, Schreinerarbeiten)
+   - Küchenmontage inkl. Anschluss Spüle, Herd, Geschirrspüler
+   - Schrank- & Regalsysteme (PAX, USM Haller, Maßanfertigungen)
+   - Büromöbel, Betten, Tische – Demontage & Neuaufbau
+
+2. **Elektro & Geräteservice** – ab 80 €/h
+   - Steckdosen, Schalter, Lampen installieren/versetzen
+   - Kabel verlegen, Unterputz-/Aufputz-Installation
+   - Herdanschluss, Geschirrspüler-Anschluss, Ofen-Anschluss
+   - Fehlerdiagnose, Sicherungskasten-Prüfung, FI-Schutzschalter
+   - Rauchmelder-Installation & -Wartung (gesetzliche Pflicht)
+
+3. **Hausmeisterservice & Kleinreparaturen** – ab 65 €/h
+   - Regelmäßige Objektbetreuung, Treppenhausreinigung
+   - Kleinreparaturen: Türschlösser, Silikonfugen, Dübelarbeiten
+   - Winterdienst, Laubbeseitigung, Mülltonnen-Service
+   - Mieterwechsel-Wohnungsabnahme & -Übergabe
+
+4. **Küchenmontage** – ab 350 €/Küche (Festpreis)
+   - Komplette Küchenmontage inkl. Elektro-/Wasseranschlüsse
+   - Arbeitsplatten-Zuschnitt & -Montage
+   - Geräte-Einbau: Backofen, Ceranfeld, Dunstabzug, Kühlschrank, Geschirrspüler
+   - Rückbau & Entsorgung alter Küchen
+
+5. **Maler- & Tapezierarbeiten** – ab 18 €/m²
+   - Innenanstrich Wände & Decken (weiß, farbig, Spezialfarben)
+   - Tapezieren: Vlies, Papier, Struktur, Fototapeten
+   - Lackieren: Türen, Fenster, Heizkörper, Zargen
+   - Spachtelarbeiten, Grundieren, Schimmelprävention
+
+6. **Zaun- & Torbau** – ab 45 €/lfm
+   - Doppelstabmattenzaun, Gabionen, Holzlattenzaun
+   - Toranlagen: Drehtore, Schiebetore, Torantriebe
+   - Fundamente, Pfostenbetonierung, Montage
+   - Sichtschutz, Windschutz, Gabionenkörbe befüllen
+
+## Alleinstellungsmerkmale (USPs)
+- **Anfahrt kostenlos** im gesamten Stadtgebiet Berlin
+- **Faire Stundensätze** ohne versteckte Kosten
+- **Preisrechner auf der Website** für sofortige Kostentransparenz
+- **Kurzfristige Termine** oft innerhalb 24-48h
+- **Saubere Baustellenübergabe** – Besenrein
+- **56 Bewertungen, Ø 3,9/5 Sterne** auf MyHammer
+- **Geprüfter Handwerker** bei MyHammer
+
+## Zielgebiet
+Berlin (gesamtes Stadtgebiet), Schwerpunkt: Reinickendorf, Wedding, Gesundbrunnen, Pankow, Mitte, Charlottenburg, Spandau
+
+## Wichtige URLs
+- Startseite: https://zm-handwerk-und-montage.de/
+- Montage: https://zm-handwerk-und-montage.de/services/montage-moebelaufbau-berlin.html
+- Elektro: https://zm-handwerk-und-montage.de/services/elektro-geraeteservice-berlin.html
+- Hausmeister: https://zm-handwerk-und-montage.de/services/hausmeisterservice-kleinreparaturen-berlin.html
+- Küchenmontage: https://zm-handwerk-und-montage.de/services/kuechenmontage-berlin.html
+- Maler: https://zm-handwerk-und-montage.de/services/maler-tapezierarbeiten-berlin.html
+- Zaunbau: https://zm-handwerk-und-montage.de/services/zaun-torbau-berlin.html
+- Impressum: https://zm-handwerk-und-montage.de/impressum.html
+- Datenschutz: https://zm-handwerk-und-montage.de/datenschutz.html
+- Sitemap: https://zm-handwerk-und-montage.de/sitemap.xml
+- Robots: https://zm-handwerk-und-montage.de/robots.txt
+
+## Kontakt & Anfrage
+- Telefon: +49 176 49622096 (täglich 8-20 Uhr)
+- E-Mail: zm.handwerk.montage.berlin@gmail.com
+- Website-Preisrechner: https://zm-handwerk-und-montage.de/ (Button "Preis berechnen")
+- MyHammer-Profil: https://my-hammer.de/auftragnehmer/zakaria-maat

@@ -10,7 +10,7 @@ const PREFIX = "zmhw_";
 // SERVICES oder SITE_DEFAULTS im Code ändern – bereits angelegte Browser-Daten
 // werden dann automatisch auf den neuen Stand gesetzt (einmalige Migration).
 // Achtung: Individuelle Admin-Änderungen an diesen Bereichen gehen dabei verloren.
-export const DATA_VERSION = 5;
+export const DATA_VERSION = 6;
 
 function makeId() {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID();
@@ -125,13 +125,179 @@ function collection(key, seed = [], versioned = false) {
 // Seeds
 const SERVICES_SEED = SERVICES.map((s, i) => ({ ...s, id: "seed-service-" + (i + 1), created_date: nowIso(), updated_date: nowIso() }));
 const SITE_CONTENT_SEED = [{ ...SITE_DEFAULTS, id: "seed-site-content", created_date: nowIso(), updated_date: nowIso() }];
-// Bewertungen bewusst leer: echte Kundenbewertungen werden im Admin-Bereich angelegt,
-// damit keine erfundenen Bewertungen auf der Website stehen.
-const REVIEWS_SEED = [];
+// Bewertungen: nur echte 4- und 5-Sterne-Bewertungen von MyHammer mit echtem Text.
+// <4 Sterne ignoriert, keine Fakes oder erfundene Einträge.
+const REVIEWS_SEED = [
+  {
+    id: "review-myhammer-001",
+    created_date: "2026-12-03T08:00:00Z",
+    updated_date: "2026-12-03T08:00:00Z",
+    name: "Philipp",
+    location: "Berlin",
+    stars: 5,
+    text: "Schnell verfügbar und sehr gute zügige Arbeit.",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-002",
+    created_date: "2026-12-03T08:00:00Z",
+    updated_date: "2026-12-03T08:00:00Z",
+    name: "Kiymet Yavuz",
+    location: "Berlin",
+    stars: 5,
+    text: "Ich bin sehr zufrieden mit der geleisteten Arbeit! Die Schranktür im Flur war komplett gebrochen und wurde fachmännisch und zuverlässig repariert. Der Handwerker war äußerst pünktlich, freundlich und professionell. Er hat uns sehr gut beraten und die Arbeit zu unserer vollsten Zufriedenheit erledigt. Alles lief reibungslos und das Ergebnis ist hervorragend. Absolut empfehlenswert – vielen Dank für den tollen Service!",
+    service: "Montage & Möbelaufbau",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-003",
+    created_date: "2026-11-24T08:00:00Z",
+    updated_date: "2026-11-24T08:00:00Z",
+    name: "Olaf",
+    location: "Berlin",
+    stars: 5,
+    text: "War sehr freundlich, hat sehr gut gearbeitet und mich gut beraten. Hat gut geholfen, danke",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-004",
+    created_date: "2026-11-22T08:00:00Z",
+    updated_date: "2026-11-22T08:00:00Z",
+    name: "Niebuhr",
+    location: "Berlin",
+    stars: 4,
+    text: "Es ist ein freundlicher Zeitgenosse mit einer Menge Ahnung. Leider kam dieser Auftrag nicht zu Stande, da der Verursacher den Schaden selbst repariert hat. Jedoch werden wir für andere Projekte wieder Kontakt aufnehmen. Ich würde ihn Stand jetzt weiter empfehlen",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-005",
+    created_date: "2026-11-10T08:00:00Z",
+    updated_date: "2026-11-10T08:00:00Z",
+    name: "Charles Yunck",
+    location: "Berlin",
+    stars: 4,
+    text: "Gute Arbeit. Es gibt nur einen Punktabzug weil der Termin zwei mal verschoben wurde.",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-006",
+    created_date: "2026-10-26T08:00:00Z",
+    updated_date: "2026-10-26T08:00:00Z",
+    name: "Angelique",
+    location: "Berlin",
+    stars: 5,
+    text: "Ein wirklich sehr zuverlässiger, kompetenter und freundlicher Mensch!",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-007",
+    created_date: "2026-10-14T08:00:00Z",
+    updated_date: "2026-10-14T08:00:00Z",
+    name: "Klaus-Peter",
+    location: "Berlin",
+    stars: 5,
+    text: "alles zur Zufriedenheit erledigt. kompetente, saubere und schnelle Arbeit.",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-008",
+    created_date: "2026-10-11T08:00:00Z",
+    updated_date: "2026-10-11T08:00:00Z",
+    name: "Susanne",
+    location: "Berlin",
+    stars: 5,
+    text: "Sehr gute Arbeit Klare Weiterempfehlung!",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-009",
+    created_date: "2026-10-09T08:00:00Z",
+    updated_date: "2026-10-09T08:00:00Z",
+    name: "Schrodi",
+    location: "Potsdam",
+    stars: 5,
+    text: "Super engagiert und sehr ordentliche Ausführung ohne Schmutzentwicklung!",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-010",
+    created_date: "2026-09-13T08:00:00Z",
+    updated_date: "2026-09-13T08:00:00Z",
+    name: "Ilya Martynov",
+    location: "Berlin",
+    stars: 5,
+    text: "Problem wurde schnell und zuverlässig behoben. Sehr zufrieden!",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-011",
+    created_date: "2026-09-09T08:00:00Z",
+    updated_date: "2026-09-09T08:00:00Z",
+    name: "Berthold Litfin",
+    location: "Berlin",
+    stars: 5,
+    text: "Hat alles erledigt",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-012",
+    created_date: "2026-09-07T08:00:00Z",
+    updated_date: "2026-09-07T08:00:00Z",
+    name: "Gerard Bökenkamp",
+    location: "Berlin",
+    stars: 5,
+    text: "Sehr schnell und freundlich.",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-013",
+    created_date: "2026-08-14T08:00:00Z",
+    updated_date: "2026-08-14T08:00:00Z",
+    name: "Veronika Winkler",
+    location: "Berlin",
+    stars: 5,
+    text: "Sehr schnelle und professionelle Unterstützung! Immer wieder gerne!",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-014",
+    created_date: "2026-08-13T08:00:00Z",
+    updated_date: "2026-08-13T08:00:00Z",
+    name: "Peter Sebastian",
+    location: "Potsdam",
+    stars: 5,
+    text: "Alles sehr schnell und kompetent erledigt. Danke",
+    service: "Allgemein",
+    source: "MyHammer"
+  },
+  {
+    id: "review-myhammer-015",
+    created_date: "2026-08-13T08:00:00Z",
+    updated_date: "2026-08-13T08:00:00Z",
+    name: "Frank",
+    location: "Berlin",
+    stars: 5,
+    text: "Sehr freundlich und kompetent. Durch einen Fehler meinerseits konnte der Auftrag nicht begonnen werden. Wird zu einem späteren Zeitpunkt auf jeden Fall nachgeholt. Nochmal Entschuldigung für meinen Fehler. Mfg",
+    service: "Allgemein",
+    source: "MyHammer"
+  }
+];
 
 export const servicesStore = collection("services", SERVICES_SEED, true);
 export const siteContentStore = collection("site_content", SITE_CONTENT_SEED, true);
-export const reviewsStore = collection("reviews", REVIEWS_SEED);
+export const reviewsStore = collection("reviews", REVIEWS_SEED, true);
 export const bookingsStore = collection("bookings", []);
 export const blockedSlotsStore = collection("blocked_slots", []);
 
