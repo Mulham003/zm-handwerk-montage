@@ -12,7 +12,7 @@ export const SITE_DEFAULTS = {
   phone: "0176 49622096",
   email: "zakariamaat67@gmail.com",
   location: "Berlin-Reinickendorf, Märkische Zeile",
-  website: "zm-handwerk-montage.de"
+  website: "zm-handwerk-und-montage.de"
 };
 
 export function phoneHref(phone) {

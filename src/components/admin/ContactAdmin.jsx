@@ -112,7 +112,7 @@ export default function ContactAdmin() {
           id="contact-website"
           value={form.website}
           onChange={(e) => set("website", e.target.value)}
-          placeholder="zm-handwerk-montage.de"
+          placeholder="zm-handwerk-und-montage.de"
           className={inputCls}
         />
       </div>
