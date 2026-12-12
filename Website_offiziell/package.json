@@ -9,6 +9,7 @@
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
     "publish": "npm run lint && npm run build && git add -A && git commit -m \"chore: update\" && git push origin main",
+    "flyer": "powershell -ExecutionPolicy Bypass -File ../Flyer_offiziell/quellen/make-flyer.ps1",
     "typecheck": "tsc -p ./jsconfig.json",
     "preview": "vite preview"
   },

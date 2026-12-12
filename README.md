@@ -4,14 +4,39 @@ Website mit Leistungen, Preisliste, lokalem Preisrechner, Terminbuchung und Admi
 **Kein Base44 mehr:** Die App läuft komplett eigenständig – Frontend (Vite + React) und
 Datenhaltung im Browser (localStorage). Kein SDK, kein Backend-Dienst, keine API-Keys.
 
+## Ordnerstruktur
+
+```
+Webseite/
+├─ Website_offiziell/     ← Vite-App (Quellcode, Konfiguration, dist/, node_modules/)
+│  ├─ src/                Quellcode (Seiten, Komponenten, lib/)
+│  ├─ public/             statische Dateien (Logo, robots.txt, sitemap.xml, CNAME)
+│  └─ scripts/            postbuild (404.html usw.)
+├─ Flyer_offiziell/       ← Druckdaten & Upload-Bilder
+│  ├─ Flyer_ZM_A5.pdf              2 Seiten A5 (Copyshop / A5-Drucker)
+│  ├─ Flyer_ZM_A5_Druckerei.pdf    154×216 mm, 3 mm Beschnitt + Schneidemarken
+│  ├─ Flyer_ZM_A4_Druckbogen.pdf   A4-Bogen, je 1 A5 + Schneidemarken
+│  ├─ Flyer_ZM_Vorderseite.jpg     1750×2481 px (~300 dpi)
+│  ├─ Flyer_ZM_Rueckseite.jpg      dito
+│  └─ quellen/            Generator (build-flyer.mjs), make-flyer.ps1, QR-PNG
+├─ Dokumente/             Anleitungen, DNS-Export, Deploy-Notizen
+├─ Sicherungen/           ZIP-Backups (nicht versioniert)
+├─ .github/workflows/     GitHub-Pages-Deploy
+└─ README.md / AGENTS.md
+```
+
+**Alle Befehle laufen aus `Website_offiziell/`.**
+
 ## Entwicklung
 
 ```bash
+cd Website_offiziell
 npm install
 npm run dev      # Dev-Server (Vite)
 npm run build    # Produktions-Build nach dist/
 npm run preview  # Build lokal testen
 npm run lint     # ESLint
+npm run flyer    # Flyer-PDFs + JPGs neu erzeugen (Edge/Chrome headless)
 ```
 
 ## Was passiert wohin (localStorage)
