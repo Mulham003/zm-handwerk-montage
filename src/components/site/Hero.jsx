@@ -28,11 +28,13 @@ export default function Hero() {
       <section className="relative overflow-hidden border-b border-border/70 bg-background">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:py-24">
           <div>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
-              {content.hero_badge}
-            </p>
             <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-              {content.hero_title}<br /><span className="text-primary">{content.hero_highlight}</span>{content.hero_title_suffix ? <> {content.hero_title_suffix}</> : null}
+              <span className="mb-4 flex w-fit items-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
+                {content.hero_badge}
+              </span>
+              <span className="block">
+                {content.hero_title}<br /><span className="text-primary">{content.hero_highlight}</span>{content.hero_title_suffix ? <> {content.hero_title_suffix}</> : null}
+              </span>
             </h1>
             <p className="mt-5 max-w-md whitespace-pre-line text-muted-foreground">
               {content.hero_subtitle}
