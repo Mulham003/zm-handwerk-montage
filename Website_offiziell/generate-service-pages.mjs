@@ -293,11 +293,11 @@ function renderPage(svc) {
 <body>
   <header>
     <div class="nav">
-      <a href="${BASE}/" class="logo">ZM <span>Handwerk & Montage</span></a>
+      <a href="/" class="logo">ZM <span>Handwerk & Montage</span></a>
       <nav>
-        <a href="${BASE}/#leistungen">Leistungen</a>
-        <a href="${BASE}/#rechner">Preisrechner</a>
-        <a href="${BASE}/#termin">Termin buchen</a>
+        <a href="/#leistungen">Leistungen</a>
+        <a href="/#rechner">Preisrechner</a>
+        <a href="/#termin">Termin buchen</a>
         <a href="${PHONE_HREF}" class="cta-btn">${PHONE}</a>
       </nav>
     </div>
@@ -327,15 +327,15 @@ function renderPage(svc) {
     <section>
       <h2>Weitere Leistungen in Berlin</h2>
       <ul class="related">
-        ${services.filter(s => s.slug !== svc.slug).map(s => `<li><a href="${BASE}/services/${s.slug}.html">${s.name}<span>Ansehen →</span></a></li>`).join("")}
-        <li><a href="${BASE}/#leistungen">Alle Leistungen im Überblick<span>Zur Startseite →</span></a></li>
+        ${services.filter(s => s.slug !== svc.slug).map(s => `<li><a href="/services/${s.slug}.html">${s.name}<span>Ansehen →</span></a></li>`).join("")}
+        <li><a href="/#leistungen">Alle Leistungen im Überblick<span>Zur Startseite →</span></a></li>
       </ul>
     </section>
 
     <div class="contact-bar">
       <a href="${PHONE_HREF}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 17 17 0 0 0 7.5 4.5 17 17 0 0 0 4.5 7.5A2 2 0 0 1 22 16.92z"/></svg>${PHONE}</a>
       <a href="mailto:${EMAIL}"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>${EMAIL}</a>
-      <a href="${BASE}/#termin" class="cta-btn">Jetzt Termin buchen</a>
+      <a href="/#termin" class="cta-btn">Jetzt Termin buchen</a>
     </div>
   </main>
   <footer>
