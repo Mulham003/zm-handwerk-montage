@@ -41,8 +41,8 @@ export default function SiteFooter() {
     >
       <footer id="kontakt" className="bg-foreground text-background">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <div className="grid gap-10 md:grid-cols-4">
-            <div className="md:col-span-2">
+          <div className="grid gap-10 md:grid-cols-[1.5fr_0.9fr_0.9fr]">
+            <div className="md:col-span-1">
               <h3 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
                 {taglineLines.map((l, i) => (
                   <span key={i}>
@@ -52,44 +52,48 @@ export default function SiteFooter() {
                 ))}
               </h3>
               <p className="mt-4 max-w-md whitespace-pre-line text-background/70">{content.footer_intro}</p>
-              <p className="mt-2 max-w-md text-sm text-background/50">
-                Hinweis: <span className="font-semibold text-emerald-400">Anfahrt innerhalb Berlins kostenlos</span> – ausgenommen Besichtigung bzw. Anfahrt ohne Auftrag (pauschal 50 €); außerhalb nach Absprache.
+              <p className="mt-2 max-w-md text-sm text-background/60">
+                Hinweis: <span className="font-semibold text-primary">Anfahrt innerhalb Berlins kostenlos</span> – ausgenommen Besichtigung bzw. Anfahrt ohne Auftrag (pauschal 50 €); außerhalb nach Absprache.
               </p>
               <a href="#termin" className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.02]">
                 Termin vereinbaren
               </a>
             </div>
 
-            <div className="grid gap-4 self-start">
+            <div className="grid gap-3 self-start">
               <p className="text-sm font-semibold uppercase tracking-widest text-primary">Kontakt</p>
-              <a href={phoneHref(content.phone)} className="inline-flex items-center gap-3 text-background/90 transition-colors hover:text-primary">
-                <Phone className="h-5 w-5 text-primary" /> {content.phone}
+              <a href={phoneHref(content.phone)} className="inline-flex items-start gap-3 text-background/90 transition-colors hover:text-primary">
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <span className="break-words">{content.phone}</span>
               </a>
-              <a href={`mailto:${content.email}`} className="inline-flex items-center gap-3 text-background/90 transition-colors hover:text-primary">
-                <Mail className="h-5 w-5 text-primary" /> {content.email}
+              <a href={`mailto:${content.email}`} className="inline-flex items-start gap-3 text-sm text-background/90 transition-colors hover:text-primary">
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <span className="min-w-0 break-all">{content.email}</span>
               </a>
-              <p className="inline-flex items-center gap-3 text-background/90">
-                <MapPin className="h-5 w-5 text-primary" /> {content.location}
+              <p className="inline-flex items-start gap-3 text-background/90">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <span className="break-words">{content.location}</span>
               </p>
-              <p className="inline-flex items-center gap-3 text-background/90">
-                <Hammer className="h-5 w-5 text-primary" /> ZM – Handwerk & Montage
+              <p className="inline-flex items-start gap-3 text-background/90">
+                <Hammer className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <span>ZM – Handwerk &amp; Montage</span>
               </p>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold uppercase tracking-widest text-primary">Service-Seiten</p>
-              <nav className="grid gap-2 mt-2">
+              <nav className="mt-3 grid gap-3">
                 {SEO_SERVICE_PAGES.map((page) => {
                   const Icon = SERVICE_ICONS[page.slug] || Wrench;
                   return (
                     <a
                       key={page.slug}
                       href={serviceSeoUrl(page.slug)}
-                      className="inline-flex items-center gap-2 text-sm text-background/80 transition-colors hover:text-primary"
+                      className="inline-flex items-start gap-2.5 text-sm leading-snug text-background/80 transition-colors hover:text-primary"
                       title={page.name}
                     >
-                      <Icon className="h-4 w-4 text-primary" />
-                      {page.name}
+                      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      <span className="min-w-0">{page.name}</span>
                     </a>
                   );
                 })}
