@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, ShieldCheck, Phone, Car } from "lucide-react";
+import { ArrowRight, Calendar, ShieldCheck, Phone, Car, Clock } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { phoneHref, SITE_DEFAULTS } from "@/lib/siteDefaults";
@@ -25,38 +25,85 @@ export default function Hero() {
       initialData={content}
       onSave={(updates) => save(updates)}
     >
-      <section className="relative overflow-hidden border-b border-border/70 bg-background">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:py-24">
+      <section className="relative overflow-hidden border-b border-border/60 bg-background">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(70%_100%_at_15%_0%,hsl(var(--primary)/0.12),transparent_70%)]"
+        />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:grid-cols-[1.05fr_0.95fr] md:gap-16 md:py-24">
           <div>
-            <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-              <span className="mb-4 flex w-fit items-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-primary">
-                {content.hero_badge}
-              </span>
-              <span className="block">
-                {content.hero_title}<br /><span className="text-primary">{content.hero_highlight}</span>{content.hero_title_suffix ? <> {content.hero_title_suffix}</> : null}
-              </span>
+            <p className="zm-eyebrow">{content.hero_badge}</p>
+
+            <h1 className="font-display text-[2.5rem] font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl md:text-[3.6rem]">
+              {content.hero_title}
+              <span className="mt-2 block text-primary">{content.hero_highlight}</span>
+              {content.hero_title_suffix ? (
+                <span className="mt-4 block font-body text-lg font-medium leading-snug text-muted-foreground sm:text-xl">
+                  {content.hero_title_suffix}
+                </span>
+              ) : null}
             </h1>
-            <p className="mt-5 max-w-md whitespace-pre-line text-muted-foreground">
+
+            <p className="mt-6 max-w-lg whitespace-pre-line leading-relaxed text-muted-foreground">
               {content.hero_subtitle}
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#termin" className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-transform hover:scale-[1.02]">
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="#termin"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition hover:-translate-y-0.5 hover:bg-foreground/90 active:translate-y-0 sm:w-auto"
+              >
                 <Calendar className="h-4 w-4" /> Termin buchen
               </a>
-              <a href="#rechner" className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary">
+              <a
+                href="#rechner"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-border px-6 text-sm font-semibold text-foreground transition hover:-translate-y-0.5 hover:border-primary hover:text-primary active:translate-y-0 sm:w-auto"
+              >
                 Preis berechnen <ArrowRight className="h-4 w-4" />
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" /> Zuverlässig & versichert</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 font-semibold text-emerald-700"><Car className="h-4 w-4" /> Anfahrt kostenlos (Berlin)</span>
-              <a href={phoneHref(content.phone)} className="inline-flex items-center gap-2 hover:text-primary"><Phone className="h-4 w-4 text-primary" /> {content.phone}</a>
-            </div>
+
+            <dl className="mt-10 grid gap-x-6 gap-y-4 border-t border-border/70 pt-6 text-sm sm:grid-cols-3">
+              <div className="flex items-start gap-2.5">
+                <Car className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <div>
+                  <dt className="font-medium text-foreground">Anfahrt kostenlos</dt>
+                  <dd className="text-muted-foreground">in ganz Berlin</dd>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <div>
+                  <dt className="font-medium text-foreground">Mo – Sa, 8 – 18 Uhr</dt>
+                  <dd className="text-muted-foreground">feste Termine</dd>
+                </div>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                <div>
+                  <dt className="font-medium text-foreground">15 Bewertungen</dt>
+                  <dd className="text-muted-foreground">4 – 5 Sterne auf MyHammer</dd>
+                </div>
+              </div>
+            </dl>
+
+            <a
+              href={phoneHref(content.phone)}
+              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition hover:text-primary"
+            >
+              <Phone className="h-4 w-4 text-primary" /> {content.phone}
+            </a>
           </div>
 
-          <div className="relative">
-            <div className="overflow-hidden rounded-2xl border border-border shadow-sm">
-              <Image src={content.hero_image || LOGO_IMG} alt="ZM – Handwerk & Montage Logo" className="h-auto w-full bg-primary/5 p-6" fittingType="fit" />
+          <div className="relative mx-auto w-full max-w-md">
+            <div aria-hidden="true" className="absolute -inset-3 rounded-[1.75rem] border border-primary/25" />
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-45px_rgba(48,38,22,0.65)]">
+              <Image
+                src={content.hero_image || LOGO_IMG}
+                alt="ZM – Handwerk & Montage Berlin"
+                className="h-auto w-full"
+                fittingType="fit"
+              />
             </div>
           </div>
         </div>

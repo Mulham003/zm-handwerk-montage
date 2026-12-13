@@ -1,88 +1,123 @@
 import {
-  Zap, Plug, Home, UtensilsCrossed, Hammer, Wrench, PaintBucket,
-  DoorOpen, Lightbulb, Building2, Truck, Droplet,
-  Calendar, Sparkles, PhoneCall, ShieldCheck, Tag
+  Zap, Home, UtensilsCrossed, Hammer, PaintBucket, DoorOpen,
+  Droplet, Fence, Check, ArrowRight
 } from "lucide-react";
 
-// 20 Produkt-Leistungen (Bild m0065) + 12 USP aus der Kampagne
-const CHIPS = [
-  // --- Produkt-Leistungen ---
-  { label: "Elektroinstallation", icon: Zap },
-  { label: "Elektroreparatur", icon: Zap },
-  { label: "Geräte Anschluss (auch Hochspannung)", icon: Plug },
-  { label: "Hausmeisterservice", icon: Home },
-  { label: "Küchenmontage", icon: UtensilsCrossed },
-  { label: "Möbelmontage", icon: Hammer },
-  { label: "Bodenverlegung", icon: Wrench },
-  { label: "Spachtelarbeiten", icon: PaintBucket },
-  { label: "Türreparatur", icon: DoorOpen },
-  { label: "Fensterreparatur", icon: DoorOpen },
-  { label: "Geräteservice", icon: Plug },
-  { label: "Smart-Home-Installation", icon: Lightbulb },
-  { label: "Möbelaufbau", icon: Hammer },
-  { label: "Küchenaufbau", icon: UtensilsCrossed },
-  { label: "Zaunmontage", icon: Building2 },
-  { label: "Gartenbau", icon: Truck },
-  { label: "Schuppenbau", icon: Building2 },
-  { label: "Sanitär", icon: Droplet },
-  { label: "Sanitärservice", icon: Droplet },
-  { label: "Groß- und Kleinaufträge", icon: Truck },
-
-  // --- USP / Vorteile ---
-  { label: "Profi Handwerker in Berlin", icon: Hammer },
-  { label: "Handwerk jeder Art", icon: Wrench },
-  { label: "Kundenorientierter Service", icon: Home },
-  { label: "Flexible Termine", icon: Calendar },
-  { label: "Saubere Arbeit", icon: Sparkles },
-  { label: "Unverbindliche Anfrage", icon: PhoneCall },
-  { label: "Alles aus einer Hand", icon: Building2 },
-  { label: "Jetzt Termin vereinbaren", icon: Calendar },
-  { label: "Ganz neu mit automatischer Preisrechner", icon: Lightbulb },
-  { label: "Professioneller Elektroservice", icon: Zap },
-  { label: "Zuverlässiger Handwerker", icon: ShieldCheck },
-  { label: "Faire Preise", icon: Tag },
+// Die 20 Leistungen aus der Anzeigen-Kampagne, gebündelt auf die 8 Detailseiten.
+const GROUPS = [
+  {
+    slug: "montage-moebelaufbau-berlin",
+    name: "Montage & Möbelaufbau",
+    icon: Hammer,
+    tags: ["Möbelmontage", "Möbelaufbau", "Bodenverlegung"]
+  },
+  {
+    slug: "elektro-geraeteservice-berlin",
+    name: "Elektro & Geräteservice",
+    icon: Zap,
+    tags: ["Elektroinstallation", "Elektroreparatur", "Geräteanschluss", "Geräteservice", "Smart-Home"]
+  },
+  {
+    slug: "hausmeisterservice-kleinreparaturen-berlin",
+    name: "Hausmeister & Kleinreparaturen",
+    icon: Home,
+    tags: ["Hausmeisterservice", "Kleinreparaturen", "Groß- und Kleinaufträge"]
+  },
+  {
+    slug: "kuechenmontage-berlin",
+    name: "Küchenmontage",
+    icon: UtensilsCrossed,
+    tags: ["Küchenmontage", "Küchenaufbau", "Arbeitsplatten"]
+  },
+  {
+    slug: "sanitaerarbeiten-berlin",
+    name: "Sanitärarbeiten",
+    icon: Droplet,
+    tags: ["Sanitär", "Sanitärservice", "Armaturen & Dichtungen"]
+  },
+  {
+    slug: "fenster-tueren-montage-berlin",
+    name: "Fenster & Türen",
+    icon: DoorOpen,
+    tags: ["Fensterreparatur", "Türreparatur", "Fenster- & Türmontage"]
+  },
+  {
+    slug: "maler-tapezierarbeiten-berlin",
+    name: "Maler & Tapezierarbeiten",
+    icon: PaintBucket,
+    tags: ["Spachtelarbeiten", "Streichen & Tapezieren", "Lackieren"]
+  },
+  {
+    slug: "zaun-torbau-berlin",
+    name: "Zaun- & Torbau",
+    icon: Fence,
+    tags: ["Zaunmontage", "Gartenbau", "Schuppenbau"]
+  }
 ];
+
+const USPS = [
+  "Anfahrt kostenlos in Berlin",
+  "Feste Termine",
+  "Saubere Arbeit",
+  "Faire Preise",
+  "Alles aus einer Hand",
+  "Unverbindliche Anfrage",
+  "Handwerk jeder Art",
+  "Kundenorientierter Service"
+];
+
+function serviceUrl(slug) {
+  return `/services/${slug}.html`;
+}
 
 export default function ServiceCategories() {
   return (
-    <section id="kategorien" className="border-t border-border/70 bg-background py-20">
+    <section id="kategorien" className="zm-section bg-card/40">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="mb-12 max-w-2xl">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">Leistungsspektrum</p>
-          <h2 className="font-display text-3xl font-semibold text-foreground sm:text-4xl">
-            Alles, was Ihr Zuhause braucht – aus einer Hand
-          </h2>
-          <p className="mt-4 text-muted-foreground">
-            Schnelle und saubere Leistung jeder Art. ZM Handwerk &amp; Montage Berlin – Montage, Elektro, Hausmeister.
-            Bereit für kleine und große Projekte. Anfahrt innerhalb Berlins kostenlos.
+        <header className="mb-12 max-w-2xl">
+          <p className="zm-eyebrow">Leistungen in Berlin</p>
+          <h2 className="zm-h2">Was wir für Sie erledigen</h2>
+          <p className="zm-lead">
+            Schnelle und saubere Leistung jeder Art – Montage, Elektro, Hausmeister, Sanitär und mehr.
+            Bereit für kleine und große Projekte. Jede Leistung hat ihre eigene Seite mit Preisen und Antworten.
           </p>
-        </div>
+        </header>
 
-        <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
-          {CHIPS.map((chip) => {
-            const Icon = chip.icon;
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {GROUPS.map((group) => {
+            const Icon = group.icon;
             return (
               <a
-                key={chip.label}
-                href="#termin"
-                className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-primary hover:text-primary hover:-translate-y-1 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                aria-label={chip.label}
+                key={group.slug}
+                href={serviceUrl(group.slug)}
+                className="zm-card zm-card-hover group flex flex-col p-5"
               >
-                <Icon className="h-4 w-4 text-primary group-hover:text-primary-foreground" />
-                {chip.label}
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-foreground">
+                  {group.name}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {group.tags.join(" · ")}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  Details
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
               </a>
             );
           })}
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 text-sm text-muted-foreground">
-          <p>
-            {CHIPS.length} Kategorien · alle in Berlin-Reinickendorf und Umgebung verfügbar
-          </p>
-          <a href="#termin" className="inline-flex items-center gap-2 font-medium text-primary hover:text-primary/90 transition-colors">
-            Termin vereinbaren
-          </a>
-        </div>
+        <ul className="mt-12 grid gap-x-6 gap-y-3 border-t border-border/70 pt-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          {USPS.map((usp) => (
+            <li key={usp} className="flex items-center gap-2 text-foreground/85">
+              <Check className="h-4 w-4 shrink-0 text-primary" />
+              {usp}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

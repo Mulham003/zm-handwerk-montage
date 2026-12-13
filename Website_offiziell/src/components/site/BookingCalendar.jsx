@@ -94,19 +94,19 @@ export default function BookingCalendar() {
   }
 
   return (
-    <section id="termin" className="border-t border-border/70 bg-background py-20">
+    <section id="termin" className="zm-section bg-background">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="mb-10 max-w-2xl">
-          <p className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-widest text-primary">
-            <Calendar className="h-4 w-4" /> Terminkalender
+        <header className="mb-10 max-w-2xl">
+          <p className="zm-eyebrow">
+            <Calendar className="h-4 w-4 text-primary" /> Terminkalender
           </p>
-          <h2 className="font-display text-3xl font-semibold text-foreground sm:text-4xl">Freien Termin auswählen</h2>
-          <p className="mt-4 text-muted-foreground">
+          <h2 className="zm-h2">Freien Termin auswählen</h2>
+          <p className="zm-lead">
             Wählen Sie im Kalender ein freies Zeitfenster (täglich 08:00–19:00 Uhr). Belegte Termine sind durchgestrichen.
             Nach dem Absenden erhalten Sie sofort eine Schätzung nach der Preisliste – die Bestätigung erfolgt
             anschließend telefonisch oder per E-Mail.
           </p>
-        </div>
+        </header>
 
         {result ? (
           <div className="rounded-xl border border-primary/40 bg-card p-10 text-center">

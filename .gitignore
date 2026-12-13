@@ -39,3 +39,6 @@ Flyer_offiziell/quellen/_*.mjs
 
 # Lokale Sicherungen (ZIP-Backups, Altlasten)
 Sicherungen/
+
+# Browser-Screenshots (lokal)
+.shots/

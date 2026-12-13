@@ -128,24 +128,24 @@ export default function PriceCalculator() {
   const fotoHint = PHOTO_HINTS[serviceIds[0]] || PHOTO_HINTS.default;
 
   return (
-    <section id="rechner" className="border-t border-border/70 bg-muted/40 py-20">
+    <section id="rechner" className="zm-section bg-muted/40">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="mb-12 max-w-2xl">
-          <p className="mb-2 inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-widest text-primary">
-            <Sparkles className="h-4 w-4" /> Preis-Assistent
+        <header className="mb-12 max-w-2xl">
+          <p className="zm-eyebrow">
+            <Sparkles className="h-4 w-4 text-primary" /> Preis-Assistent
           </p>
-          <h2 className="font-display text-3xl font-semibold text-foreground sm:text-4xl">
+          <h2 className="zm-h2">
             Rückfragen, Foto-Check & Sofort-Schätzung
           </h2>
-          <p className="mt-4 text-muted-foreground">
+          <p className="zm-lead">
             Der Assistent stellt je Leistung gezielte Rückfragen und bittet um Fotos, die direkt in Ihrem Browser
             analysiert werden – daraus entsteht live eine aufgeschlüsselte Schätzung nach der Preisliste
             (Mindestbuchung 1&nbsp;h, dann je angefangene 15&nbsp;Minuten).{" "}
-            <span className="font-semibold text-emerald-600">Anfahrt kostenlos innerhalb Berlins.</span>{" "}
+            <span className="font-semibold text-foreground">Anfahrt kostenlos innerhalb Berlins.</span>{" "}
             Ausnahme: Reine Besichtigung bzw. Anfahrt ohne Auftrag pauschal 50&nbsp;€ – Besichtigung 50&nbsp;€
             bis 30&nbsp;min, je weitere 10&nbsp;min +5&nbsp;€.
           </p>
-        </div>
+        </header>
 
         <div className="grid gap-8 lg:grid-cols-2">
           <div className="rounded-xl border border-border bg-card p-6">
@@ -372,7 +372,7 @@ export default function PriceCalculator() {
                   type="button"
                   onClick={() => setStepIndex(current + 1)}
                   disabled={current === 0 && serviceIds.length === 0}
-                  className="inline-flex items-center gap-1.5"
+                  className="inline-flex items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {current === steps.length - 2 ? "Fast fertig" : "Weiter"} <ChevronRight className="h-4 w-4" />
                 </Button>
@@ -381,7 +381,7 @@ export default function PriceCalculator() {
           </div>
 
           {/* Live-Schätzung */}
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-xl border border-border bg-card p-6 lg:sticky lg:top-24 lg:self-start">
             {estimate ? (
               <div>
                 <h3 className="font-display text-xl font-semibold text-foreground">Ihre Schätzung – live</h3>
@@ -398,7 +398,7 @@ export default function PriceCalculator() {
                       <span className="whitespace-nowrap font-medium">{b.cost?.toLocaleString("de-DE", { minimumFractionDigits: 2 })} €</span>
                     </li>
                   ))}
-                  <li className="flex justify-between gap-4 border-t border-emerald-200 pt-2 font-semibold text-emerald-600">
+                  <li className="flex justify-between gap-4 border-t border-border pt-2 font-semibold text-primary">
                     <span>✓ Anfahrt</span>
                     <span>kostenlos</span>
                   </li>
@@ -410,7 +410,7 @@ export default function PriceCalculator() {
                     <div className="mt-2 space-y-1.5">
                       {photos.map((p, i) => (
                         <div key={p.url} className="flex items-center gap-2 text-xs">
-                          <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${p.analysis?.ok ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                          <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${p.analysis?.ok ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>
                             {p.analysis?.ok ? <Check className="h-3 w-3" /> : <Info className="h-3 w-3" />}
                           </span>
                           <span className="text-muted-foreground">
@@ -438,19 +438,36 @@ export default function PriceCalculator() {
                     onClick={copySummary}
                     className="inline-flex w-full items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+                    {copied ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
                     {copied ? "Kopiert!" : "Angaben kopieren"}
                   </button>
                 </div>
               </div>
             ) : (
               <div className="flex h-full flex-col items-center justify-center text-center">
-                <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-secondary/20 text-secondary-foreground">
+                <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Calculator className="h-7 w-7" />
                 </div>
-                <p className="max-w-xs text-sm text-muted-foreground">
-                  Wählen Sie links Leistungen aus – der Assistent stellt Rückfragen, prüft Ihre Fotos und die
-                  Schätzung entsteht live nach der Preisliste.
+                <p className="font-display text-lg font-semibold text-foreground">So entsteht Ihre Schätzung</p>
+                <ol className="mt-5 w-full space-y-3 text-left text-sm">
+                  {[
+                    ["Leistung wählen", "Ein oder mehrere Gewerke auswählen."],
+                    ["Rückfragen & Fotos", "Kurze Angaben, Fotos werden lokal im Browser geprüft."],
+                    ["Preis live sehen", "Aufschlüsselung nach Preisliste – unverbindlich."]
+                  ].map(([title, text], i) => (
+                    <li key={title} className="flex gap-3">
+                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-primary">
+                        {i + 1}
+                      </span>
+                      <span>
+                        <span className="block font-medium text-foreground">{title}</span>
+                        <span className="text-muted-foreground">{text}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-5 border-t border-border pt-4 text-xs text-muted-foreground">
+                  Mindestbuchung 1&nbsp;h, danach je angefangene 15&nbsp;Minuten · Anfahrt in Berlin kostenlos.
                 </p>
               </div>
             )}

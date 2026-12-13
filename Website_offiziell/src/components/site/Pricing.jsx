@@ -19,17 +19,17 @@ export default function Pricing() {
   ];
 
   return (
-    <section id="preise" className="border-t border-border/70 bg-muted/40 py-20">
+    <section id="preise" className="zm-section bg-background">
       <div className="mx-auto max-w-6xl px-5">
-        <div className="mb-12 max-w-2xl">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">Preisliste</p>
-          <h2 className="font-display text-3xl font-semibold text-foreground sm:text-4xl">Transparent kalkuliert – faire Tarife</h2>
-          <p className="mt-4 text-muted-foreground">
+        <header className="mb-12 max-w-2xl">
+          <p className="zm-eyebrow">Preisliste</p>
+          <h2 className="zm-h2">Transparent kalkuliert – faire Tarife</h2>
+          <p className="zm-lead">
             Alle Preise sind Endpreise – gemäß § 19 UStG wird keine Umsatzsteuer berechnet – und orientieren
             sich an aktuellen Berliner Marktpreisen. Ihren exakten Preis berechnet der Rechner unten oder
             ein Festpreisangebot nach kurzer Prüfung.
           </p>
-        </div>
+        </header>
 
         <div className="overflow-hidden rounded-xl border border-border bg-card">
           <table className="w-full text-left">
@@ -44,7 +44,7 @@ export default function Pricing() {
               {ROWS.map((r) => (
                 <tr key={r.name} className="border-b border-border/60 last:border-0">
                   <td className="px-5 py-4 font-medium text-foreground">{r.name}</td>
-                  <td className="px-5 py-4 font-semibold text-primary">{r.price}</td>
+                  <td className="whitespace-nowrap px-5 py-4 font-semibold text-primary tabular-nums">{r.price}</td>
                   <td className="hidden px-5 py-4 text-sm text-muted-foreground sm:table-cell">{r.note}</td>
                 </tr>
               ))}
@@ -57,8 +57,8 @@ export default function Pricing() {
             <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
             <span>Mindestbuchung 1 h – danach je angefangene 15 Minuten.</span>
           </div>
-          <div className="flex items-start gap-2 rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-sm font-semibold text-emerald-700">
-            <Car className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+          <div className="flex items-start gap-2 rounded-lg border border-primary/40 bg-primary/10 p-3 text-sm font-semibold text-foreground">
+            <Car className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
             <span>Anfahrt kostenlos je Auftrag – nur Besichtigung oder Anfahrt ohne Auftrag: 50 €.</span>
           </div>
           <div className="flex items-start gap-2 rounded-lg border border-border bg-card p-3 text-sm text-muted-foreground">
@@ -71,9 +71,9 @@ export default function Pricing() {
           </div>
         </div>
 
-        <div className="mt-4 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-800">
+        <div className="mt-4 rounded-lg border border-primary/40 bg-primary/10 p-4 text-sm text-foreground">
           <p className="font-semibold">Anfahrt kostenlos – mit einer Ausnahme:</p>
-          <p className="mt-1">
+          <p className="mt-1 text-muted-foreground">
             Reine <strong>Besichtigung</strong> oder Anfahrt ohne Auftrag: <strong>50&nbsp;€ Pauschale inkl. Anfahrt</strong>.
             Besichtigung: 50&nbsp;€ bis 30&nbsp;min, je weitere angefangene 10&nbsp;min +5&nbsp;€.
           </p>
