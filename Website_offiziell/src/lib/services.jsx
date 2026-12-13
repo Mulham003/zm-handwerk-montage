@@ -80,8 +80,8 @@ export const SERVICES = [
     price_from: "60 €/h",
     price_note: "inkl. Raufaser-Montage, Material extra",
     hourly: 60,
-    order: 5
-    // keine eigene SEO-Seite vorhanden
+    order: 5,
+    seoSlug: "maler-tapezierarbeiten-berlin"
   },
   {
     name: "Zäune & Bodenrückbau",
@@ -90,8 +90,8 @@ export const SERVICES = [
     price_from: "ab 40 €/lfm",
     price_note: "Montage 70 €/h",
     hourly: RATES.montage,
-    order: 6
-    // keine eigene SEO-Seite vorhanden
+    order: 6,
+    seoSlug: "zaun-torbau-berlin"
   },
   {
     name: "Alarm- & Sicherheitstechnik",
@@ -105,12 +105,14 @@ export const SERVICES = [
   }
 ];
 
-// Alle 6 SEO-Landingpages (für Footer/Navbar-Links)
+// Alle 8 SEO-Landingpages (für Footer/Navbar-Links)
 export const SEO_SERVICE_PAGES = [
   { name: "Montage & Möbelaufbau", slug: "montage-moebelaufbau-berlin" },
   { name: "Elektro & Geräteservice", slug: "elektro-geraeteservice-berlin" },
   { name: "Hausmeister & Kleinreparaturen", slug: "hausmeisterservice-kleinreparaturen-berlin" },
   { name: "Küchenmontage", slug: "kuechenmontage-berlin" },
   { name: "Sanitärarbeiten", slug: "sanitaerarbeiten-berlin" },
-  { name: "Fenster & Türen", slug: "fenster-tueren-montage-berlin" }
+  { name: "Fenster & Türen", slug: "fenster-tueren-montage-berlin" },
+  { name: "Maler & Tapezierarbeiten", slug: "maler-tapezierarbeiten-berlin" },
+  { name: "Zaun- & Torbau", slug: "zaun-torbau-berlin" }
 ];

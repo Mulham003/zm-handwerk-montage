@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, Phone, ChevronDown, Hammer, Zap, Home, UtensilsCrossed, Droplet, DoorOpen } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, Hammer, Zap, Home, UtensilsCrossed, Droplet, DoorOpen, PaintBucket, Fence } from "lucide-react";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { phoneHref } from "@/lib/siteDefaults";
 import { SEO_SERVICE_PAGES } from "@/lib/services";
@@ -20,7 +20,9 @@ const SERVICE_ICONS = {
   "hausmeisterservice-kleinreparaturen-berlin": Home,
   "kuechenmontage-berlin": UtensilsCrossed,
   "sanitaerarbeiten-berlin": Droplet,
-  "fenster-tueren-montage-berlin": DoorOpen
+  "fenster-tueren-montage-berlin": DoorOpen,
+  "maler-tapezierarbeiten-berlin": PaintBucket,
+  "zaun-torbau-berlin": Fence
 };
 
 function serviceSeoUrl(slug) {
