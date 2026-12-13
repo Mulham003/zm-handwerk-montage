@@ -5,7 +5,7 @@
 **ZM Handwerk & Montage** – Handwerksbetrieb in Berlin
 - Inhaber: Zakaria Maat
 - Adresse: Märkische Zeile, 13439 Berlin
-- Telefon: +49 176 49622096 (Mo–Sa 8–18 Uhr)
+- Telefon: +49 176 49622096 (Mo–So 8–18 Uhr)
 - E-Mail: zm.handwerk.montage.berlin@gmail.com
 - Website: https://zm-handwerk-und-montage.de
 - Einsatzgebiet: gesamtes Berlin (Schwerpunkt Reinickendorf, Wedding, Gesundbrunnen, Pankow)
@@ -57,7 +57,7 @@
 - Robots: https://zm-handwerk-und-montage.de/robots.txt
 
 ## Kontakt & Anfrage
-- Telefon: +49 176 49622096 (Mo–Sa 8–18 Uhr)
+- Telefon: +49 176 49622096 (Mo–So 8–18 Uhr)
 - E-Mail: zm.handwerk.montage.berlin@gmail.com
 - Preisrechner & Terminanfrage: https://zm-handwerk-und-montage.de/
 - MyHammer-Profil: https://my-hammer.de/auftragnehmer/zakaria-maat

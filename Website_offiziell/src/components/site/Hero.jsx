@@ -74,7 +74,7 @@ export default function Hero() {
               <div className="flex items-start gap-2.5">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <div>
-                  <dt className="font-medium text-foreground">Mo – Sa, 8 – 18 Uhr</dt>
+                  <dt className="font-medium text-foreground">Mo – So, 8 – 18 Uhr</dt>
                   <dd className="text-muted-foreground">feste Termine</dd>
                 </div>
               </div>
