@@ -66,9 +66,9 @@ export default function SiteFooter() {
                 <Phone className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <span className="break-words">{content.phone}</span>
               </a>
-              <a href={`mailto:${content.email}`} className="inline-flex items-start gap-3 text-sm text-background/90 transition-colors hover:text-primary">
+              <a href={`mailto:${content.email}`} className="inline-flex items-start gap-3 text-[13px] text-background/90 transition-colors hover:text-primary">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                <span className="min-w-0 break-all">{content.email}</span>
+                <span className="min-w-0 break-words">{content.email}</span>
               </a>
               <p className="inline-flex items-start gap-3 text-background/90">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
