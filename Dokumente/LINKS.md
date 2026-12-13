@@ -58,7 +58,7 @@ Stand: 13.12.2026 · Live-Domain: **https://zm-handwerk-und-montage.de**
 | Kanal | Link / Wert |
 |---|---|
 | Telefon | [+49 176 49622096](tel:+4917649622096) |
-| E-Mail | zakariamaat67@gmail.com |
+| E-Mail | zm.handwerk.montage.berlin@gmail.com |
 | WhatsApp | https://wa.me/4917649622096 |
 | MyHammer-Profil | https://my-hammer.de/auftragnehmer/zakaria-maat |
 | Google Business Profile | ⚠️ noch nicht angelegt – siehe unten |
@@ -79,4 +79,4 @@ Stand: 13.12.2026 · Live-Domain: **https://zm-handwerk-und-montage.de**
 ## Offene Punkte
 
 1. **Google Business Profile** anlegen und verifizieren – wichtigster kostenloser Sichtbarkeits-Hebel für „handwerker berlin reinickendorf".
-2. **E-Mail-Postfach** `info@zm-handwerk-und-montage.de`: noch keine MX-Records (ImprovMX oder Registrar nötig). Aktuell läuft alles über zakariamaat67@gmail.com.
+2. **E-Mail-Postfach** `info@zm-handwerk-und-montage.de`: noch keine MX-Records (ImprovMX oder Registrar nötig). Aktuell läuft alles über zm.handwerk.montage.berlin@gmail.com.

@@ -4,7 +4,7 @@ import { join } from "node:path";
 const BASE = "https://zm-handwerk-und-montage.de";
 const PHONE = "+49 176 49622096";
 const PHONE_HREF = "tel:+4917649622096";
-const EMAIL = "zakariamaat67@gmail.com";
+const EMAIL = "zm.handwerk.montage.berlin@gmail.com";
 const ADDRESS = "Märkische Zeile, 13439 Berlin";
 const LOGO = `${BASE}/logo.jpg`;
 

@@ -10,7 +10,7 @@ const PREFIX = "zmhw_";
 // SERVICES oder SITE_DEFAULTS im Code ändern – bereits angelegte Browser-Daten
 // werden dann automatisch auf den neuen Stand gesetzt (einmalige Migration).
 // Achtung: Individuelle Admin-Änderungen an diesen Bereichen gehen dabei verloren.
-export const DATA_VERSION = 8;
+export const DATA_VERSION = 9;
 
 function makeId() {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID();

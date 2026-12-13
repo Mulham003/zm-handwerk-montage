@@ -10,8 +10,8 @@ export const SITE_DEFAULTS = {
   footer_intro:
     "Montage · Hausmeister · Elektro & Geräteservice · Küchenmontage · Maler & Spachtel · Zäune.\nTransparente Tarife, Anfahrt kostenlos innerhalb Berlins. Jetzt Termin anfragen.",
   phone: "0176 49622096",
-  email: "zakariamaat67@gmail.com",
-  location: "Märkische Zeile, 13407 Berlin",
+  email: "zm.handwerk.montage.berlin@gmail.com",
+  location: "Märkische Zeile, 13439 Berlin",
   website: "zm-handwerk-und-montage.de"
 };
 
