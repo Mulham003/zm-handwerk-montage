@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar, ShieldCheck, Phone, Car, Clock } from "lucide-react";
+import { ArrowRight, Calendar, Phone, Car, Clock } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { useSiteContent } from "@/hooks/useSiteContent";
 import { phoneHref, SITE_DEFAULTS } from "@/lib/siteDefaults";
@@ -63,7 +63,7 @@ export default function Hero() {
               </a>
             </div>
 
-            <dl className="mt-10 grid gap-x-6 gap-y-4 border-t border-border/70 pt-6 text-sm sm:grid-cols-3">
+            <dl className="mt-10 grid gap-x-6 gap-y-4 border-t border-border/70 pt-6 text-sm sm:grid-cols-2">
               <div className="flex items-start gap-2.5">
                 <Car className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <div>
@@ -76,13 +76,6 @@ export default function Hero() {
                 <div>
                   <dt className="font-medium text-foreground">Mo – Sa, 8 – 18 Uhr</dt>
                   <dd className="text-muted-foreground">feste Termine</dd>
-                </div>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <div>
-                  <dt className="font-medium text-foreground">15 Bewertungen</dt>
-                  <dd className="text-muted-foreground">4 – 5 Sterne auf MyHammer</dd>
                 </div>
               </div>
             </dl>
