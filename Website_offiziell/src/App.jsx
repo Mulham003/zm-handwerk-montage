@@ -7,6 +7,8 @@ import Home from '@/pages/Home';
 import Login from '@/pages/Login';
 import Admin from '@/pages/Admin';
 import BookingStatus from '@/pages/BookingStatus';
+import Impressum from '@/pages/Impressum';
+import Datenschutz from '@/pages/Datenschutz';
 import AdminRoute from '@/components/AdminRoute';
 
 function App() {
@@ -18,6 +20,8 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/termin-status" element={<BookingStatus />} />
+          <Route path="/impressum" element={<Impressum />} />
+          <Route path="/datenschutz" element={<Datenschutz />} />
           <Route element={<AdminRoute />}>
             <Route path="/admin" element={<Admin />} />
           </Route>

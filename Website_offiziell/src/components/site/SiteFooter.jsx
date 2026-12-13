@@ -105,7 +105,9 @@ export default function SiteFooter() {
             <div className="flex flex-col items-start justify-between gap-3 text-xs text-background/50 sm:flex-row sm:items-center">
               <span>© {new Date().getFullYear()} ZM – Handwerk & Montage. Alle Rechte vorbehalten.</span>
               <div className="flex items-center gap-4">
-                <span>Faire Preise · Saubere Ausführung · Termintreue</span>
+                <span className="hidden sm:inline">Faire Preise · Saubere Ausführung · Termintreue</span>
+                <Link to="/impressum" className="transition-colors hover:text-primary">Impressum</Link>
+                <Link to="/datenschutz" className="transition-colors hover:text-primary">Datenschutz</Link>
                 <Link to="/admin" className="transition-colors hover:text-primary">Admin</Link>
               </div>
             </div>

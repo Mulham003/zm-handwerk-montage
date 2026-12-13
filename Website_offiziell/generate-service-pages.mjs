@@ -340,7 +340,12 @@ function renderPage(svc) {
   </main>
   <footer>
     <p>ZM – Handwerk & Montage • ${ADDRESS} • ${PHONE} • ${EMAIL}</p>
-    <p style="margin-top:.5rem">© ${new Date().getFullYear()} ZM Handwerk & Montage. Alle Rechte vorbehalten.</p>
+    <p style="margin-top:.5rem">
+      <a href="/impressum" style="color:inherit">Impressum</a> ·
+      <a href="/datenschutz" style="color:inherit">Datenschutz</a> ·
+      <a href="/" style="color:inherit">Startseite</a>
+    </p>
+    <p style="margin-top:.5rem">© ${new Date().getFullYear()} ZM Handwerk &amp; Montage. Alle Rechte vorbehalten.</p>
   </footer>
 </body>
 </html>`;
@@ -369,6 +374,18 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
     <priority>1.0</priority>
   </url>
 ${urls.join("\n")}
+  <url>
+    <loc>${BASE}/impressum</loc>
+    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>${BASE}/datenschutz</loc>
+    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
 </urlset>`;
 writeFileSync(sitemapPath, sitemap, "utf8");
 console.log("✅ sitemap.xml aktualisiert");
