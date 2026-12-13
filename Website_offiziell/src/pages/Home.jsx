@@ -1,5 +1,6 @@
 import Navbar from "@/components/site/Navbar";
 import Hero from "@/components/site/Hero";
+import ServiceCategories from "@/components/site/ServiceCategories";
 import Services from "@/components/site/Services";
 import Process from "@/components/site/Process";
 import Reviews from "@/components/site/Reviews";
@@ -18,7 +19,8 @@ export default function Home() {
           <Navbar />
           <main>
             <Hero />
-            <Services />
+            <ServiceCategories />
+             <Services />
             <Process />
             <Reviews />
             <Pricing />

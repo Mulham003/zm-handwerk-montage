@@ -1,8 +1,8 @@
 export const SITE_DEFAULTS = {
-  hero_badge: "ZM – Handwerk & Montage",
-  hero_title: "Handwerk mit",
-  hero_highlight: "Präzision",
-  hero_title_suffix: "& fairem Preis.",
+  hero_badge: "ZM Handwerk & Montage Berlin",
+  hero_title: "Montage und Elektro in Berlin",
+  hero_highlight: "Schnell, sauber & zuverlässig",
+  hero_title_suffix: "Handwerk & Montage vom Profi",
   hero_subtitle:
     "Montage, Hausmeister-Service, Elektro & Geräteservice, Küchenmontage, Maler & Spachtelarbeiten, Zäune.\nFaire Tarife: Montage 70 €/h · Hausmeister 60 €/h · Elektro 85 €/h · Anfahrt kostenlos.",
   hero_image: "/logo.jpg",
