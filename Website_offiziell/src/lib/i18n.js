@@ -350,8 +350,8 @@ const AR_CORE = {
   // ---------- Terminbereich ----------
   "Terminkalender": "تقويم المواعيد",
   "Freien Termin auswählen": "اختر موعداً متاحاً",
-  "Wählen Sie im Kalender ein freies Zeitfenster (täglich 08:00–18:00 Uhr). Belegte Termine sind durchgestrichen. Nach dem Absenden erhalten Sie sofort eine Schätzung nach der Preisliste – die Bestätigung erfolgt anschließend telefonisch oder per E-Mail.":
-    "اختر في التقويم فترة زمنية حرة (يومياً 08:00–18:00). المواعيد المحجوزة مشطوبة. بعد الإرسال تحصل فوراً على تقدير حسب قائمة الأسعار – ثم التأكيد هاتفياً أو بالبريد الإلكتروني.",
+  "Wählen Sie im Kalender ein freies Zeitfenster (täglich 08:00–19:00 Uhr). Belegte Termine sind durchgestrichen. Nach dem Absenden erhalten Sie sofort eine Schätzung nach der Preisliste – die Bestätigung erfolgt anschließend telefonisch oder per E-Mail.":
+    "اختر في التقويم فترة زمنية حرة (يومياً 08:00–19:00). المواعيد المحجوزة مشطوبة. بعد الإرسال تحصل فوراً على تقدير حسب قائمة الأسعار – ثم التأكيد هاتفياً أو بالبريد الإلكتروني.",
   "Termin reserviert": "تم حجز الموعد",
   "Bitte senden Sie uns die Buchung mit dem Button unten – so erreichen Sie uns sicher.":
     "يُرجى إرسال الحجز عبر الزر بالأسفل – ليصل إلينا بأمان.",

@@ -102,7 +102,7 @@ export default function BookingCalendar() {
           </p>
           <h2 className="zm-h2">Freien Termin auswählen</h2>
           <p className="zm-lead">
-            Wählen Sie im Kalender ein freies Zeitfenster (täglich 08:00–18:00 Uhr). Belegte Termine sind durchgestrichen.
+            Wählen Sie im Kalender ein freies Zeitfenster (täglich 08:00–19:00 Uhr). Belegte Termine sind durchgestrichen.
             Nach dem Absenden erhalten Sie sofort eine Schätzung nach der Preisliste – die Bestätigung erfolgt
             anschließend telefonisch oder per E-Mail.
           </p>

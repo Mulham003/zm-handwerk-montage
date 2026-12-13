@@ -1,6 +1,6 @@
-// Arbeitszeit Montag–Sonntag 08:00–18:00 Uhr
-export const SLOT_STARTS = ["08:00", "10:00", "12:00", "14:00", "16:00"];
-export const DAY_END = "18:00";
+// Arbeitszeit Montag–Sonntag 08:00–19:00 Uhr
+export const SLOT_STARTS = ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00"];
+export const DAY_END = "19:00";
 
 export function slotEnd(start) {
   const [h, m] = start.split(":").map(Number);
