@@ -88,6 +88,12 @@ for (const [url, r] of pages) {
   const imgsNoAlt = [...html.matchAll(/<img\b[^>]*>/g)].filter((m) => !/\balt=/.test(m[0]));
   if (imgsNoAlt.length) warnings.push(`${imgsNoAlt.length} Bild(er) ohne alt auf ${url}`);
 
+  // Ortsangabe: sichtbar nur "Berlin" (Reinickendorf ist ausschließlich in den Keywords erlaubt)
+  const ohneKeywords = html.replace(/<meta name="keywords"[^>]*>/g, "");
+  if (/Berlin-Reinickendorf/i.test(ohneKeywords)) {
+    warnings.push(`"Berlin-Reinickendorf" außerhalb der Keywords auf ${url}`);
+  }
+
   // Links sammeln
   for (const h of [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1])) {
     if (h.startsWith("mailto:") || h.startsWith("tel:")) continue;
