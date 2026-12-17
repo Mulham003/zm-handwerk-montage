@@ -1,0 +1,23 @@
+{
+  "zeitpunkt": "2026-12-17T23:00:53.739Z",
+  "domain": "https://zm-handwerk-und-montage.de",
+  "errors": [],
+  "warnings": [
+    "Description zu lang (172) auf https://zm-handwerk-und-montage.de/",
+    "Description zu lang (183) auf https://zm-handwerk-und-montage.de/services/montage-moebelaufbau-berlin.html",
+    "Description zu lang (188) auf https://zm-handwerk-und-montage.de/services/elektro-geraeteservice-berlin.html",
+    "Description zu lang (220) auf https://zm-handwerk-und-montage.de/services/hausmeisterservice-kleinreparaturen-berlin.html",
+    "Description zu lang (216) auf https://zm-handwerk-und-montage.de/services/kuechenmontage-berlin.html",
+    "Description zu lang (207) auf https://zm-handwerk-und-montage.de/services/sanitaerarbeiten-berlin.html",
+    "Description zu lang (190) auf https://zm-handwerk-und-montage.de/services/fenster-tueren-montage-berlin.html",
+    "Description zu lang (191) auf https://zm-handwerk-und-montage.de/services/maler-tapezierarbeiten-berlin.html",
+    "Description zu lang (190) auf https://zm-handwerk-und-montage.de/services/zaun-torbau-berlin.html"
+  ],
+  "info": {
+    "sitemapStatus": 200,
+    "sitemapUrls": 11,
+    "interneLinks": 18,
+    "geprueft": 3,
+    "liveBuild": "aktuell"
+  }
+}

@@ -8,6 +8,15 @@ const EMAIL = "zm.handwerk.montage.berlin@gmail.com";
 const ADDRESS = "Märkische Zeile, 13439 Berlin";
 const LOGO = `${BASE}/logo.jpg`;
 
+// Kürzt Texte für Meta-Descriptions auf sinnvolle Länge (Google zeigt ca. 155–160 Zeichen).
+function clamp(text, max) {
+  const t = String(text || "").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  return (space > max * 0.6 ? cut.slice(0, space) : cut).trim().replace(/[.,;:]$/, "") + "…";
+}
+
 const services = [
   {
     slug: "montage-moebelaufbau-berlin",
@@ -263,7 +272,7 @@ function renderPage(svc) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="${svc.description} ${svc.price}. Jetzt Termin buchen: ${PHONE}" />
+  <meta name="description" content="${clamp(svc.description, 150)}" />
   <meta name="keywords" content="${svc.keywords}, ZM Handwerk, Handwerker Berlin" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="geo.region" content="DE-BE" />
