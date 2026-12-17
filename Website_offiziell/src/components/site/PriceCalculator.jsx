@@ -346,7 +346,7 @@ export default function PriceCalculator() {
                   </div>
                   <div className="space-y-1.5">
                     <Label htmlFor="loc">Ihr Ort / PLZ</Label>
-                    <Input id="loc" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="z. B. Reinickendorf, Berlin" />
+                    <Input id="loc" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="z. B. Müllerstraße 5, Berlin" />
                   </div>
                   <div className="space-y-1.5 sm:col-span-2">
                     <Label htmlFor="mat">Materialkosten (optional, Ihre Schätzung)</Label>
