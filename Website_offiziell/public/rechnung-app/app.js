@@ -9,6 +9,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const STORE_KEY = 'zm-rechnungsapp-v1';
+// Fallback fuer aeltere iOS-Versionen ohne strukturiertes Klonen (sonst waere die ganze App tot)
+const clone = (o) => { const sc = globalThis.structuredClone; if (typeof sc === 'function') { try { return sc(o); } catch (_) {} } return JSON.parse(JSON.stringify(o)); };
 
 function defaultCompany() {
   return {
@@ -27,9 +29,9 @@ function loadState() {
   } catch (_) {}
   return {
     company: defaultCompany(),
-    customers: structuredClone(SEED.customers || []),
-    services: structuredClone(SEED.services || []),
-    invoices: structuredClone(SEED.invoices || []),
+    customers: clone(SEED.customers || []),
+    services: clone(SEED.services || []),
+    invoices: clone(SEED.invoices || []),
     expenses: [],
     settings: defaultAISettings(),
     seededAt: new Date().toISOString(),
@@ -244,12 +246,12 @@ function renderDocActions() {
 }
 async function cloneAs(newType, newNumber, clearPayments = false) {
   syncDraftFromForm();
-  const src = structuredClone(draft);
+  const src = clone(draft);
   const nd = blankInvoice(newType, {
     customerId: src.customerId, customerName: src.customerName, customerAddress: src.customerAddress, jobAddress: src.jobAddress,
     serviceTitle: src.serviceTitle, intro: newType === 'erinnerung' || newType === 'mahnung' ? 'Bitte überweisen Sie den offenen Betrag bis zum genannten Datum.' : src.intro,
     serviceDate: src.serviceDate, dueDate: newType === 'erinnerung' ? addDays(todayISO(), 7) : newType === 'mahnung' ? addDays(todayISO(), 5) : src.dueDate,
-    items: structuredClone(src.items), discountPercent: src.discountPercent, discountFixedCents: src.discountFixedCents,
+    items: clone(src.items), discountPercent: src.discountPercent, discountFixedCents: src.discountFixedCents,
     vatMode: src.vatMode, vatRate: src.vatRate, showPaymentInfo: src.showPaymentInfo, notes: src.notes,
     payments: clearPayments ? [] : [],
     status: newType === 'storno' ? 'bezahlt' : 'offen',
@@ -263,7 +265,7 @@ async function cloneAs(newType, newNumber, clearPayments = false) {
 }
 function openInvoice(id) {
   const inv = state.invoices.find((i) => i.id === id); if (!inv) return;
-  draft = structuredClone(inv); editingId = inv.id;
+  draft = clone(inv); editingId = inv.id;
   clearAiWarnings(); applyDraftToForm(); showView('editor');
 }
 function newInvoice(docType = 'rechnung', preset = {}) {
@@ -301,7 +303,7 @@ async function saveInvoice(silent = false) {
     draft.status = calc.remainingUnsignedCents <= 0 && calc.paidCents > 0 ? 'bezahlt' : calc.paidCents > 0 ? 'teilbezahlt' : (draft.status === 'bezahlt' ? 'bezahlt' : 'offen');
   }
   const idx = state.invoices.findIndex((i) => i.id === draft.id);
-  const copy = structuredClone(draft);
+  const copy = clone(draft);
   if (idx >= 0) state.invoices[idx] = copy; else state.invoices.unshift(copy);
   editingId = draft.id; save(); applyDraftToForm();
   if (!silent) toast('Gespeichert: ' + (draft.number || 'ohne Nummer'));
@@ -525,7 +527,7 @@ function renderInvoices() {
   box.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', async () => {
     const inv = state.invoices.find((i) => i.id === b.dataset.id); if (!inv) return;
     if (b.dataset.act === 'open') openInvoice(inv.id);
-    else if (b.dataset.act === 'pdf') { draft = structuredClone(inv); editingId = inv.id; await downloadPdf(); }
+    else if (b.dataset.act === 'pdf') { draft = clone(inv); editingId = inv.id; await downloadPdf(); }
     else if (b.dataset.act === 'paid') {
       const c = calcInvoice(inv);
       inv.payments = [...(inv.payments || []), { id: uid(), date: todayISO(), amountCents: c.remainingUnsignedCents, method: 'Überweisung', note: 'Als bezahlt markiert' }];

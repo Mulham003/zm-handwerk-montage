@@ -1,5 +1,5 @@
 /* Offline-Cache der App-Huelle. KI-Modelle (Whisper/Tesseract) werden separat gecacht. */
-const CACHE = 'zm-rechnung-v1';
+const CACHE = 'zm-rechnung-v2';
 const FILES = ['./', './index.html', './styles.css', './app.js', './core.js', './parser.js', './providers.js', './localai.js', './pdfgen.js', './seed.js', './manifest.json', './assets/icon-192.png', './assets/icon-512.png', './assets/qr-website.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(async (c) => {
@@ -8,7 +8,8 @@ self.addEventListener('install', (e) => {
   }));
 });
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  // Nur eigene alte Caches loeschen – den Cache der Haupt-Website (Root-SW) in Ruhe lassen
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('zm-rechnung-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);

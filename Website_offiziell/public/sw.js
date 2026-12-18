@@ -1,7 +1,7 @@
 // ZM – lokaler Service Worker: Offline-Unterstützung für die installierbare
 // Admin-App (PWA) und die Website. Kein Server, keine Netzwerk-Logik:
 // statische Dateien werden gecacht, Daten liegen weiter im localStorage.
-const CACHE = "zmhw-static-v4";
+const CACHE = "zmhw-static-v5";
 const PRECACHE = [
   "/",
   "/logo.jpg",
@@ -22,7 +22,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && !k.startsWith("zm-rechnung-")).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -31,6 +31,9 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || !req.url.startsWith(self.location.origin)) return;
   const url = new URL(req.url);
+
+  // Rechnungsapp unter /rechnung-app/ hat ihren eigenen Service Worker – hier nicht eingreifen
+  if (url.pathname.startsWith("/rechnung-app/")) return;
 
   // Gehashte Build-Assets: unveränderlich → cache-first
   if (url.pathname.startsWith("/assets/")) {
