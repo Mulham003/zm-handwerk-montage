@@ -202,6 +202,7 @@ html[data-zm-lang="ar"] [data-radix-popper-content-wrapper] {
 }
 .bg-foreground .bg-primary {
   background-color: hsl(45 64% 52%);
+  color: hsl(27 16% 12%);
 }
 
 /* Bewegung reduzieren, wenn das Betriebssystem es wünscht */

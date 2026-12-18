@@ -3,7 +3,7 @@ import { useReviews } from "@/hooks/useReviews";
 
 function Stars({ count }) {
   return (
-    <div className="flex gap-0.5" aria-label={`${count} von 5 Sternen`}>
+    <div className="flex gap-0.5" role="img" aria-label={`${count} von 5 Sternen`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}

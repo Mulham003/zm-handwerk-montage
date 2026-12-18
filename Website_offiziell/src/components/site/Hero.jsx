@@ -17,6 +17,7 @@ const HERO_FIELDS = [
 
 export default function Hero() {
   const { content, save } = useSiteContent();
+  const isDefaultLogo = !content.hero_image || content.hero_image === LOGO_IMG;
 
   return (
     <EditableSection
@@ -64,19 +65,19 @@ export default function Hero() {
             </div>
 
             <dl className="mt-10 grid gap-x-6 gap-y-4 border-t border-border/70 pt-6 text-sm sm:grid-cols-2">
-              <div className="flex items-start gap-2.5">
-                <Car className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <div>
-                  <dt className="font-medium text-foreground">Anfahrt kostenlos</dt>
-                  <dd className="text-muted-foreground">in ganz Berlin</dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2.5 font-medium text-foreground">
+                  <Car className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  Anfahrt kostenlos
+                </dt>
+                <dd className="pl-[26px] text-muted-foreground">in ganz Berlin</dd>
               </div>
-              <div className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <div>
-                  <dt className="font-medium text-foreground">Mo – So, 8 – 18 Uhr</dt>
-                  <dd className="text-muted-foreground">feste Termine</dd>
-                </div>
+              <div>
+                <dt className="flex items-center gap-2.5 font-medium text-foreground">
+                  <Clock className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  Mo – So, 8 – 18 Uhr
+                </dt>
+                <dd className="pl-[26px] text-muted-foreground">feste Termine</dd>
               </div>
             </dl>
 
@@ -92,7 +93,11 @@ export default function Hero() {
             <div aria-hidden="true" className="absolute -inset-3 rounded-[1.75rem] border border-primary/25" />
             <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_60px_-45px_rgba(48,38,22,0.65)]">
               <Image
-                src={content.hero_image || LOGO_IMG}
+                src={isDefaultLogo ? "/logo-800.webp" : content.hero_image}
+                srcSet={isDefaultLogo ? "/logo-480.webp 480w, /logo-800.webp 800w" : undefined}
+                sizes={isDefaultLogo ? "(min-width: 768px) 448px, 90vw" : undefined}
+                width={800}
+                height={800}
                 alt="ZM – Handwerk & Montage Berlin"
                 className="h-auto w-full"
                 fittingType="fit"
