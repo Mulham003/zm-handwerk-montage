@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d2733">
+<title>ZM Handwerk &amp; Montage – Rechnungen</title>
+<meta name="description" content="KI-gestützte Rechnungsapp für ZM Handwerk & Montage: Sprache, Foto-OCR, lokale Verarbeitung, PDF-Export im Firmenlayout.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">ZM</div>
+  <h1>Zakaria Maat<small>HANDWERK &amp; MONTAGE · RECHNUNGEN</small></h1>
+  <div class="spacer"></div>
+  <span class="badge-local" id="localBadge">● Lokal bereit</span>
+</header>
+
+<main>
+  <!-- ============ DASHBOARD ============ -->
+  <section class="view active" id="view-dashboard">
+    <h2>Dashboard</h2>
+    <p class="sub">Heute, <span id="todayLabel"></span> · Alle Daten bleiben auf diesem Gerät, bis du exportierst.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Bezahlt (Monat)</div><div class="v green" id="dashMonthPaid">0,00 €</div></div>
+      <div class="kpi"><div class="k">Gestellt (Monat)</div><div class="v" id="dashMonthTotal">0,00 €</div></div>
+      <div class="kpi"><div class="k">Offen</div><div class="v orange" id="dashOpen">0,00 €</div></div>
+      <div class="kpi"><div class="k">Überfällig</div><div class="v red" id="dashOverdue">0,00 €</div></div>
+      <div class="kpi"><div class="k">Bezahlt (Jahr)</div><div class="v green" id="dashYearPaid">0,00 €</div></div>
+      <div class="kpi"><div class="k">Ausgaben (Monat)</div><div class="v" id="dashExpenses">0,00 €</div></div>
+      <div class="kpi"><div class="k">Offene Rechnungen</div><div class="v" id="dashOpenCount">0</div></div>
+      <div class="kpi"><div class="k">Kunden gesamt</div><div class="v" id="dashCustomers">0</div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Umsatzentwicklung (gestellte Rechnungen, 6 Monate)</h3>
+      <div class="chart" id="chartBar"></div>
+    </div>
+    <h3>Schnell erstellen</h3>
+    <div class="quick">
+      <button class="btn primary" data-create="rechnung">🧾 Neue Rechnung</button>
+      <button class="btn" data-create="angebot">📋 Angebot / KVA</button>
+      <button class="btn ghost" id="quickVoice">🎙️ Per Sprache diktieren</button>
+      <button class="btn ghost" id="quickPhoto">📸 Aus Foto erstellen</button>
+    </div>
+    <h3>Letzte Dokumente</h3>
+    <div id="dashRecent"></div>
+    <div class="btnrow">
+      <button class="btn ghost small" id="dashExportCsv">📤 CSV für Buchhaltung</button>
+      <button class="btn ghost small" id="dashBackup">💾 Backup (JSON)</button>
+    </div>
+  </section>
+
+  <!-- ============ EDITOR ============ -->
+  <section class="view" id="view-editor">
+    <h2 id="editorTitle">Neue Rechnung</h2>
+    <p class="sub">KI-Entwurf prüfen, Felder mit gelbem Hinweis bestätigen, dann speichern und PDF exportieren.</p>
+
+    <div class="card ai-box">
+      <h3 style="margin-top:0">🤖 KI-Assistent – in einem Schritt zur Rechnung</h3>
+      <p class="sub" style="margin-bottom:8px">Sprich, fotografiere einen Zettel/Screenshot oder füge Text ein. Die App erkennt Kunde, Leistungen und Beträge und füllt das Formular aus. <b>Es wird nichts erfunden</b> – Unsicheres wird markiert.</p>
+      <label for="aiText">Text / Diktat</label>
+      <textarea id="aiText" placeholder="Beispiel: Erstelle eine Rechnung für Frau Müller. Küchenmontage für 450 Euro, Herdanschluss für 90 Euro, Materialkosten 35 Euro. Sie hat bereits 100 Euro angezahlt."></textarea>
+      <div class="btnrow">
+        <button class="btn primary" id="btnParseText">✨ Aus Text erstellen</button>
+        <button class="btn" id="btnDictate">🎙️ Live diktieren</button>
+        <button class="btn" id="btnRecord">⏺️ Aufnahme (lokales Whisper)</button>
+        <button class="btn ghost" id="btnPhoto">📸 Fotos / Screenshot</button>
+        <button class="btn ghost" id="btnDocs">📄 PDF / Textdatei</button>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" multiple class="hidden">
+      <input type="file" id="docInput" accept=".pdf,.txt,.md,image/*" multiple class="hidden">
+      <input type="file" id="audioInput" accept="audio/*" class="hidden">
+      <div class="btnrow" style="margin-top:6px">
+        <button class="btn ghost small" id="btnAudioFile">🔊 Audiodatei transkribieren</button>
+        <select id="dictateLang" style="max-width:190px" aria-label="Sprache">
+          <option value="de-DE">🇩🇪 Deutsch</option>
+          <option value="ar-EG">🇪🇬 Arabisch</option>
+          <option value="de-DE" selected hidden>Deutsch (Standard)</option>
+        </select>
+      </div>
+      <div id="aiStatus" class="infobox hidden"></div>
+      <div class="progressbar" id="aiProgress"><i></i></div>
+      <ul class="attach-list" id="attachList"></ul>
+      <div id="aiWarnings" class="warnbox hidden"></div>
+      <small class="hint">Lokale Verarbeitung ist voreingestellt (Whisper + Tesseract direkt auf dem Gerät). Externe KI nur, wenn du sie in den Einstellungen aktivierst.</small>
+    </div>
+
+    <div class="editor-layout">
+      <div>
+        <div class="card">
+          <h3 style="margin-top:0">Dokument &amp; Kunde</h3>
+          <div class="row">
+            <div><label for="fDocType">Art</label>
+              <select id="fDocType">
+                <option value="rechnung">Rechnung</option><option value="angebot">Angebot</option>
+                <option value="kostenvoranschlag">Kostenvoranschlag</option><option value="abschlag">Abschlagsrechnung</option>
+                <option value="schluss">Schlussrechnung</option><option value="storno">Stornorechnung</option>
+                <option value="auftrag">Auftragsbestätigung</option><option value="erinnerung">Zahlungserinnerung</option>
+                <option value="mahnung">Mahnung</option><option value="quittung">Quittung</option>
+              </select></div>
+            <div><label for="fNumber">Nummer</label>
+              <div style="display:flex;gap:6px"><input id="fNumber" placeholder="z. B. 64/2026"><button class="btn ghost small" id="btnNextNumber" type="button">Nächste</button></div>
+              <small class="hint" id="numberHint"></small></div>
+          </div>
+          <div class="row3">
+            <div><label for="fDate">Rechnungsdatum</label><input type="date" id="fDate"></div>
+            <div><label for="fServiceDate">Leistungsdatum</label><input type="date" id="fServiceDate"></div>
+            <div><label for="fDueDate">Zahlbar bis</label><input type="date" id="fDueDate"></div>
+          </div>
+          <div class="row">
+            <div><label for="fCustomerSearch">Kunde suchen</label><input id="fCustomerSearch" list="custList" placeholder="Name tippen …" autocomplete="off"><datalist id="custList"></datalist></div>
+            <div><label for="fStatus">Status</label>
+              <select id="fStatus"><option value="offen">Unbezahlt / offen</option><option value="bezahlt">Bezahlt</option><option value="teilbezahlt">Teilbezahlt</option><option value="entwurf">Entwurf</option></select></div>
+          </div>
+          <input type="hidden" id="fCustomerId">
+          <label for="fCustomerName">Kundenname / Firma</label><input id="fCustomerName">
+          <label for="fCustomerAddress">Rechnungsadresse</label><textarea id="fCustomerAddress" rows="2"></textarea>
+          <label for="fJobAddress">Auftragsadresse / Leistungsort <span style="text-transform:none;font-weight:400">(leer = wie Rechnungsadresse)</span></label>
+          <textarea id="fJobAddress" rows="2"></textarea>
+          <label for="fServiceTitle">Überschrift (Projekt)</label><input id="fServiceTitle" placeholder="z. B. Küchenmontage und Herdanschluss">
+          <label for="fIntro">Einleitungstext</label><input id="fIntro" value="Anbei stelle ich Ihnen folgende Tätigkeiten in Rechnung:">
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Positionen</h3>
+          <div class="btnrow" style="margin:0 0 6px">
+            <input id="catalogQuick" list="svcListDl" placeholder="Leistung aus Katalog wählen …" style="flex:1;min-width:180px">
+            <datalist id="svcListDl"></datalist>
+            <button class="btn small" id="btnAddFromCatalog" type="button">+ Katalog</button>
+            <button class="btn ghost small" id="btnAddItem" type="button">+ Position</button>
+          </div>
+          <div style="overflow-x:auto">
+          <table class="items" id="itemsTable">
+            <thead><tr><th style="min-width:150px">Leistung</th><th style="width:70px">Menge</th><th style="width:105px">Einheit</th><th style="width:110px">Preis (€)</th><th style="width:92px">Netto/Brutto</th><th style="width:105px">Art</th><th style="width:96px">Betrag</th><th></th></tr></thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div><label for="fDiscountPercent">Rabatt %</label><input id="fDiscountPercent" type="number" min="0" max="100" step="0.1" placeholder="0"></div>
+            <div><label for="fDiscountFixed">Rabatt fest (€)</label><input id="fDiscountFixed" type="number" min="0" step="0.01" placeholder="0,00"></div>
+          </div>
+          <div class="row">
+            <div><label for="fVatMode">Umsatzsteuer-Modus</label>
+              <select id="fVatMode"><option value="klein">Kleinunternehmer §19 UStG (ohne USt)</option><option value="regel">Regelbesteuerung</option></select></div>
+            <div><label for="fVatRate">USt-Satz %</label><input id="fVatRate" type="number" min="0" max="30" step="1" value="19"></div>
+          </div>
+          <div id="rowAlready" class="hidden"><label for="fAlreadyInvoiced">Bereits abgerechnete Abschläge (€)</label><input id="fAlreadyInvoiced" type="number" min="0" step="0.01" placeholder="Nur bei Schlussrechnung"></div>
+          <label for="fNotes">Hinweise im Dokument (blau, unter der Tabelle)</label>
+          <textarea id="fNotes" rows="2" placeholder="z. B. Die Reinigung nach Abschluss der Arbeiten ist im Preis enthalten."></textarea>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Zahlungen / Anzahlungen</h3>
+          <div id="payList"></div>
+          <div class="row3">
+            <div><label for="payAmount">Betrag (€)</label><input id="payAmount" type="number" min="0" step="0.01" placeholder="100,00"></div>
+            <div><label for="payDate">Datum</label><input type="date" id="payDate"></div>
+            <div><label for="payMethod">Art</label>
+              <select id="payMethod"><option>Überweisung</option><option>Bar</option><option>Anzahlung</option><option>Abschlag</option><option>Karte</option><option>Sonstige</option></select></div>
+          </div>
+          <div class="btnrow"><button class="btn ghost small" id="btnAddPay" type="button">+ Zahlung eintragen</button></div>
+          <label class="switch" style="margin-top:10px"><input type="checkbox" id="fShowPayment" checked> Zahlungsinformation (IBAN) im PDF anzeigen</label>
+          <div class="totals" id="totalsBox"></div>
+        </div>
+
+        <div class="btnrow">
+          <button class="btn green" id="btnSaveInvoice">💾 Speichern</button>
+          <button class="btn primary" id="btnPdf">📄 PDF herunterladen</button>
+          <button class="btn ghost" id="btnNewInvoice">＋ Neu</button>
+        </div>
+        <div class="btnrow" id="editorDocActions"></div>
+      </div>
+
+      <div>
+        <h3>Echtzeit-Vorschau <small style="color:var(--gray);font-weight:400">(Layout wie deine bisherigen Rechnungen)</small></h3>
+        <div class="preview-wrap"><div class="a4" id="preview"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECHNUNGEN ============ -->
+  <section class="view" id="view-invoices">
+    <h2>Rechnungen &amp; Dokumente</h2>
+    <p class="sub">Suche, Filter und Status. Tippen auf ein Dokument öffnet es zur Bearbeitung.</p>
+    <div class="card">
+      <div class="row">
+        <div><label for="invSearch">Suche (Nr., Kunde, Leistung)</label><input id="invSearch" placeholder="z. B. 64/2026 oder Müller"></div>
+        <div><label for="invStatusFilter">Status / Art</label>
+          <select id="invStatusFilter"><option value="">Alle</option><option value="bezahlt">Bezahlt</option><option value="teilbezahlt">Teilbezahlt</option><option value="offen">Offen</option><option value="ueberfaellig">Überfällig</option><option value="angebot">Angebote</option><option value="entwurf">Entwürfe</option></select></div>
+      </div>
+      <div class="btnrow"><button class="btn ghost small" id="invExportCsv">📤 CSV exportieren</button><button class="btn small" id="btnNewInvoice2">＋ Neue Rechnung</button></div>
+    </div>
+    <div id="invList"></div>
+  </section>
+
+  <!-- ============ KUNDEN ============ -->
+  <section class="view" id="view-customers">
+    <h2>Kunden</h2>
+    <p class="sub">Importierte Stammkunden aus deinen bisherigen Rechnungen. Dubletten werden beim Speichern gewarnt.</p>
+    <div class="card">
+      <label for="custSearch">Suche</label><input id="custSearch" placeholder="Name, PLZ, Ort …">
+      <div class="btnrow"><button class="btn small" id="btnCustNew">＋ Neuer Kunde</button></div>
+      <div id="custForm" class="hidden">
+        <input type="hidden" id="cId">
+        <label for="cName">Name / Firma</label><input id="cName">
+        <label for="cAddress">Adresse</label><textarea id="cAddress" rows="2"></textarea>
+        <div class="row"><div><label for="cPhone">Telefon</label><input id="cPhone"></div><div><label for="cEmail">E-Mail</label><input id="cEmail"></div></div>
+        <label for="cNotes">Notizen</label><textarea id="cNotes" rows="2"></textarea>
+        <div class="btnrow"><button class="btn green small" id="btnCustSave">💾 Kunde speichern</button><button class="btn ghost small" id="btnCustCancel">Abbrechen</button></div>
+      </div>
+    </div>
+    <div id="custListView"></div>
+  </section>
+
+  <!-- ============ KATALOG ============ -->
+  <section class="view" id="view-catalog">
+    <h2>Leistungs- &amp; Materialkatalog</h2>
+    <p class="sub">Aus deinen bisherigen Rechnungen abgeleitet (übliche Preise). Nur Leistungen deines Unternehmens – jederzeit änderbar.</p>
+    <div class="card">
+      <input type="hidden" id="sId">
+      <label for="sName">Name</label><input id="sName">
+      <label for="sDesc">Professionelle Beschreibung</label><textarea id="sDesc" rows="2"></textarea>
+      <div class="row3">
+        <div><label for="sPrice">Preis (€)</label><input id="sPrice" type="number" min="0" step="0.01"></div>
+        <div><label for="sUnit">Einheit</label><select id="sUnit"><option>Pauschale</option><option>Stunde</option><option>Stück</option><option>Stunden</option><option>m</option></select></div>
+        <div><label for="sCategory">Art</label><select id="sCategory"><option value="arbeit">Arbeit</option><option value="material">Material</option><option value="anfahrt">Anfahrt</option></select></div>
+      </div>
+      <label for="sSynonyms">Erkennungsbegriffe (kommagetrennt, auch Arabisch möglich)</label><input id="sSynonyms" placeholder="küchenmontage, küche aufbauen, تجميع مطبخ">
+      <div class="btnrow"><button class="btn green small" id="btnSvcSave">💾 Leistung speichern</button><button class="btn ghost small" id="btnSvcCancel">Neu / Leeren</button></div>
+    </div>
+    <div id="svcList"></div>
+  </section>
+
+  <!-- ============ AUSGABEN ============ -->
+  <section class="view" id="view-expenses">
+    <h2>Ausgaben</h2>
+    <p class="sub">Material, Werkzeug, MyHammer-Gebühren u. a. Beleg fotografieren – OCR schlägt Betrag/Vorlieferant vor.</p>
+    <div class="card">
+      <input type="file" id="expPhoto" accept="image/*" class="hidden">
+      <div class="btnrow" style="margin-top:0"><button class="btn" id="btnExpPhoto">📸 Beleg fotografieren / hochladen</button></div>
+      <div id="expAiStatus" class="infobox hidden"></div>
+      <label for="eVendor">Lieferant / Bezeichnung</label><input id="eVendor">
+      <div class="row3">
+        <div><label for="eAmount">Betrag (€)</label><input id="eAmount" type="number" step="0.01" min="0"></div>
+        <div><label for="eDate">Datum</label><input type="date" id="eDate"></div>
+        <div><label for="eCategory">Kategorie</label><select id="eCategory"><option>Material</option><option>Werkzeug</option><option>Anfahrt / Fahrzeug</option><option>Gebühren (z. B. MyHammer)</option><option>Sonstige</option></select></div>
+      </div>
+      <label for="eNote">Notiz</label><input id="eNote">
+      <div class="btnrow"><button class="btn green small" id="btnExpSave">💾 Ausgabe speichern</button><button class="btn ghost small" id="expExportCsv">📤 Ausgaben-CSV</button></div>
+    </div>
+    <div id="expList"></div>
+  </section>
+
+  <!-- ============ EINSTELLUNGEN ============ -->
+  <section class="view" id="view-settings">
+    <h2>Einstellungen &amp; KI</h2>
+    <p class="sub">Alles ohne Codeänderung einstellbar. API-Schlüssel bleiben auf diesem Gerät und sind im Export standardmäßig entfernt.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0">🏢 Firmendaten (aus deinen Vorlagen übernommen)</h3>
+      <div class="row">
+        <div><label for="coName">Name</label><input id="coName"></div>
+        <div><label for="coBrand">Zusatz</label><input id="coBrand"></div>
+      </div>
+      <label for="coAddress">Anschrift (Zeilenumbruch möglich)</label><textarea id="coAddress" rows="2"></textarea>
+      <div class="row">
+        <div><label for="coPhone">Telefon</label><input id="coPhone"></div>
+        <div><label for="coEmail">E-Mail</label><input id="coEmail"></div>
+      </div>
+      <div class="row">
+        <div><label for="coWebsite">Webseite</label><input id="coWebsite"></div>
+        <div><label for="coTax">Steuernummer</label><input id="coTax"></div>
+      </div>
+      <div class="row">
+        <div><label for="coIban">IBAN</label><input id="coIban"></div>
+        <div><label for="coBic">BIC</label><input id="coBic"></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="coKlein"> Kleinunternehmer nach §19 UStG (Standard für neue Rechnungen)</label>
+      <div class="btnrow"><button class="btn green small" id="btnCompanySave">💾 Firmendaten speichern</button></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">🤖 KI-Provider-Manager</h3>
+      <div class="row">
+        <div><label for="aiMode">Betriebsart</label>
+          <select id="aiMode"><option value="local">Nur lokal (empfohlen, kostenlos, keine Datenweitergabe)</option><option value="external">Lokal + externe Anbieter als Fallback</option></select></div>
+        <div><label for="whisperModel">Lokales Whisper-Modell (Sprache)</label>
+          <select id="whisperModel">
+            <option value="Xenova/whisper-tiny">whisper-tiny (schnell, ~40 MB)</option>
+            <option value="Xenova/whisper-base">whisper-base (ausgewogen, ~80 MB)</option>
+            <option value="Xenova/whisper-small" selected>whisper-small (besser DE/AR, ~250 MB)</option>
+            <option value="Xenova/distil-whisper/distil-large-v3">distil-large-v3 (genauer, groß/langsam)</option>
+          </select><small class="hint">Modell wird einmalig geladen und danach auf dem Gerät gecacht. Auf dem iPhone ist „small“ ein guter Mittelwert.</small></div>
+      </div>
+      <div class="row">
+        <div><label for="ocrLangs">Lokale OCR-Sprachen (Tesseract)</label>
+          <select id="ocrLangs"><option value="deu+eng">Deutsch + Englisch</option><option value="ara+deu+eng">Arabisch + Deutsch + Englisch</option><option value="deu">Nur Deutsch</option></select></div>
+        <div><label>Datenschutz</label>
+          <label class="switch"><input type="checkbox" id="aiPrivacyStrict" checked> Kundennamen/Adressen vor externem Versand anonymisieren</label>
+          <label class="switch"><input type="checkbox" id="aiSendCustomer"> Kundendaten bewusst an Anbieter senden (nur mit Einwilligung deines Kunden)</label></div>
+      </div>
+      <div id="providerCards"></div>
+      <h3>Fallback-Reihenfolge (oberster verfügbarer Anbieter gewinnt)</h3>
+      <div id="aiFallback"></div>
+      <small class="hint">Aktive Anbieter mit Schlüssel und Modell werden der Reihe nach versucht. Fehler/Kontingente erscheinen im Protokoll.</small>
+      <div class="btnrow"><button class="btn green small" id="btnAiSave">💾 KI-Einstellungen speichern</button></div>
+      <h3>Protokoll / Kostenübersicht</h3>
+      <p class="sub">Lokale Verarbeitung ist kostenlos. Bei externen Anbietern sind Free-Kontingente üblich; Token-Verbrauch wird hier protokolliert. Kosten ≠ 0 nur, wenn du ein kostenpflichtiges Modell/Guthaben nutzt – das siehst du in deinem Anbieter-Konto.</p>
+      <div id="aiCallLog"></div>
+      <div class="btnrow"><button class="btn ghost small" id="btnClearLog">Protokoll löschen</button></div>
+      <div class="infobox">
+        <b>Welche kostenlosen Anbieter?</b> Google Gemini über AI Studio, Groq (Free-Kontingent) und OpenRouter-Free-Modelle sind für den Einstieg ohne Kreditkarte gedacht. Hugging Face Router ist ebenfalls nutzbar (Token nötig). OpenAI ist optional/kostenpflichtig. Limits ändern sich bei den Anbietern – vor produktivem Einsatz im jeweiligen Konto prüfen. Die App funktioniert auch <b>komplett ohne jeden Schlüssel</b> (lokaler Parser + Whisper + Tesseract).
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">💾 Daten &amp; Backup</h3>
+      <p class="sub">Keine Cloud, kein Konto. Sichere deine Daten regelmäßig, z. B. vor einem Gerätewechsel.</p>
+      <div class="btnrow">
+        <button class="btn small" id="btnExportData">Export (ohne API-Schlüssel)</button>
+        <button class="btn ghost small" id="btnImportDataBtn">Import</button>
+        <input type="file" id="btnImportData" accept=".json" class="hidden">
+        <button class="btn ghost small" id="btnExportInvoicesCsv">Rechnungen CSV</button>
+        <button class="btn ghost small" id="btnExportExpensesCsv">Ausgaben CSV</button>
+        <button class="btn danger small" id="btnResetData">Alles zurücksetzen</button>
+      </div>
+      <p class="sub" style="margin-top:10px">Hinweis: Wenn du API-Schlüssel in den Einstellungen einträgst, bleiben sie nur in diesem Browser-Profil auf diesem Gerät (localStorage). Sie stehen nicht im Quellcode und werden beim Export entfernt. Niemals ein Schlüssel-Foto/-Screenshot teilen.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bottomnav" aria-label="Hauptnavigation">
+  <button data-view="dashboard" class="active"><span class="ic">🏠</span>Start</button>
+  <button data-view="editor"><span class="ic">🧾</span>Rechnung</button>
+  <button data-view="invoices"><span class="ic">📂</span>Dokumente</button>
+  <button data-view="customers"><span class="ic">👥</span>Kunden</button>
+  <button data-view="catalog"><span class="ic">🧰</span>Katalog</button>
+  <button data-view="expenses"><span class="ic">🧮</span>Ausgaben</button>
+  <button data-view="settings"><span class="ic">⚙️</span>Einstellungen</button>
+</nav>
+
+<div id="toast"></div>
+<div class="modalback" id="confirmModal">
+  <div class="modal"><h3 id="confirmTitle" style="margin-top:0">Bestätigen</h3><div id="confirmText"></div>
+    <div class="btnrow"><button class="btn green small" id="confirmOk">Ja, weiter</button><button class="btn ghost small" id="confirmCancel">Abbrechen</button></div></div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
