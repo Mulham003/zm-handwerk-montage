@@ -1,17 +1,18 @@
 import { lazy, Suspense } from "react";
 import Navbar from "@/components/site/Navbar";
 import Hero from "@/components/site/Hero";
-import ServiceCategories from "@/components/site/ServiceCategories";
-import Services from "@/components/site/Services";
-import Process from "@/components/site/Process";
-import Reviews from "@/components/site/Reviews";
-import Pricing from "@/components/site/Pricing";
 import SiteFooter from "@/components/site/SiteFooter";
 import { SiteContentProvider } from "@/hooks/useSiteContent";
 import { ServicesProvider } from "@/hooks/useServices";
 
-// Rechner und Terminkalender liegen unterhalb des sichtbaren Bereichs und
-// werden nachgeladen – so bleibt das Start-Bundle klein (schnelleres LCP).
+// Alle Bereiche unterhalb des Hero werden erst nach dem ersten Zeichnen
+// geladen. Das hält das Start-Bundle klein und den ersten Aufbau schnell
+// (FCP/LCP, Blockierzeit) – die Besucher sehen den Hero sofort.
+const ServiceCategories = lazy(() => import("@/components/site/ServiceCategories"));
+const Services = lazy(() => import("@/components/site/Services"));
+const Process = lazy(() => import("@/components/site/Process"));
+const Reviews = lazy(() => import("@/components/site/Reviews"));
+const Pricing = lazy(() => import("@/components/site/Pricing"));
 const PriceCalculator = lazy(() => import("@/components/site/PriceCalculator"));
 const BookingCalendar = lazy(() => import("@/components/site/BookingCalendar"));
 
@@ -19,8 +20,8 @@ function BereichPlatzhalter({ id, label }) {
   return (
     <section id={id} className="zm-section" aria-busy="true" aria-label={label}>
       <div className="mx-auto max-w-6xl px-5">
-        <p className="zm-eyebrow">{label}</p>
-        <div className="mt-6 h-40 animate-pulse rounded-xl border border-border bg-card/60" aria-hidden="true" />
+        <div className="h-24 w-48 rounded-md bg-muted/70" aria-hidden="true" />
+        <div className="mt-6 h-56 rounded-xl border border-border bg-card/60" aria-hidden="true" />
       </div>
     </section>
   );
@@ -40,11 +41,21 @@ export default function Home() {
           <Navbar />
           <main id="main">
             <Hero />
-            <ServiceCategories />
-            <Services />
-            <Process />
-            <Reviews />
-            <Pricing />
+            <Suspense fallback={<BereichPlatzhalter id="kategorien" label="Leistungsbereiche" />}>
+              <ServiceCategories />
+            </Suspense>
+            <Suspense fallback={<BereichPlatzhalter id="leistungen" label="Leistungen" />}>
+              <Services />
+            </Suspense>
+            <Suspense fallback={<BereichPlatzhalter id="ablauf" label="Ablauf" />}>
+              <Process />
+            </Suspense>
+            <Suspense fallback={<BereichPlatzhalter id="bewertungen" label="Kundenstimmen" />}>
+              <Reviews />
+            </Suspense>
+            <Suspense fallback={<BereichPlatzhalter id="preise" label="Preise" />}>
+              <Pricing />
+            </Suspense>
             <Suspense fallback={<BereichPlatzhalter id="rechner" label="Preisrechner" />}>
               <PriceCalculator />
             </Suspense>

@@ -98,6 +98,8 @@ export default function Hero() {
                 sizes={isDefaultLogo ? "(min-width: 768px) 448px, 90vw" : undefined}
                 width={800}
                 height={800}
+                fetchPriority="high"
+                decoding="async"
                 alt="ZM – Handwerk & Montage Berlin"
                 className="h-auto w-full"
                 fittingType="fit"
