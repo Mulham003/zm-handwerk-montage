@@ -1,4 +1,11 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+﻿/* Schriften lokal (public/fonts) – kein Aufruf an Google Fonts mehr */
+@font-face{font-family:'Inter';font-style:normal;font-weight:300;font-display:swap;src:url('/fonts/Inter-300.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/Inter-400.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/Inter-500.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Inter-600.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/Playfair-Display-500.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/Playfair-Display-600.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/Playfair-Display-700.woff2') format('woff2')}
 
 @tailwind base;
 @tailwind components;
@@ -17,7 +24,7 @@
     --secondary: 35 45% 61%;
     --secondary-foreground: 27 16% 14%;
     --muted: 38 28% 90%;
-    --muted-foreground: 30 12% 42%;
+    --muted-foreground: 30 14% 34%;
     --accent: 35 45% 61%;
     --accent-foreground: 27 16% 14%;
     --destructive: 0 72% 51%;
@@ -182,6 +189,19 @@ html[data-zm-lang="ar"] [data-radix-popper-content-wrapper] {
 :focus-visible {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
+}
+
+/* Gold auf dunklem Grund: dunkles Markengold ist dort zu kontrastarm,
+   deshalb in dunklen Kontexten das hellere Gold der Dark-Palette. */
+.bg-foreground .text-primary,
+.bg-foreground .hover\:text-primary:hover {
+  color: hsl(45 64% 62%);
+}
+.bg-foreground .border-primary {
+  border-color: hsl(45 64% 62%);
+}
+.bg-foreground .bg-primary {
+  background-color: hsl(45 64% 52%);
 }
 
 /* Bewegung reduzieren, wenn das Betriebssystem es wünscht */

@@ -12,6 +12,11 @@ const ADDRESS = "Märkische Zeile, 13439 Berlin";
 const STAND = "Dezember 2026";
 
 const CSS = `
+@font-face{font-family:'Inter';src:url('/fonts/Inter-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/Inter-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/Inter-600.woff2') format('woff2');font-weight:500 700;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('/fonts/Playfair-Display-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url('/fonts/Playfair-Display-700.woff2') format('woff2');font-weight:700;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#faf9f7;--fg:#1a1a1a;--muted:#6b6b6b;--primary:#c9a44c;--primary-dark:#b8933a;--card:#fff;--border:#e8e4dc;--radius:12px}
 @media(prefers-color-scheme:dark){:root{--bg:#121110;--fg:#f5f5f5;--muted:#a8a8a8;--primary:#d4b85c;--primary-dark:#c9a44c;--card:#1c1b19;--border:#2a2825}}
@@ -72,9 +77,6 @@ function shell({ slug, title, description, heading, sub, body }) {
   <meta property="og:description" content="${description}" />
   <meta property="og:image" content="${BASE}/logo.jpg" />
   <meta property="og:site_name" content="ZM Handwerk & Montage" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">${JSON.stringify(breadcrumb, null, 2)}</script>
   <style>${CSS}</style>
 </head>
