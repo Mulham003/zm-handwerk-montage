@@ -91,7 +91,7 @@ function shell({ slug, title, description, heading, sub, body }) {
       </nav>
     </div>
   </header>
-  <main>
+  <main id="main">
     <p class="crumbs"><a href="/">Startseite</a> › ${heading}</p>
     <h1>${heading}</h1>
     <p class="sub">${sub}</p>

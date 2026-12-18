@@ -13,5 +13,18 @@ export default defineConfig({
   },
   plugins: [
     react(),
-  ]
+  ],
+  build: {
+    rollupOptions: {
+      output: {
+        // Stabile Vendor-Chunks: React/Router ändern sich selten und bleiben
+        // beim nächsten Deploy im Browser-Cache.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (/node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run)[\\/]/.test(id)) return "react";
+          if (/node_modules[\\/]lucide-react[\\/]/.test(id)) return "icons";
+        }
+      }
+    }
+  }
 });
