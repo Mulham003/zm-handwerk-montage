@@ -85,7 +85,7 @@ export default function Hero() {
               href={phoneHref(content.phone)}
               className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition hover:text-primary"
             >
-              <Phone className="h-4 w-4 text-primary" /> {content.phone}
+              <Phone className="h-4 w-4 text-primary" />{` ${content.phone}`}
             </a>
           </div>
 
@@ -98,7 +98,7 @@ export default function Hero() {
                 sizes={isDefaultLogo ? "(min-width: 768px) 448px, 90vw" : undefined}
                 width={800}
                 height={800}
-                fetchPriority="high"
+                fetchpriority="high"
                 decoding="async"
                 alt="ZM – Handwerk & Montage Berlin"
                 className="h-auto w-full"

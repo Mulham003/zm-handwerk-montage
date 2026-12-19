@@ -5,6 +5,9 @@ import pluginReactHooks from "eslint-plugin-react-hooks";
 import pluginUnusedImports from "eslint-plugin-unused-imports";
 
 export default [
+  // Build-Artefakte enthalten gebündelte Bibliotheken mit fremden
+  // eslint-directives – die dürfen nicht gelintet werden.
+  { ignores: ["dist/**", "dist-dev/**"] },
   {
     files: [
       "src/components/**/*.{js,mjs,cjs,jsx}",

@@ -9,7 +9,14 @@ import { applyStoredTheme } from '@/lib/theme'
 applyStoredTheme()
 
 // Sofort rendern – die Seite darf nicht auf Netzwerkaufrufe warten (LCP).
-ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+// Die statische Vorschau in index.html wird hydriert, damit der erste
+// Bildschirm sofort sichtbar bleibt und nicht neu aufgebaut werden muss.
+const rootEl = document.getElementById('root')
+if (rootEl.hasChildNodes()) {
+  ReactDOM.hydrateRoot(rootEl, <App />)
+} else {
+  ReactDOM.createRoot(rootEl).render(<App />)
+}
 
 // PWA: Service-Worker global registrieren, damit die Seite auf Android/iOS
 // als App installierbar ist (»Zum Startbildschirm hinzufügen«) und offline läuft.
