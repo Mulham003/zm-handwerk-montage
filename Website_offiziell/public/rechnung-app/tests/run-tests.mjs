@@ -55,6 +55,13 @@ t('Status: teilbezahlt / überfällig', () => {
   inv.payments = [{ amountCents: 5000 }];
   assert.equal(effectiveStatus(inv), 'teilbezahlt');
 });
+t('Status: manuelle Auswahl hat Vorrang', () => {
+  const inv = { vatMode: 'klein', dueDate: '2020-01-01', items: [{ qty: 1, unitPriceCents: 10000 }], payments: [] };
+  assert.equal(effectiveStatus({ ...inv, status: 'bezahlt' }), 'bezahlt');
+  assert.equal(effectiveStatus({ ...inv, status: 'teilbezahlt' }), 'teilbezahlt');
+  assert.equal(effectiveStatus({ ...inv, status: 'entwurf' }), 'entwurf');
+  assert.equal(effectiveStatus({ ...inv, status: 'offen' }), 'ueberfaellig');
+});
 t('Deutsche Zahlwörter', () => {
   assert.equal(germanNumberWord('neunzig'), 90);
   assert.equal(germanNumberWord('fünfunddreißig'), 35);

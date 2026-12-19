@@ -299,9 +299,8 @@ async function saveInvoice(silent = false) {
   if (!draft.id) draft.id = uid();
   draft.year = (draft.date || todayISO()).slice(0, 4);
   const calc = calcInvoice(draft);
-  if (draft.status !== 'entwurf') {
-    draft.status = calc.remainingUnsignedCents <= 0 && calc.paidCents > 0 ? 'bezahlt' : calc.paidCents > 0 ? 'teilbezahlt' : (draft.status === 'bezahlt' ? 'bezahlt' : 'offen');
-  }
+  // Manuell gewaehlten Bezahlstatus respektieren (offen/bezahlt/teilbezahlt/entwurf).
+  if (!['offen', 'bezahlt', 'teilbezahlt', 'entwurf'].includes(draft.status)) draft.status = 'offen';
   const idx = state.invoices.findIndex((i) => i.id === draft.id);
   const copy = clone(draft);
   if (idx >= 0) state.invoices[idx] = copy; else state.invoices.unshift(copy);
@@ -309,14 +308,13 @@ async function saveInvoice(silent = false) {
   if (!silent) toast('Gespeichert: ' + (draft.number || 'ohne Nummer'));
   return true;
 }
-async function downloadPdf() {
-  syncDraftFromForm();
-  const calc = calcInvoice(draft);
-  if (!draft.items.some((i) => i.description) && !draft.number) toast('Tipp: Bitte Nummer/Positionen prüfen, bevor du die finale PDF versiehst.');
+async function downloadInvoicePdf(inv) {
+  const calc = calcInvoice(inv);
+  if (!inv.items.some((i) => i.description) && !inv.number) toast('Tipp: Bitte Nummer/Positionen prüfen, bevor du die finale PDF versiehst.');
   setAiStatus('PDF wird erstellt …');
   try {
-    const blob = await generateInvoicePdfBlob(draft, state.company, calc);
-    const fname = invoiceFileName(draft, calc);
+    const blob = await generateInvoicePdfBlob(inv, state.company, calc);
+    const fname = invoiceFileName(inv, calc);
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = fname;
     document.body.appendChild(a); a.click(); a.remove();
@@ -326,6 +324,10 @@ async function downloadPdf() {
     clearAiStatus();
     toast('PDF fehlgeschlagen: ' + e.message + ' (Internet für die PDF-Bibliothek nötig, danach gecacht)');
   }
+}
+async function downloadPdf() {
+  syncDraftFromForm();
+  await downloadInvoicePdf(draft);
 }
 // ---------- KI-Flows ----------
 function setAiStatus(msg, progressPct = null) {
@@ -527,7 +529,7 @@ function renderInvoices() {
   box.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', async () => {
     const inv = state.invoices.find((i) => i.id === b.dataset.id); if (!inv) return;
     if (b.dataset.act === 'open') openInvoice(inv.id);
-    else if (b.dataset.act === 'pdf') { draft = clone(inv); editingId = inv.id; await downloadPdf(); }
+    else if (b.dataset.act === 'pdf') { await downloadInvoicePdf(inv); }
     else if (b.dataset.act === 'paid') {
       const c = calcInvoice(inv);
       inv.payments = [...(inv.payments || []), { id: uid(), date: todayISO(), amountCents: c.remainingUnsignedCents, method: 'Überweisung', note: 'Als bezahlt markiert' }];

@@ -81,12 +81,14 @@ export function calcInvoice(inv) {
   };
 }
 export function effectiveStatus(inv, calc) {
-  if (inv.status === 'entwurf') return 'entwurf';
+  // Manuell gewaehlter Status hat Vorrang vor der automatischen Ableitung.
+  const manual = inv && inv.status;
+  if (manual === 'entwurf' || manual === 'bezahlt' || manual === 'teilbezahlt') return manual;
   const c = calc || calcInvoice(inv);
   if (c.remainingUnsignedCents <= 0 && (c.paidCents > 0 || c.grossUnsignedCents === 0)) return 'bezahlt';
   if (c.paidCents > 0) return 'teilbezahlt';
   if (inv.dueDate && inv.dueDate < todayISO() && c.remainingUnsignedCents > 0) return 'ueberfaellig';
-  return inv.status === 'bezahlt' ? 'bezahlt' : 'offen';
+  return 'offen';
 }
 /** Nächste freie Nummer im Format "NN/JJJJ" auf Basis vorhandener Nummern (warnt bei Duplikaten extern). */
 export function nextInvoiceNumber(invoices, dateISO) {
