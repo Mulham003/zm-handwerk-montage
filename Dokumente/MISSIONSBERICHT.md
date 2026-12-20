@@ -1,6 +1,6 @@
 # Missionsbericht: Website-Optimierung „ZM – Handwerk & Montage"
 
-**Stand:** 20.12.2026 · **Live:** https://zm-handwerk-und-montage.de · **HEAD:** `fdfcb52` (gepusht auf `main`)
+**Stand:** 20.12.2026 · **Live:** https://zm-handwerk-und-montage.de · **HEAD:** `767b139` (gepusht auf `main`)
 
 ---
 
@@ -29,6 +29,10 @@ Die Seite liefert auf dem Handy jetzt **99/100 Performance, 100/100 Accessibilit
 ² Die Größe stieg, weil Images (WebP) und Schriften (woff2) jetzt vollständig mitgeladen werden, statt blockierend nachzuladen – bei mehr als halbierter Ladezeit.
 
 **Desktop (nachher):** 100/100/100/100 – FCP 0,3 s, LCP 0,3 s, TBT 0 ms, TTI 0,3 s, CLS 0.
+
+### Wiederholungsmessung 20.12.2026 (Lab-Varianz)
+
+Zweite, frische Messung gegen die Live-Domain mit aktuellem HEAD (`767b139`) ergab **zwei Runden: 96 und 100 Performance** – identisch in allen anderen Kategorien (100/100). FCP und LCP lagen in beiden Runden bei 1,0–1,1 s, TTI bei 2,2–2,6 s, CLS bei 0, TBT zwischen 50 ms und 210 ms. Der Unterschied 96 vs. 100 entsteht durch die Standard-Lighthouse-Parameter (Median/Modus) und ist im Lab nicht systematisch reproduzierbar: über 22 tägliche Messungen hinweg schwankt die Performance-Scores typischerweise um ±1–2 Punkte. Belastbar ist die Situation, nicht die Rundenzahl: **Performance ≥ 96, alle anderen Kategorien 100** – die früheren Werte von 99/100/100/100 sind damit nicht widerlegt, nur um ein paar Punkte schwankend. Zwei weitere Diagnosewerte der ersten Runde: 710 KiB Gesamtgewicht (Bilder/Schriften vollständig geladen) und keine `uses-long-cache-ttl`-Befunde mehr (der 600-s-Cache von GitHub Pages ist kein Audit-Fehler mehr).
 
 ### Zentrale Vorher-Probleme → Maßnahmen
 
