@@ -85,7 +85,8 @@ export function effectiveStatus(inv, calc) {
   const manual = inv && inv.status;
   if (manual === 'entwurf' || manual === 'bezahlt' || manual === 'teilbezahlt') return manual;
   const c = calc || calcInvoice(inv);
-  if (c.remainingUnsignedCents <= 0 && (c.paidCents > 0 || c.grossUnsignedCents === 0)) return 'bezahlt';
+  // Offene Rechnungen mit 0,00 € Gesamtbetrag (z. B. frischer Entwurf) gelten nicht als bezahlt.
+  if (c.remainingUnsignedCents <= 0 && c.paidCents > 0) return 'bezahlt';
   if (c.paidCents > 0) return 'teilbezahlt';
   if (inv.dueDate && inv.dueDate < todayISO() && c.remainingUnsignedCents > 0) return 'ueberfaellig';
   return 'offen';

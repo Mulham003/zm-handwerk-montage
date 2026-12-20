@@ -62,6 +62,11 @@ t('Status: manuelle Auswahl hat Vorrang', () => {
   assert.equal(effectiveStatus({ ...inv, status: 'entwurf' }), 'entwurf');
   assert.equal(effectiveStatus({ ...inv, status: 'offen' }), 'ueberfaellig');
 });
+t('Status: leerer Entwurf (0,00 €) ist nicht automatisch bezahlt', () => {
+  const inv = { vatMode: 'klein', dueDate: '2099-01-01', items: [{ qty: 1, unitPriceCents: 0 }], payments: [], status: 'offen' };
+  assert.equal(effectiveStatus(inv), 'offen');
+  assert.equal(effectiveStatus({ ...inv, status: 'bezahlt' }), 'bezahlt');
+});
 t('Deutsche Zahlwörter', () => {
   assert.equal(germanNumberWord('neunzig'), 90);
   assert.equal(germanNumberWord('fünfunddreißig'), 35);
