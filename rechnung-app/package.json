@@ -1,0 +1,8 @@
+{
+  "name": "zm-rechnungsapp",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "KI-gestützte Rechnungsapp für ZM Handwerk & Montage (lokal auf dem iPhone, PWA)",
+  "scripts": { "test": "node tests/run-tests.mjs" }
+}

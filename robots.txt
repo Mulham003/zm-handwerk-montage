@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://zm-handwerk-und-montage.de/sitemap.xml

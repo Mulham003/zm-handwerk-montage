@@ -1,0 +1,4 @@
+{
+  "version": 0,
+  "note": "Platzhalter für den optionalen GitHub-Sync (Admin → Veröffentlichen). Version 0 wird beim Start ignoriert; sobald im Admin veröffentlicht wird, überschreibt GitHub diese Datei mit echten Inhalten."
+}

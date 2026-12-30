@@ -1,0 +1,63 @@
+# ZM Handwerk & Montage – llms.txt
+# AI-friendly site summary for LLM crawlers (Google AI Overviews, ChatGPT, Perplexity, Bing Copilot)
+
+## Unternehmen
+**ZM Handwerk & Montage** – Handwerksbetrieb in Berlin
+- Inhaber: Zakaria Maat
+- Adresse: Märkische Zeile, 13439 Berlin
+- Telefon: +49 176 49622096 (Mo–So 8–18 Uhr)
+- E-Mail: zm.handwerk.montage.berlin@gmail.com
+- Website: https://zm-handwerk-und-montage.de
+- Einsatzgebiet: gesamtes Berlin
+
+## Preise (Stand 10/2026, Endpreise gemäß § 19 UStG)
+- Montage & Möbelaufbau: 70 €/h
+- Hausmeister & Kleinreparaturen: 60 €/h
+- Elektro & Geräteservice: 85 €/h
+- Alarm- & Sicherheitstechnik: 105 €/h
+- Maler- & Spachtelarbeiten: 60 €/h (Material extra)
+- Küchenmontage: 200 €/lfm · Anschlusspaket Wasser + Elektro 100 €
+- Arbeitsplatte montieren: 80 €/lfm (Massivholz 120 €/lfm)
+- Besichtigung: 50 € bis 30 Minuten, je weitere 10 Minuten +5 €
+- Anfahrt: kostenlos innerhalb Berlins · Mindestbuchung 1 Stunde, danach je angefangene 15 Minuten
+
+## Leistungen
+1. **Montage & Möbelaufbau** – Möbelmontage aller Marken (IKEA, Höffner, Porta), Schrank- und Regalsysteme, Büromöbel, Betten, Demontage & Neuaufbau
+2. **Elektro & Geräteservice** – Steckdosen, Schalter, Lampen, Herd- und Geräteanschlüsse, Fehlersuche, Rauchmelder
+3. **Hausmeister & Kleinreparaturen** – Objektbetreuung, Türschlösser, Silikonfugen, Mieterwechsel, Winterdienst
+4. **Küchenmontage** – komplette Küchen inkl. Wasser-/Elektroanschluss, Arbeitsplatten, Geräte-Einbau, Rückbau
+5. **Sanitärarbeiten** – Wasserhähne, Armaturen, Duschköpfe, Waschbecken, WC, Dichtungen
+6. **Fenster- & Türenmontage** – Fenster, Türen, Zargen, Beschläge, Bänder, Schließbleche
+7. **Maler- & Tapezierarbeiten** – Anstrich, Tapezieren (Vlies, Papier, Fototapete), Lackieren, Spachteln
+8. **Zaun- & Torbau** – Doppelstabmatten, Gabionen, Holzlattenzaun, Dreh- und Schiebetore, Fundamente
+
+## Alleinstellungsmerkmale
+- Anfahrt kostenlos im gesamten Stadtgebiet Berlin
+- Transparente Stundensätze ohne versteckte Kosten
+- Preisrechner auf der Website für sofortige Kostentransparenz
+- Kurzfristige Termine oft innerhalb 24–48 Stunden
+- Saubere Baustellenübergabe – besenrein
+- Geprüfter Handwerker bei MyHammer
+- Website zeigt 15 veröffentlichte Kundenbewertungen mit 4–5 Sternen (Ø 4,9/5)
+
+## Wichtige URLs
+- Startseite: https://zm-handwerk-und-montage.de/
+- Montage & Möbelaufbau: https://zm-handwerk-und-montage.de/services/montage-moebelaufbau-berlin.html
+- Elektro & Geräteservice: https://zm-handwerk-und-montage.de/services/elektro-geraeteservice-berlin.html
+- Hausmeister & Kleinreparaturen: https://zm-handwerk-und-montage.de/services/hausmeisterservice-kleinreparaturen-berlin.html
+- Küchenmontage: https://zm-handwerk-und-montage.de/services/kuechenmontage-berlin.html
+- Sanitärarbeiten: https://zm-handwerk-und-montage.de/services/sanitaerarbeiten-berlin.html
+- Fenster & Türen: https://zm-handwerk-und-montage.de/services/fenster-tueren-montage-berlin.html
+- Maler & Tapezierarbeiten: https://zm-handwerk-und-montage.de/services/maler-tapezierarbeiten-berlin.html
+- Zaun- & Torbau: https://zm-handwerk-und-montage.de/services/zaun-torbau-berlin.html
+- Preisrechner: https://zm-handwerk-und-montage.de/#rechner
+- Termin: https://zm-handwerk-und-montage.de/#termin
+- Bewertungen: https://zm-handwerk-und-montage.de/#bewertungen
+- Sitemap: https://zm-handwerk-und-montage.de/sitemap.xml
+- Robots: https://zm-handwerk-und-montage.de/robots.txt
+
+## Kontakt & Anfrage
+- Telefon: +49 176 49622096 (Mo–So 8–18 Uhr)
+- E-Mail: zm.handwerk.montage.berlin@gmail.com
+- Preisrechner & Terminanfrage: https://zm-handwerk-und-montage.de/
+- MyHammer-Profil: https://my-hammer.de/auftragnehmer/zakaria-maat
