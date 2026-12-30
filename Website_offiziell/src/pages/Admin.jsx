@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { LogOut, CalendarDays, Star, Eye, Smartphone, Share2, KeyRound, Globe, Phone } from "lucide-react";
+import { FileText, LogOut, CalendarDays, Star, Eye, Smartphone, Share2, KeyRound, Globe, Phone } from "lucide-react";
 import { enableArabic, disableArabic, isArabicPreview, getPreviewLang, setPreviewLang } from "@/lib/i18n";
 import { useAuth } from "@/lib/AuthContext";
 import { refreshAdminSession, touchAdminSession } from "@/lib/auth";
@@ -146,6 +146,9 @@ export default function Admin() {
                   <span className="hidden text-background/60 sm:inline">– Inhalte direkt per Stiftsymbol bearbeiten</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  <a href="/rechnung-app/" className="inline-flex min-h-10 items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+                    <FileText className="h-4 w-4" aria-hidden="true" /> Rechnungen
+                  </a>
                   {installEvent && (
                     <Button size="sm" variant="secondary" onClick={installApp}>
                       <Smartphone className="h-4 w-4" /> App installieren

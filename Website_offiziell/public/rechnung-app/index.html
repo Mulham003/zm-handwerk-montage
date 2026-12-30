@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="gate-locked">
+<html lang="de" class="gate-locked starting">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,9 +10,22 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="styles.css">
-<style>html.gate-locked body > :not(#gateOverlay) { display: none !important; }</style>
+<style>
+html.gate-locked body > :not(#gateOverlay):not(#startup),
+html.starting body > :not(#gateOverlay):not(#startup),
+html:not(.starting) #startup, #gateOverlay:not([hidden]) ~ #startup {display:none!important}
+#startup {max-width:28rem;margin:12vh auto;padding:24px;color:#1d2733;background:white;border-radius:14px;font:16px/1.5 system-ui}
+#startup a, .admin-back {display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+.admin-back {font-size:14px;font-weight:600;color:#174e43}
+</style>
 </head>
 <body>
+<div id="startup" role="status">
+  <strong>ZM · Rechnungen</strong>
+  <p id="startMessage">Rechnungsapp wird geladen …</p>
+  <noscript>Bitte JavaScript aktivieren.</noscript>
+  <a href="./">Erneut laden</a> <a href="/admin">Zum Adminbereich</a>
+</div>
 <header class="topbar">
   <div class="logo">ZM</div>
   <h1>Zakaria Maat<small>HANDWERK &amp; MONTAGE · RECHNUNGEN</small></h1>
@@ -23,7 +36,9 @@
 <main>
   <!-- ============ DASHBOARD ============ -->
   <section class="view active" id="view-dashboard">
-    <h2>Dashboard</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <h2>Dashboard</h2><a class="admin-back" href="/admin">← Adminbereich</a>
+    </div>
     <p class="sub">Heute, <span id="todayLabel"></span> · Alle Daten bleiben auf diesem Gerät, bis du exportierst.</p>
     <div class="kpis">
       <div class="kpi"><div class="k">Bezahlt (Monat)</div><div class="v green" id="dashMonthPaid">0,00 €</div></div>
@@ -349,7 +364,35 @@
     <div class="btnrow"><button class="btn green small" id="confirmOk">Ja, weiter</button><button class="btn ghost small" id="confirmCancel">Abbrechen</button></div></div>
 </div>
 
-<script type="module" src="gate.js?v=5"></script>
-<script type="module" src="app.js"></script>
+<script>
+(function () {
+  var message = document.getElementById('startMessage');
+  window.addEventListener('zm-start-error', function (event) {
+    message.textContent = event.detail || 'Start fehlgeschlagen. Bitte die Verbindung prüfen und erneut laden.';
+  });
+  setTimeout(function () {
+    if (message.textContent === 'Rechnungsapp wird geladen …') {
+      message.textContent = 'Das Laden dauert länger. Bitte die Verbindung prüfen oder erneut laden.';
+    }
+  }, 10000);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+  }
+})();
+</script>
+<script type="module">
+  const root = document.documentElement;
+  const reportFailure = () => window.dispatchEvent(new Event('zm-start-error'));
+  import('./gate.js?v=5').then(() => {
+    const observer = new MutationObserver(startWhenReady);
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    function startWhenReady() {
+      if (root.classList.contains('gate-locked')) return;
+      observer.disconnect();
+      import('./app.js').then(() => root.classList.remove('starting')).catch(reportFailure);
+    }
+    startWhenReady();
+  }).catch(reportFailure);
+</script>
 </body>
 </html>
