@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" class="gate-locked starting">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,36 +10,22 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="styles.css">
-<style>
-html.gate-locked body > :not(#gateOverlay):not(#startup),
-html.starting body > :not(#gateOverlay):not(#startup),
-html:not(.starting) #startup, #gateOverlay:not([hidden]) ~ #startup {display:none!important}
-#startup {max-width:28rem;margin:12vh auto;padding:24px;color:#1d2733;background:white;border-radius:14px;font:16px/1.5 system-ui}
-#startup a, .admin-back {display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
-.admin-back {font-size:14px;font-weight:600;color:#174e43}
-</style>
 </head>
 <body>
-<div id="startup" role="status">
-  <strong>ZM · Rechnungen</strong>
-  <p id="startMessage">Rechnungsapp wird geladen …</p>
-  <noscript>Bitte JavaScript aktivieren.</noscript>
-  <a href="./">Erneut laden</a> <a href="/admin">Zum Adminbereich</a>
-</div>
+<noscript><p style="padding:16px;font-family:sans-serif">Bitte JavaScript aktivieren, damit die Rechnungsapp funktioniert.</p></noscript>
 <header class="topbar">
-  <div class="logo">ZM</div>
-  <h1>Zakaria Maat<small>HANDWERK &amp; MONTAGE · RECHNUNGEN</small></h1>
+  <div class="logo" id="appLogo">ZM</div>
+  <h1><span id="appCoName">Zakaria Maat</span><small id="appCoBrand">HANDWERK &amp; MONTAGE · RECHNUNGEN</small></h1>
   <div class="spacer"></div>
+  <button class="btn ghost small install-top" id="btnInstall" type="button" title="App auf diesem Gerät installieren">📲 <span>Installieren</span></button>
   <span class="badge-local" id="localBadge">● Lokal bereit</span>
 </header>
 
 <main>
   <!-- ============ DASHBOARD ============ -->
   <section class="view active" id="view-dashboard">
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap">
-      <h2>Dashboard</h2><a class="admin-back" href="/admin">← Adminbereich</a>
-    </div>
-    <p class="sub">Heute, <span id="todayLabel"></span> · Alle Daten bleiben auf diesem Gerät, bis du exportierst.</p>
+    <h2>Dashboard</h2>
+    <p class="sub">Heute, <span id="todayLabel"></span> · Alle Daten bleiben auf diesem Gerät – optionaler verschlüsselter Geräte-Sync in den Einstellungen.</p>
     <div class="kpis">
       <div class="kpi"><div class="k">Bezahlt (Monat)</div><div class="v green" id="dashMonthPaid">0,00 €</div></div>
       <div class="kpi"><div class="k">Gestellt (Monat)</div><div class="v" id="dashMonthTotal">0,00 €</div></div>
@@ -276,7 +262,8 @@ html:not(.starting) #startup, #gateOverlay:not([hidden]) ~ #startup {display:non
     <p class="sub">Alles ohne Codeänderung einstellbar. API-Schlüssel bleiben auf diesem Gerät und sind im Export standardmäßig entfernt.</p>
 
     <div class="card">
-      <h3 style="margin-top:0">🏢 Firmendaten (aus deinen Vorlagen übernommen)</h3>
+      <h3 style="margin-top:0">🏢 Firmendaten, Design &amp; Dokument-Vorgaben</h3>
+      <p class="sub">Alles hier wirkt sofort in App, Vorschau und PDF. Deine bisherigen Vorlagen sind voreingestellt.</p>
       <div class="row">
         <div><label for="coName">Name</label><input id="coName"></div>
         <div><label for="coBrand">Zusatz</label><input id="coBrand"></div>
@@ -294,8 +281,59 @@ html:not(.starting) #startup, #gateOverlay:not([hidden]) ~ #startup {display:non
         <div><label for="coIban">IBAN</label><input id="coIban"></div>
         <div><label for="coBic">BIC</label><input id="coBic"></div>
       </div>
+
+      <h4 class="section-title">🎨 Erscheinungsbild</h4>
+      <div class="row3">
+        <div><label for="coAccent">Akzentfarbe (PDF/App)</label><input type="color" id="coAccent" class="colorinput" value="#213a52"></div>
+        <div><label for="coInk">Textfarbe (PDF/App)</label><input type="color" id="coInk" class="colorinput" value="#1d2733"></div>
+        <div><label for="coTheme">App-Design</label><select id="coTheme"><option value="system">System (automatisch)</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
+      </div>
+      <label for="coLogo">Eigenes Logo (optional, PNG/JPG – erscheint in Kopfzeile &amp; PDF)</label>
+      <input type="file" id="coLogo" accept="image/png,image/jpeg,image/webp">
+      <div id="coLogoBox" class="logo-box hidden"><img id="coLogoImg" alt="Logo-Vorschau"><button class="btn ghost small" id="btnLogoRemove" type="button">Logo entfernen</button></div>
+
+      <h4 class="section-title">📄 Vorgaben für neue Dokumente</h4>
+      <label for="coIntro">Standard-Einleitungstext</label><input id="coIntro">
+      <div class="row">
+        <div><label for="coClosing">Grußformel (PDF)</label><input id="coClosing"></div>
+        <div><label for="coDueDays">Zahlungsziel (Tage)</label><input type="number" id="coDueDays" min="0" max="180" step="1"></div>
+      </div>
       <label class="switch"><input type="checkbox" id="coKlein"> Kleinunternehmer nach §19 UStG (Standard für neue Rechnungen)</label>
-      <div class="btnrow"><button class="btn green small" id="btnCompanySave">💾 Firmendaten speichern</button></div>
+      <div class="btnrow"><button class="btn green small" id="btnCompanySave">💾 Firmendaten &amp; Design speichern</button></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">📲 App auf Handy &amp; Desktop installieren</h3>
+      <p class="sub">Ein Link, überall verfügbar: <b>https://zm-handwerk-und-montage.de/rechnung-app/</b> – installierbar als App auf Android, iPhone, Windows und Mac.</p>
+      <div class="install-grid">
+        <div><b>🤖 Android</b><p>In Chrome öffnen → Menü ⋮ → <b>„App installieren“</b> bzw. „Zum Startbildschirm hinzufügen“.</p></div>
+        <div><b>🪟 Windows</b><p>In Chrome/Edge öffnen → Symbol in der Adressleiste oder Menü → <b>„Diese Seite als App installieren“</b>. Danach eigener Desktop-/Startmenü-Eintrag.</p></div>
+        <div><b>📱 iPhone / iPad</b><p>In Safari öffnen → Teilen-Symbol → <b>„Zum Home-Bildschirm“</b> → Hinzufügen.</p></div>
+      </div>
+      <div class="btnrow"><button class="btn primary small" id="btnInstall2" type="button">📲 Jetzt installieren</button></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">🔄 Optionaler Geräte-Sync (verschlüsselt)</h3>
+      <p class="sub">Damit deine Rechnungen/Kunden auf Handy <b>und</b> PC erscheinen. Die Daten werden mit deiner Passphrase <b>AES-GCM-verschlüsselt</b> in einem privaten GitHub-Gist deines eigenen Kontos gespeichert. Ohne Sync bleibt alles rein lokal.</p>
+      <label for="syncToken">GitHub-Token (nur auf diesem Gerät, nicht im Backup) – Fine-grained Token mit <b>Gists: Read and write</b></label>
+      <input type="password" id="syncToken" placeholder="github_pat_… oder ghp_…" autocomplete="off">
+      <div class="row">
+        <div><label for="syncPass">Sync-Passphrase (auf allen Geräten gleich)</label><input type="password" id="syncPass" placeholder="mindestens 8 Zeichen" autocomplete="new-password"></div>
+        <div><label for="syncGistId">Gist-ID (optional, wird automatisch gefunden)</label><input id="syncGistId" placeholder="z. B. a1b2c3…"></div>
+      </div>
+      <div class="row">
+        <label class="switch" style="margin-top:10px"><input type="checkbox" id="syncAutoPush" checked> Nach dem Speichern automatisch hochladen</label>
+        <label class="switch" style="margin-top:10px"><input type="checkbox" id="syncAutoPull" checked> Beim Start automatisch abgleichen</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn green small" id="btnSyncConnect" type="button">🔗 Verbinden &amp; hochladen</button>
+        <button class="btn small" id="btnSyncPush" type="button">⬆️ Jetzt hochladen</button>
+        <button class="btn ghost small" id="btnSyncPull" type="button">⬇️ Jetzt herunterladen</button>
+        <button class="btn ghost small" id="btnSyncForget" type="button">Sync-Daten entfernen</button>
+      </div>
+      <div id="syncStatus" class="infobox" style="margin-top:10px">Nicht eingerichtet – Daten bleiben nur auf diesem Gerät.</div>
+      <small class="hint">Token und Passphrase werden nur lokal in diesem Browser gespeichert (wie die KI-Schlüssel) und nie in Backups geschrieben. Auf einem zweiten Gerät denselben Token + dieselbe Passphrase eingeben und „Verbinden &amp; hochladen“ oder „Jetzt herunterladen“ antippen.</small>
     </div>
 
     <div class="card">
@@ -334,7 +372,7 @@ html:not(.starting) #startup, #gateOverlay:not([hidden]) ~ #startup {display:non
 
     <div class="card">
       <h3 style="margin-top:0">💾 Daten &amp; Backup</h3>
-      <p class="sub">Keine Cloud, kein Konto. Sichere deine Daten regelmäßig, z. B. vor einem Gerätewechsel.</p>
+      <p class="sub">Kein Zwang zu Cloud oder Konto. Sichere deine Daten regelmäßig als Backup, z. B. vor einem Gerätewechsel – oder nutze oben den optionalen verschlüsselten Geräte-Sync.</p>
       <div class="btnrow">
         <button class="btn small" id="btnExportData">Export (ohne API-Schlüssel)</button>
         <button class="btn ghost small" id="btnImportDataBtn">Import</button>
@@ -363,36 +401,21 @@ html:not(.starting) #startup, #gateOverlay:not([hidden]) ~ #startup {display:non
   <div class="modal"><h3 id="confirmTitle" style="margin-top:0">Bestätigen</h3><div id="confirmText"></div>
     <div class="btnrow"><button class="btn green small" id="confirmOk">Ja, weiter</button><button class="btn ghost small" id="confirmCancel">Abbrechen</button></div></div>
 </div>
-
-<script>
-(function () {
-  var message = document.getElementById('startMessage');
-  window.addEventListener('zm-start-error', function (event) {
-    message.textContent = event.detail || 'Start fehlgeschlagen. Bitte die Verbindung prüfen und erneut laden.';
-  });
-  setTimeout(function () {
-    if (message.textContent === 'Rechnungsapp wird geladen …') {
-      message.textContent = 'Das Laden dauert länger. Bitte die Verbindung prüfen oder erneut laden.';
-    }
-  }, 10000);
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
-  }
-})();
-</script>
-<script type="module">
-  const root = document.documentElement;
-  const reportFailure = () => window.dispatchEvent(new Event('zm-start-error'));
-  import('./gate.js?v=5').then(() => {
-    const observer = new MutationObserver(startWhenReady);
-    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
-    function startWhenReady() {
-      if (root.classList.contains('gate-locked')) return;
-      observer.disconnect();
-      import('./app.js').then(() => root.classList.remove('starting')).catch(reportFailure);
-    }
-    startWhenReady();
-  }).catch(reportFailure);
-</script>
+<div class="modalback" id="installModal">
+  <div class="modal">
+    <h3 style="margin-top:0">📲 App installieren</h3>
+    <p class="sub">Die Rechnungsapp läuft als PWA auf jedem Gerät – offline, ohne App-Store und immer über denselben Link.</p>
+    <div class="install-grid">
+      <div><b>🤖 Android (Chrome)</b><p>Menü ⋮ oben rechts → <b>„App installieren“</b> oder „Zum Startbildschirm hinzufügen“.</p></div>
+      <div><b>🪟 Windows (Chrome / Edge)</b><p>In der Adressleiste auf das <b>Installations-Symbol</b> klicken oder Menü → <b>„Diese Seite als App installieren“</b>. Danach gibt es einen Desktop- und Startmenü-Eintrag.</p></div>
+      <div><b>📱 iPhone / iPad (Safari)</b><p>Teilen-Symbol → <b>„Zum Home-Bildschirm“</b> → „Hinzufügen“.</p></div>
+    </div>
+    <div class="btnrow">
+      <button class="btn green small hidden" id="btnInstallPrompt" type="button">Jetzt installieren</button>
+      <button class="btn ghost small" id="btnInstallClose" type="button">Schließen</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
 </body>
 </html>

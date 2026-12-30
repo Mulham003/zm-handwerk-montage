@@ -4,6 +4,7 @@ import { PROVIDER_PRESETS, defaultAISettings, getProvider, testProvider, extract
 import { transcribeLocalWhisper, startBrowserDictation, ocrImage, extractPdfText, recordAudio } from './localai.js';
 import { generateInvoicePdfBlob } from './pdfgen.js';
 import { SEED } from './seed.js';
+import { loadSyncConfig, saveSyncConfig, clearSyncConfig, isSyncConfigured, findSyncGist, pushSync, pullSync, isRemoteNewer, defaultSyncConfig } from './sync.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -12,6 +13,8 @@ const STORE_KEY = 'zm-rechnungsapp-v1';
 // Fallback fuer aeltere iOS-Versionen ohne strukturiertes Klonen (sonst waere die ganze App tot)
 const clone = (o) => { const sc = globalThis.structuredClone; if (typeof sc === 'function') { try { return sc(o); } catch (_) {} } return JSON.parse(JSON.stringify(o)); };
 
+const DEFAULT_INTRO = 'Anbei stelle ich Ihnen folgende Tätigkeiten in Rechnung:';
+const DEFAULT_CLOSING = 'Mit freundlichen Grüßen';
 function defaultCompany() {
   return {
     name: 'Zakaria Maat', brand: 'HANDWERK & MONTAGE',
@@ -20,14 +23,31 @@ function defaultCompany() {
     website: 'https://zm-handwerk-und-montage.de/',
     taxNumber: '17/429/02321', iban: 'DE65 3002 0900 5320 4987 63', bic: 'CMCIDEDDXXX',
     klein: true,
+    logo: '', accent: '#213a52', ink: '#1d2733',
+    intro: DEFAULT_INTRO, closing: DEFAULT_CLOSING, dueDays: 14,
+  };
+}
+function normalizeState(raw) {
+  const s = raw && typeof raw === 'object' ? raw : {};
+  const settings = { ...defaultAISettings(), ...(s.settings || {}) };
+  settings.appearance = { theme: 'system', ...((s.settings && s.settings.appearance) || {}) };
+  return {
+    ...s,
+    company: { ...defaultCompany(), ...(s.company || {}) },
+    customers: Array.isArray(s.customers) ? s.customers : [],
+    services: Array.isArray(s.services) ? s.services : [],
+    invoices: Array.isArray(s.invoices) ? s.invoices : [],
+    expenses: Array.isArray(s.expenses) ? s.expenses : [],
+    settings,
+    updatedAt: s.updatedAt || '',
   };
 }
 function loadState() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    if (raw) { const s = JSON.parse(raw); if (s && s.invoices) return s; }
+    if (raw) { const s = JSON.parse(raw); if (s && s.invoices) return normalizeState(s); }
   } catch (_) {}
-  return {
+  return normalizeState({
     company: defaultCompany(),
     customers: clone(SEED.customers || []),
     services: clone(SEED.services || []),
@@ -35,12 +55,59 @@ function loadState() {
     expenses: [],
     settings: defaultAISettings(),
     seededAt: new Date().toISOString(),
-  };
+  });
 }
 let state = loadState();
-function save() {
+let syncConfig = loadSyncConfig();
+let syncPushTimer = null;
+let syncBusy = false;
+let syncStatusMsg = '';
+function save(opts = {}) {
+  if (!opts.keepUpdatedAt) state.updatedAt = new Date().toISOString();
   try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); }
   catch (e) { toast('Speicher voll oder nicht verfügbar – bitte Backup exportieren.'); console.error(e); }
+  if (!opts.skipSync) scheduleAutoPush();
+}
+function scheduleAutoPush(delay = 3500) {
+  if (!syncConfig.autoPush || !isSyncConfigured(syncConfig)) return;
+  clearTimeout(syncPushTimer);
+  syncPushTimer = setTimeout(doAutoPush, delay);
+}
+async function doAutoPush() {
+  if (syncBusy || !isSyncConfigured(syncConfig) || !syncConfig.autoPush || !navigator.onLine) return;
+  syncBusy = true;
+  try {
+    const r = await pushSync(syncConfig, state);
+    saveSyncConfig(syncConfig);
+    syncStatusMsg = '✅ Automatisch hochgeladen · ' + new Date(r.updatedAt).toLocaleString('de-DE');
+    renderSyncStatusOnly();
+  } catch (e) {
+    console.warn('Auto-Sync:', e);
+    syncStatusMsg = '⚠ Automatischer Upload fehlgeschlagen: ' + e.message;
+    renderSyncStatusOnly();
+  } finally { syncBusy = false; }
+}
+function safeColor(v, fallback) { return /^#[0-9a-fA-F]{6}$/.test(String(v || '')) ? String(v) : fallback; }
+function applyCustomization() {
+  const co = state.company || defaultCompany();
+  const root = document.documentElement;
+  const accent = safeColor(co.accent, '#213a52'), ink = safeColor(co.ink, '#1d2733');
+  root.style.setProperty('--doc-accent', accent);
+  root.style.setProperty('--doc-ink', ink);
+  root.style.setProperty('--accent', accent);
+  root.style.setProperty('--topbar', ink);
+  const themePref = (state.settings && state.settings.appearance && state.settings.appearance.theme) || 'system';
+  const dark = themePref === 'dark' || (themePref === 'system' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+  root.dataset.theme = dark ? 'dark' : 'light';
+  const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', ink);
+  const coName = $('#appCoName'); if (coName) coName.textContent = co.name || 'ZM Handwerk & Montage';
+  const coBrand = $('#appCoBrand'); if (coBrand) coBrand.textContent = `${(co.brand || 'HANDWERK & MONTAGE').toUpperCase()} · RECHNUNGEN`;
+  document.title = `${co.name || 'ZM Handwerk & Montage'} – Rechnungen`;
+  const logoEl = $('#appLogo');
+  if (logoEl) {
+    if (co.logo) logoEl.innerHTML = `<img src="${esc(co.logo)}" alt="Logo">`;
+    else logoEl.textContent = (co.name || 'ZM').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase() || 'ZM';
+  }
 }
 let toastTimer = null;
 function toast(msg, ms = 4200) {
@@ -70,14 +137,16 @@ function showView(name) {
 }
 function blankInvoice(docType = 'rechnung', preset = {}) {
   const today = todayISO();
+  const co = state.company || defaultCompany();
+  const dueDays = Number.isFinite(Number(co.dueDays)) && Number(co.dueDays) >= 0 ? Math.round(Number(co.dueDays)) : 14;
   return {
     id: '', docType, number: nextInvoiceNumber(state.invoices, today), year: today.slice(0, 4),
     customerId: '', customerName: '', customerAddress: '', jobAddress: '',
-    serviceTitle: '', intro: 'Anbei stelle ich Ihnen folgende Tätigkeiten in Rechnung:',
-    date: today, serviceDate: today, dueDate: addDays(today, 14),
+    serviceTitle: '', intro: co.intro || DEFAULT_INTRO,
+    date: today, serviceDate: today, dueDate: addDays(today, dueDays),
     items: [{ id: uid(), description: '', qty: 1, unit: 'Pauschale', unitPriceCents: 0, priceType: 'netto', category: 'arbeit' }],
     discountPercent: 0, discountFixedCents: 0,
-    vatMode: state.company.klein === false ? 'regel' : 'klein', vatRate: 19,
+    vatMode: co.klein === false ? 'regel' : 'klein', vatRate: 19,
     payments: [], status: 'offen', showPaymentInfo: true, notes: '', alreadyInvoicedCents: 0,
     ...preset,
   };
@@ -196,8 +265,11 @@ function renderPreview(calcArg, stArg) {
     (calc.paidCents || calc.alreadyInvoicedCents) ? `<div class="r grand"><span>RESTBETRAG</span><span>${fmtEuro(calc.remainingCents)}</span></div>` : '',
   ].join('');
   const jobSame = !draft.jobAddress || draft.jobAddress === draft.customerAddress;
+  const brandHtml = co.logo
+    ? `<img class="brand-logo" src="${esc(co.logo)}" alt="Logo">`
+    : `${esc((co.name || 'ZAKARIA MAAT').toUpperCase())}<small>${esc((co.brand || '').toUpperCase())}</small>`;
   $('#preview').innerHTML = `
-    <div class="ph"><div class="brand">${esc((co.name || 'ZAKARIA MAAT').toUpperCase())}<small>${esc((co.brand || '').toUpperCase())}</small></div>
+    <div class="ph"><div class="brand">${brandHtml}</div>
     <div class="doctitle">${esc(label.title)}${draft.number ? `<small>${esc(label.nrLabel)} ${esc(draft.number)}</small>` : ''}</div></div>
     <hr class="head">
     <div class="contact"><span>${esc(co.phone)}</span><span>${esc(co.email)}</span><span style="color:var(--link)">${esc(co.website)}</span></div>
@@ -215,7 +287,7 @@ function renderPreview(calcArg, stArg) {
       <div style="font-size:11px;color:var(--gray);max-width:250px">${draft.vatMode === 'klein' ? '<b>Hinweis:</b> Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.' : ''}</div>
       <div class="sumbox">${sumRows}</div></div>
     ${draft.showPaymentInfo !== false && co.iban ? `<div style="margin-top:20px;font-size:10px;color:#766e69"><b style="color:var(--link)">ZAHLUNGSINFORMATION</b><br>Kontoinhaber: ${esc(co.name)} · IBAN: ${esc(co.iban)}<br>BIC: ${esc(co.bic || '')} &nbsp; Verwendungszweck: <b>${esc(draft.number || '')}</b></div>` : ''}
-    <div style="font-size:11px;margin-top:34px">Mit freundlichen Grüßen<br>${esc(co.name)}</div>
+    <div style="font-size:11px;margin-top:34px">${esc(co.closing || DEFAULT_CLOSING).replace(/\n/g, '<br>')}<br>${esc(co.name)}</div>
     <div class="foot"><div><b>HANDWERKERADRESSE</b><br>${esc(co.name)}<br>${esc(co.address).replace(/\n/g, '<br>')}</div><div><b>KONTAKT</b><br>${esc(co.phone)}<br>${esc(co.email)}</div><div><b>WEB</b><br><span style="color:var(--link)">${esc(co.website)}</span></div></div>`;
 }
 function syncDraftFromFormSilent() {
@@ -620,13 +692,61 @@ function fillDatalists() {
   $('#svcListDl').innerHTML = state.services.map((s) => `<option value="${esc(s.name)}">${esc(fmtEuro(s.unitPriceCents || 0, true))} / ${esc(s.unit || '')}</option>`).join('');
 }
 // ---------- Einstellungen ----------
+function renderLogoBox() {
+  const box = $('#coLogoBox'); if (!box) return;
+  const logo = state.company && state.company.logo;
+  box.classList.toggle('hidden', !logo);
+  if (logo) $('#coLogoImg').src = logo;
+}
+function syncStatusText() {
+  if (syncStatusMsg) return syncStatusMsg;
+  if (isSyncConfigured(syncConfig)) {
+    return `✅ Sync eingerichtet${syncConfig.gistId ? ' (Gist ' + syncConfig.gistId.slice(0, 8) + '…)' : ''}${syncConfig.lastSyncAt ? ' · zuletzt ' + new Date(syncConfig.lastSyncAt).toLocaleString('de-DE') : ''}`;
+  }
+  return 'Nicht eingerichtet – Daten bleiben nur auf diesem Gerät.';
+}
+function renderSyncStatusOnly() {
+  const el = $('#syncStatus'); if (el) el.textContent = syncStatusText();
+}
+function renderSyncSettings() {
+  const tokenEl = $('#syncToken'); if (!tokenEl) return;
+  tokenEl.value = syncConfig.token || '';
+  $('#syncPass').value = syncConfig.passphrase || '';
+  $('#syncGistId').value = syncConfig.gistId || '';
+  $('#syncAutoPush').checked = syncConfig.autoPush !== false;
+  $('#syncAutoPull').checked = syncConfig.autoPull !== false;
+  renderSyncStatusOnly();
+}
+function readSyncForm() {
+  syncConfig.token = $('#syncToken').value.trim();
+  syncConfig.passphrase = $('#syncPass').value;
+  syncConfig.gistId = $('#syncGistId').value.trim();
+  syncConfig.autoPush = $('#syncAutoPush').checked;
+  syncConfig.autoPull = $('#syncAutoPull').checked;
+  return syncConfig;
+}
+function applyRemoteState(remote, updatedAt) {
+  state = normalizeState(remote);
+  state.updatedAt = updatedAt || remote.updatedAt || new Date().toISOString();
+  save({ skipSync: true, keepUpdatedAt: true });
+  draft = blankInvoice(); editingId = '';
+  applyDraftToForm(); applyCustomization(); renderAll();
+  if ($('#view-settings').classList.contains('active')) { renderSyncSettings(); renderLogoBox(); }
+}
 function renderSettings() {
   const co = state.company;
   $('#coName').value = co.name || ''; $('#coBrand').value = co.brand || ''; $('#coAddress').value = co.address || '';
   $('#coPhone').value = co.phone || ''; $('#coEmail').value = co.email || ''; $('#coWebsite').value = co.website || '';
   $('#coTax').value = co.taxNumber || ''; $('#coIban').value = co.iban || ''; $('#coBic').value = co.bic || '';
   $('#coKlein').checked = co.klein !== false;
+  $('#coAccent').value = safeColor(co.accent, '#213a52');
+  $('#coInk').value = safeColor(co.ink, '#1d2733');
   const s = state.settings;
+  $('#coTheme').value = (s.appearance && s.appearance.theme) || 'system';
+  $('#coIntro').value = co.intro || DEFAULT_INTRO;
+  $('#coClosing').value = co.closing || DEFAULT_CLOSING;
+  $('#coDueDays').value = Number.isFinite(Number(co.dueDays)) ? Number(co.dueDays) : 14;
+  renderLogoBox(); renderSyncSettings();
   $('#aiMode').value = s.mode || 'local';
   $('#whisperModel').value = s.whisperModel || 'Xenova/whisper-small';
   $('#ocrLangs').value = s.ocrLangs || 'deu+eng';
@@ -710,9 +830,147 @@ function expensesCsv() {
   return [['Datum', 'Bezeichnung', 'Kategorie', 'Betrag EUR', 'Notiz'].map(csvCell).join(';'), ...rows].join('\n');
 }
 function exportBackup() {
-  const data = { app: 'ZM-Rechnungsapp', version: 1, exportedAt: new Date().toISOString(), company: state.company, customers: state.customers, services: state.services, invoices: state.invoices, expenses: state.expenses, settings: sanitizeSettingsForExport(state.settings) };
+  const data = { app: 'ZM-Rechnungsapp', version: 2, exportedAt: new Date().toISOString(), updatedAt: state.updatedAt || '', company: state.company, customers: state.customers, services: state.services, invoices: state.invoices, expenses: state.expenses, settings: sanitizeSettingsForExport(state.settings) };
   downloadText(JSON.stringify(data, null, 2), `zm-backup-${todayISO()}.json`, 'application/json');
   toast('Backup exportiert (API-Schlüssel entfernt).');
+}
+// ---------- App-Installation & Geräte ----------
+let deferredInstallPrompt = null;
+function openInstallModal() {
+  const modal = $('#installModal'); if (!modal) return;
+  $('#btnInstallPrompt').classList.toggle('hidden', !deferredInstallPrompt);
+  modal.classList.add('open');
+}
+async function triggerInstall() {
+  if (deferredInstallPrompt) {
+    const ev = deferredInstallPrompt; deferredInstallPrompt = null;
+    try { ev.prompt(); await ev.userChoice; } catch (_) {}
+    $('#btnInstallPrompt').classList.add('hidden');
+    $('#installModal').classList.remove('open');
+  } else openInstallModal();
+}
+function resizeLogoFile(file) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onerror = () => reject(new Error('Datei nicht lesbar'));
+    fr.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Bild nicht lesbar'));
+      img.onload = () => {
+        const maxW = 420, maxH = 160;
+        const scale = Math.min(1, maxW / img.width, maxH / img.height);
+        const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        const keepPng = /png|webp/i.test(file.type) && !/jpeg/i.test(file.type);
+        if (!keepPng) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL(keepPng ? 'image/png' : 'image/jpeg', 0.9));
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function syncFormValid() {
+  readSyncForm();
+  if (!syncConfig.token) { toast('Bitte GitHub-Token eingeben.'); return false; }
+  if (!syncConfig.passphrase || syncConfig.passphrase.length < 8) { toast('Bitte Sync-Passphrase mit mindestens 8 Zeichen eingeben.'); return false; }
+  return true;
+}
+async function syncConnectFlow() {
+  if (syncBusy || !syncFormValid()) return;
+  syncBusy = true; saveSyncConfig(syncConfig);
+  syncStatusMsg = '⏳ Verbinde mit GitHub …'; renderSyncStatusOnly();
+  try {
+    for (const b of ['btnSyncConnect', 'btnSyncPush', 'btnSyncPull']) { const el = document.getElementById(b); if (el) el.disabled = true; }
+    let gistId = syncConfig.gistId;
+    if (!gistId) gistId = await findSyncGist(syncConfig.token);
+    if (gistId) {
+      syncConfig.gistId = gistId;
+      const remote = await pullSync(syncConfig);
+      saveSyncConfig(syncConfig);
+      const when = remote.updatedAt ? new Date(remote.updatedAt).toLocaleString('de-DE') : 'unbekannt';
+      const replace = await confirmDialog('Sync-Stand gefunden', `Es gibt bereits einen verschlüsselten Sync-Stand (${esc(when)}).<br><br><b>Ja, weiter</b> = diesen Stand herunterladen und lokale Daten ersetzen.<br><b>Abbrechen</b> = lokale Daten hochladen (überschreibt den Sync-Stand).`);
+      if (replace) {
+        applyRemoteState(remote.state, remote.updatedAt);
+        syncStatusMsg = '✅ Sync-Stand heruntergeladen · ' + new Date().toLocaleString('de-DE');
+        toast('Sync: Daten vom anderen Gerät geladen.');
+      } else {
+        await pushSync(syncConfig, state);
+        saveSyncConfig(syncConfig);
+        syncStatusMsg = '✅ Lokale Daten hochgeladen · ' + new Date().toLocaleString('de-DE');
+        toast('Sync: lokale Daten hochgeladen.');
+      }
+    } else {
+      await pushSync(syncConfig, state);
+      saveSyncConfig(syncConfig);
+      syncStatusMsg = '✅ Sync eingerichtet und hochgeladen · ' + new Date().toLocaleString('de-DE');
+      toast('Sync eingerichtet.');
+    }
+  } catch (e) {
+    syncStatusMsg = '⚠ ' + e.message; toast('Sync-Fehler: ' + e.message, 7000);
+  } finally {
+    syncBusy = false;
+    for (const b of ['btnSyncConnect', 'btnSyncPush', 'btnSyncPull']) { const el = document.getElementById(b); if (el) el.disabled = false; }
+    renderSyncSettings();
+  }
+}
+async function syncPushFlow(silent = false) {
+  if (syncBusy || !syncFormValid()) return;
+  syncBusy = true; saveSyncConfig(syncConfig);
+  if (!silent) { syncStatusMsg = '⏳ Lade hoch …'; renderSyncStatusOnly(); }
+  try {
+    const r = await pushSync(syncConfig, state);
+    saveSyncConfig(syncConfig);
+    syncStatusMsg = '✅ Hochgeladen · ' + new Date(r.updatedAt).toLocaleString('de-DE');
+    if (!silent) toast('Sync: hochgeladen.');
+  } catch (e) {
+    syncStatusMsg = '⚠ ' + e.message; toast('Sync-Fehler: ' + e.message, 7000);
+  } finally { syncBusy = false; renderSyncSettings(); }
+}
+async function syncPullFlow(silent = false) {
+  if (syncBusy || !syncFormValid()) return false;
+  syncBusy = true; saveSyncConfig(syncConfig);
+  try {
+    if (!silent) { syncStatusMsg = '⏳ Lade herunter …'; renderSyncStatusOnly(); }
+    const remote = await pullSync(syncConfig);
+    saveSyncConfig(syncConfig);
+    if (!silent) {
+      const when = remote.updatedAt ? new Date(remote.updatedAt).toLocaleString('de-DE') : 'unbekannt';
+      if (!(await confirmDialog('Sync herunterladen', `Der Sync-Stand ist vom ${esc(when)}. Die Daten auf diesem Gerät werden dadurch ersetzt.<br><br>Fortfahren?`))) {
+        syncStatusMsg = 'Abgebrochen – lokale Daten unverändert.'; return false;
+      }
+    }
+    applyRemoteState(remote.state, remote.updatedAt);
+    syncStatusMsg = '✅ Heruntergeladen · ' + new Date().toLocaleString('de-DE');
+    if (!silent) toast('Sync: Daten heruntergeladen.');
+    return true;
+  } catch (e) {
+    syncStatusMsg = '⚠ ' + e.message; if (!silent) toast('Sync-Fehler: ' + e.message, 7000);
+    return false;
+  } finally { syncBusy = false; renderSyncSettings(); }
+}
+async function autoSyncOnStart() {
+  if (syncBusy || !syncConfig.autoPull || !isSyncConfigured(syncConfig) || !navigator.onLine) return;
+  syncBusy = true;
+  try {
+    const remote = await pullSync(syncConfig);
+    saveSyncConfig(syncConfig);
+    if (isRemoteNewer(remote.updatedAt, state.updatedAt)) {
+      applyRemoteState(remote.state, remote.updatedAt);
+      syncStatusMsg = '✅ Beim Start aktualisiert · ' + new Date().toLocaleString('de-DE');
+      toast('Sync: neuer Stand vom anderen Gerät geladen.');
+    } else if (isRemoteNewer(state.updatedAt, remote.updatedAt) && syncConfig.autoPush) {
+      await pushSync(syncConfig, state);
+      saveSyncConfig(syncConfig);
+      syncStatusMsg = '✅ Beim Start hochgeladen · ' + new Date().toLocaleString('de-DE');
+    } else {
+      syncStatusMsg = '✅ Sync aktuell · ' + new Date().toLocaleString('de-DE');
+    }
+  } catch (e) {
+    syncStatusMsg = '⚠ Auto-Abgleich: ' + e.message;
+  } finally { syncBusy = false; renderSyncStatusOnly(); }
 }
 // ---------- Events ----------
 function bindEvents() {
@@ -849,9 +1107,61 @@ function bindEvents() {
   $('#expExportCsv').addEventListener('click', () => downloadText(expensesCsv(), `ausgaben-${todayISO()}.csv`));
   // Einstellungen
   $('#btnCompanySave').addEventListener('click', () => {
-    Object.assign(state.company, { name: $('#coName').value.trim() || state.company.name, brand: $('#coBrand').value.trim(), address: $('#coAddress').value, phone: $('#coPhone').value.trim(), email: $('#coEmail').value.trim(), website: $('#coWebsite').value.trim(), taxNumber: $('#coTax').value.trim(), iban: $('#coIban').value.trim(), bic: $('#coBic').value.trim(), klein: $('#coKlein').checked });
-    save(); renderPreview(); toast('Firmendaten gespeichert.');
+    const dueRaw = Number($('#coDueDays').value);
+    const dueDays = Number.isFinite(dueRaw) && dueRaw >= 0 ? Math.min(180, Math.round(dueRaw)) : 14;
+    Object.assign(state.company, {
+      name: $('#coName').value.trim() || state.company.name, brand: $('#coBrand').value.trim(), address: $('#coAddress').value,
+      phone: $('#coPhone').value.trim(), email: $('#coEmail').value.trim(), website: $('#coWebsite').value.trim(),
+      taxNumber: $('#coTax').value.trim(), iban: $('#coIban').value.trim(), bic: $('#coBic').value.trim(), klein: $('#coKlein').checked,
+      accent: safeColor($('#coAccent').value, '#213a52'), ink: safeColor($('#coInk').value, '#1d2733'),
+      intro: $('#coIntro').value.trim() || DEFAULT_INTRO, closing: $('#coClosing').value.trim() || DEFAULT_CLOSING, dueDays,
+    });
+    state.settings.appearance = { ...(state.settings.appearance || {}), theme: $('#coTheme').value || 'system' };
+    save(); applyCustomization(); renderPreview(); renderSettings(); toast('Firmendaten & Design gespeichert.');
   });
+  $('#coLogo').addEventListener('change', async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (!/^image\//.test(f.type)) { toast('Bitte eine Bilddatei (PNG/JPG) wählen.'); return; }
+    try {
+      state.company.logo = await resizeLogoFile(f);
+      save(); renderLogoBox(); applyCustomization(); renderPreview(); toast('Logo gespeichert.');
+    } catch (err) { toast('Logo konnte nicht geladen werden: ' + err.message); }
+  });
+  $('#btnLogoRemove').addEventListener('click', () => {
+    state.company.logo = ''; save(); renderLogoBox(); applyCustomization(); renderPreview(); $('#coLogo').value = ''; toast('Logo entfernt.');
+  });
+  // Installation (Android/Windows/iOS)
+  $('#btnInstall').addEventListener('click', triggerInstall);
+  $('#btnInstall2').addEventListener('click', triggerInstall);
+  $('#btnInstallPrompt').addEventListener('click', triggerInstall);
+  $('#btnInstallClose').addEventListener('click', () => $('#installModal').classList.remove('open'));
+  $('#installModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('open'); });
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferredInstallPrompt = e;
+    const btn = $('#btnInstallPrompt'); if (btn) btn.classList.remove('hidden');
+    const top = $('#btnInstall'); if (top) top.classList.add('ready');
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null; $('#installModal').classList.remove('open');
+    const btn = $('#btnInstallPrompt'); if (btn) btn.classList.add('hidden');
+    toast('App wurde auf diesem Gerät installiert.');
+  });
+  // Geräte-Sync
+  $('#btnSyncConnect').addEventListener('click', syncConnectFlow);
+  $('#btnSyncPush').addEventListener('click', () => syncPushFlow(false));
+  $('#btnSyncPull').addEventListener('click', async () => {
+    if (!syncFormValid()) return;
+    const ok = await syncPullFlow(false);
+    if (ok) toast('Sync: Daten heruntergeladen.');
+  });
+  $('#btnSyncForget').addEventListener('click', async () => {
+    if (!(await confirmDialog('Sync-Daten entfernen', 'Token, Passphrase und Gist-ID werden von diesem Gerät gelöscht. Der verschlüsselte Stand im Gist bleibt bestehen. Fortfahren?'))) return;
+    clearSyncConfig(); syncConfig = defaultSyncConfig(); syncStatusMsg = ''; renderSyncSettings(); toast('Sync-Daten von diesem Gerät entfernt.');
+  });
+  for (const id of ['syncToken', 'syncPass', 'syncGistId', 'syncAutoPush', 'syncAutoPull']) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', () => { readSyncForm(); saveSyncConfig(syncConfig); });
+  }
   $('#btnAiSave').addEventListener('click', () => { collectSettingsFromCards(); save(); renderSettings(); toast('KI-Einstellungen gespeichert.'); });
   $('#btnClearLog').addEventListener('click', () => { state.settings.callLog = []; save(); renderSettingsLog(); });
   $('#btnExportData').addEventListener('click', exportBackup);
@@ -864,28 +1174,36 @@ function bindEvents() {
       const data = JSON.parse(await f.text());
       if (!data || !Array.isArray(data.invoices)) throw new Error('Keine gültige Backup-Datei.');
       if (!(await confirmDialog('Import', 'Aktuelle Daten durch das Backup ersetzen?'))) return;
-      state = { company: { ...defaultCompany(), ...(data.company || {}) }, customers: data.customers || [], services: data.services || [], invoices: data.invoices || [], expenses: data.expenses || [], settings: { ...defaultAISettings(), ...(data.settings || {}) } };
-      save(); draft = blankInvoice(); editingId = ''; applyDraftToForm(); renderAll(); toast('Import abgeschlossen.');
+      state = normalizeState(data);
+      save(); draft = blankInvoice(); editingId = ''; applyDraftToForm(); applyCustomization(); renderAll(); toast('Import abgeschlossen.');
     } catch (err) { toast('Import fehlgeschlagen: ' + err.message); }
   });
   $('#btnResetData').addEventListener('click', async () => {
     if (!(await confirmDialog('Zurücksetzen', 'Alle Daten (inkl. importierter Rechnungen) löschen und mit den Startdaten aus deinen Vorlagen neu laden? Das lässt sich nicht rückgängig machen – vorher Backup exportieren.'))) return;
     localStorage.removeItem(STORE_KEY);
-    state = loadState(); draft = blankInvoice(); editingId = ''; applyDraftToForm(); renderAll(); toast('Zurückgesetzt.');
+    state = loadState(); draft = blankInvoice(); editingId = ''; applyDraftToForm(); applyCustomization(); renderAll(); toast('Zurückgesetzt.');
   });
 }
 function renderAll() { renderDashboard(); renderInvoices(); renderCustomers(); renderServices(); renderExpenses(); fillDatalists(); if ($('#view-settings').classList.contains('active')) renderSettings(); renderPreview(); }
 function init() {
+  applyCustomization();
   $('#todayLabel').textContent = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
   $('#payDate').value = todayISO(); $('#eDate').value = todayISO();
   bindEvents();
   draft = blankInvoice(); editingId = '';
   applyDraftToForm();
   fillDatalists(); renderDashboard(); renderInvoices(); renderCustomers(); renderServices(); renderExpenses();
+  if (window.matchMedia) {
+    const mq = matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => { if (((state.settings.appearance || {}).theme || 'system') === 'system') applyCustomization(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+  }
+  window.addEventListener('online', () => { if (syncConfig.autoPush && isSyncConfigured(syncConfig)) scheduleAutoPush(800); });
   const dups = duplicateNumbers(state.invoices);
   if (dups.length) setTimeout(() => toast(`Hinweis: Doppelte Rechnungsnummern in den Importdaten gefunden (${dups.join(', ')}). Neue Nummern schlägt die App frei vor.`, 8000), 600);
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
   }
+  setTimeout(() => { autoSyncOnStart(); }, 700);
 }
 init();

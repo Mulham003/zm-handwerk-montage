@@ -2,7 +2,21 @@
 // Seitenränder ~18mm, Kopfzeile, Fußzeile auf jeder Seite, automatischer Seitenumbruch).
 import { DOC_LABELS, effectiveStatus, fmtDate, fmtEuro } from './core.js';
 
-const INK = '#1d2733', BLUE = '#213a52', LINKBLUE = '#2a6099', GRAY = '#66727e', LINE = '#c6ccd2';
+const GRAY = '#66727e', LINE = '#c6ccd2';
+function safeHex(v, fallback) { return /^#[0-9a-fA-F]{6}$/.test(String(v || '')) ? String(v) : fallback; }
+async function loadLogo(dataUrl) {
+  if (!dataUrl) return null;
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const i = new Image();
+      i.onload = () => resolve(i);
+      i.onerror = reject;
+      i.src = dataUrl;
+    });
+    const fmt = /^data:image\/jpe?g/i.test(dataUrl) ? 'JPEG' : 'PNG';
+    return { data: dataUrl, fmt, w: img.naturalWidth || 200, h: img.naturalHeight || 60 };
+  } catch (_) { return null; }
+}
 function loadScript(src) {
   return new Promise((resolve, reject) => {
     const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('Bibliothek konnte nicht geladen werden: ' + src));
@@ -38,7 +52,9 @@ export async function generateInvoicePdfBlob(inv, company, calc) {
     subject: label.kind, creator: 'ZM Rechnungsapp',
   });
   const L = 51, R = 547, W = R - L;
+  const INK = safeHex(company.ink, '#1d2733'), BLUE = safeHex(company.accent, '#213a52'), LINKBLUE = BLUE;
   const qr = await qrDataUrl();
+  const logo = await loadLogo(company.logo);
 
   function footer(pageTitle) {
     const y = 776;
@@ -55,11 +71,23 @@ export async function generateInvoicePdfBlob(inv, company, calc) {
     hex(doc, INK);
   }
   function header() {
+    let drewLogo = false;
+    if (logo) {
+      try {
+        const maxW = 130, maxH = 36;
+        const sc = Math.min(maxW / logo.w, maxH / logo.h);
+        const lw = Math.max(1, logo.w * sc), lh = Math.max(1, logo.h * sc);
+        doc.addImage(logo.data, logo.fmt, L, 76 - lh, lw, lh);
+        drewLogo = true;
+      } catch (_) {}
+    }
+    if (!drewLogo) {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(23); hex(doc, INK);
+      doc.text((company.name || 'ZAKARIA MAAT').toUpperCase(), L, 60);
+      doc.setFontSize(11.5); hex(doc, GRAY);
+      doc.text((company.brand || 'HANDWERK & MONTAGE').toUpperCase(), L, 76);
+    }
     doc.setFont('helvetica', 'bold'); doc.setFontSize(23); hex(doc, INK);
-    doc.text((company.name || 'ZAKARIA MAAT').toUpperCase(), L, 60);
-    doc.setFontSize(11.5); hex(doc, GRAY);
-    doc.text((company.brand || 'HANDWERK & MONTAGE').toUpperCase(), L, 76);
-    doc.setFontSize(23); hex(doc, INK);
     doc.text(label.title, R, 60, { align: 'right' });
     if (inv.number) {
       doc.setFontSize(11); hex(doc, BLUE);
@@ -232,9 +260,11 @@ export async function generateInvoicePdfBlob(inv, company, calc) {
   hex(doc, INK);
 
   y += 20; // QR steht rechts, die Gruessformel links daneben - kein grosser Abstand noetig
-  if (y > 748) y = newPage(false);
-  doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
-  doc.text('Mit freundlichen Grüßen', L, y); doc.text(company.name || 'Zakaria Maat', L, y + 14);
+  if (y > 728) y = newPage(false);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5); hex(doc, INK);
+  const closingLines = doc.splitTextToSize(company.closing || 'Mit freundlichen Grüßen', W);
+  doc.text(closingLines, L, y);
+  doc.text(company.name || 'Zakaria Maat', L, y + closingLines.length * 13 + 2);
 
   // Fusszeile + Seitenzahlen auf JEDER Seite (wie in der Vorlage)
   const pages = doc.internal.getNumberOfPages();

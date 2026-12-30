@@ -1,6 +1,6 @@
 // Nur vollständige, geprüfte App-Dateien für den Offline-Start verwenden.
-const CACHE = 'zm-rechnung-v6';
-const FILES = ['./index.html', './styles.css', './gate.js?v=5', './app.js',
+const CACHE = 'zm-rechnung-v7';
+const FILES = ['./index.html', './styles.css', './app.js', './sync.js',
   './core.js', './parser.js', './providers.js', './localai.js', './pdfgen.js', './seed.js'];
 const OPTIONAL = ['./manifest.json', './assets/icon-192.png', './assets/icon-512.png', './assets/qr-website.png'];
 const absolute = path => new URL(path, self.registration.scope).href;
