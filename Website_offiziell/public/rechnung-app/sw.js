@@ -1,6 +1,6 @@
 /* Offline-Cache der App-Huelle. KI-Modelle (Whisper/Tesseract) werden separat gecacht. */
-const CACHE = 'zm-rechnung-v4';
-const FILES = ['./', './index.html', './styles.css', './app.js', './core.js', './parser.js', './providers.js', './localai.js', './pdfgen.js', './seed.js', './manifest.json', './assets/icon-192.png', './assets/icon-512.png', './assets/qr-website.png'];
+const CACHE = 'zm-rechnung-v5';
+const FILES = ['./', './index.html', './styles.css', './gate.js?v=5', './app.js', './core.js', './parser.js', './providers.js', './localai.js', './pdfgen.js', './seed.js', './manifest.json', './assets/icon-192.png', './assets/icon-512.png', './assets/qr-website.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then(async (c) => {
     for (const f of FILES) { try { await c.add(f); } catch (_) {} }

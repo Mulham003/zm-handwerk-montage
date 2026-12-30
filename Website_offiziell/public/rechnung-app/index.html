@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="gate-locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="styles.css">
+<style>html.gate-locked body > :not(#gateOverlay) { display: none !important; }</style>
 </head>
 <body>
 <header class="topbar">
@@ -348,7 +349,7 @@
     <div class="btnrow"><button class="btn green small" id="confirmOk">Ja, weiter</button><button class="btn ghost small" id="confirmCancel">Abbrechen</button></div></div>
 </div>
 
-<script type="module" src="gate.js"></script>
+<script type="module" src="gate.js?v=5"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

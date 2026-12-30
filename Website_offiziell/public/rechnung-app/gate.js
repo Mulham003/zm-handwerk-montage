@@ -3,7 +3,7 @@
 // localStorage-Keys wie src/lib/auth.js:
 //   zmhw_admin_session · zmhw_admin_pw_override · zmhw_admin_fails
 // Ohne gültige Session wird die App hinter einem Passwort-Overlay verborgen
-// (CSS-Klasse "gate-locked" auf <html>, gesetzt vom Inline-Script im <head>).
+// (CSS-Klasse "gate-locked" auf <html>, bereits im HTML gesetzt).
 //
 // Hinweis: Reine Client-Security ohne Server – schützt vor Gelegenheitszugriffen,
 // nicht gegen technisch versierte Nutzer mit DevTools-Zugriff am Gerät.
@@ -21,7 +21,7 @@ const KDF_ROUNDS = 6000;
 
 // Standard-Passwort-Hash – Spiegel von ADMIN_PASSWORD_HASH in src/lib/auth.js.
 // (Dort ist die Quelle; wird das Passwort dort geändert, muss dieser Wert mitgezogen werden.)
-const ADMIN_PASSWORD_HASH = "__ZM_ADMIN_HASH__";
+const ADMIN_PASSWORD_HASH = "b9dbc06644c523eb21df8df6c1f7b0c31b8960054d9dd808afeb2bc670486479";
 
 /* ---------- Hash (Web Crypto, wie auth.js) ---------- */
 
@@ -103,14 +103,10 @@ function recordFail() {
 
 async function verifyPassword(password) {
   // 1) Eigenes Passwort (per »Passwort ändern« im Admin gesetzt)
-  try {
-    const ow = JSON.parse(localStorage.getItem(PW_OVERRIDE_KEY) || "null");
-    if (ow?.salt && ow?.hash) return (await stretchedHash(password, ow.salt)) === ow.hash;
-  } catch {
-    // ignore → Standard-Hash prüfen
-  }
+  const ow = JSON.parse(localStorage.getItem(PW_OVERRIDE_KEY) || "null");
+  if (ow?.salt && ow?.hash) return (await stretchedHash(password, ow.salt)) === ow.hash;
   // 2) Standard-Passwort (gespiegelter Hash aus src/lib/auth.js)
-  if (ADMIN_PASSWORD_HASH) return sha256Hex(password) === ADMIN_PASSWORD_HASH;
+  if (ADMIN_PASSWORD_HASH) return (await sha256Hex(password)) === ADMIN_PASSWORD_HASH;
   return false;
 }
 
@@ -139,10 +135,10 @@ function buildGate() {
   style.textContent = GATE_STYLE;
   document.head.appendChild(style);
 
-  gateEl = document.createElement("div");
-  gateEl.id = "gateOverlay";
-  gateEl.hidden = true;
-  gateEl.innerHTML = `
+  const overlay = document.createElement("div");
+  overlay.id = "gateOverlay";
+  overlay.hidden = true;
+  overlay.innerHTML = `
     <div class="gate-card">
       <h2>🔒 Admin-Zugang</h2>
       <p class="gate-desc">Diese Rechnungsapp ist passwortgeschützt. Bitte Admin-Passwort eingeben.</p>
@@ -153,12 +149,12 @@ function buildGate() {
       <div id="gateLockInfo" hidden></div>
       <button id="gateSubmit" class="btn green">Zugang freigeben</button>
     </div>`;
-  document.body.insertBefore(gateEl, document.body.firstChild);
+  document.body.insertBefore(overlay, document.body.firstChild);
 
-  const input = gateEl.querySelector("#gatePw");
-  const submit = gateEl.querySelector("#gateSubmit");
-  const error = gateEl.querySelector("#gateError");
-  const lockInfo = gateEl.querySelector("#gateLockInfo");
+  const input = overlay.querySelector("#gatePw");
+  const submit = overlay.querySelector("#gateSubmit");
+  const error = overlay.querySelector("#gateError");
+  const lockInfo = overlay.querySelector("#gateLockInfo");
 
   const updateLockInfo = () => {
     const s = adminLockSeconds();
@@ -173,7 +169,9 @@ function buildGate() {
     }
   };
 
+  let pending = false;
   const doLogin = async () => {
+    if (pending) return;
     if (adminLockSeconds() > 0) {
       updateLockInfo();
       input.value = "";
@@ -184,21 +182,28 @@ function buildGate() {
       error.textContent = "Sichere Verbindung erforderlich (HTTPS), um das Passwort zu prüfen.";
       return;
     }
+    pending = true;
     submit.disabled = true;
     submit.textContent = "Prüfe …";
-    const ok = await verifyPassword(String(input.value || ""));
-    if (ok) {
-      try {
-        localStorage.removeItem(FAILS_KEY);
+    try {
+      if (await verifyPassword(String(input.value || ""))) {
         localStorage.setItem(
           SESSION_KEY,
           JSON.stringify({ active: Date.now(), until: Date.now() + SESSION_HOURS * 60 * 60 * 1000 })
         );
-      } catch {
-        // ignore
+        localStorage.removeItem(FAILS_KEY);
+        unlock();
+        return;
       }
-      unlock();
+    } catch {
+      error.hidden = false;
+      error.textContent = "Anmeldung fehlgeschlagen. Bitte Browserspeicher zulassen und erneut versuchen.";
       return;
+    } finally {
+      pending = false;
+      input.value = "";
+      submit.textContent = "Zugang freigeben";
+      updateLockInfo();
     }
     recordFail();
     input.value = "";
@@ -209,9 +214,7 @@ function buildGate() {
       left > 0 && left < MAX_FAILS
         ? `Passwort falsch (${left} Versuch${left === 1 ? "" : "e"} übrig, danach Sperre).\nكلمة السر خاطئة (${left} محاولات متبقية).`
         : "Passwort falsch.\nكلمة السر خاطئة.";
-    submit.textContent = "Zugang freigeben";
     updateLockInfo();
-    if (adminLockSeconds() === 0) submit.disabled = false;
   };
 
   submit.addEventListener("click", doLogin);
@@ -222,7 +225,10 @@ function buildGate() {
     }
   });
 
-  return { show: () => { updateLockInfo(); gateEl.hidden = false; input.focus(); }, hide: () => { gateEl.hidden = true; } };
+  setInterval(() => {
+    if (!overlay.hidden && !pending && !lockInfo.hidden) updateLockInfo();
+  }, 1000);
+  return { show: () => { updateLockInfo(); overlay.hidden = false; input.focus(); }, hide: () => { error.hidden = true; input.value = ""; overlay.hidden = true; } };
 }
 
 /* ---------- Sperren / Freigeben ---------- */
@@ -240,13 +246,10 @@ function unlock() {
 
 /* ---------- Start ---------- */
 
-if (!isAdmin()) {
-  lockGate();
-} else {
-  // Session bei Nutzung verlängern (wie im Admin-Bereich)
-  window.addEventListener("pointerdown", touchSession, { passive: true });
-  window.addEventListener("keydown", touchSession, { passive: true });
-}
+if (isAdmin()) unlock();
+else lockGate();
+window.addEventListener("pointerdown", touchSession, { passive: true });
+window.addEventListener("keydown", touchSession, { passive: true });
 
 // Regelmäßig prüfen: Session abgelaufen (12 h / 60 min Untätigkeit) → wieder sperren
 setInterval(() => {
