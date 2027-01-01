@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict';
+﻿import assert from 'node:assert/strict';
 import { calcInvoice, parsePriceToCents, fmtEuro, nextInvoiceNumber, invoiceFileName, effectiveStatus } from '../core.js';
 import { parseFreeText, germanNumberWord, normalizeDigits } from '../parser.js';
 import { SEED } from '../seed.js';
@@ -47,7 +47,15 @@ t('Nächste freie Nummer', () => {
 });
 t('Dateiname wie bisherige Ablage', () => {
   const f = invoiceFileName({ date: '2026-12-01', docType: 'rechnung', number: '61/2026', customerName: 'Max Mustermann', serviceTitle: '5 Küchenblenden ausgebessert', status: 'bezahlt', vatMode: 'klein', items: [{ qty: 1, unitPriceCents: 45000 }], payments: [{ amountCents: 45000 }] });
-  assert.match(f, /^261201_61_2026_Rechnung_Max_Mustermann_5_Kuechenblenden_ausgebessert_bezahlt\.pdf$/);
+  assert.match(f, /^261201_61_2026_Rechnung_Max_Mustermann_5_Küchenblenden_ausgebessert_bezahlt\.pdf$/);
+});
+t('Dateiname mit Umlaut und Plus (Beispiel Auftrag)', () => {
+  const f = invoiceFileName({ date: '2026-12-17', docType: 'rechnung', number: '63/2026', customerName: 'Bertold Höcker', serviceTitle: 'Fehlersuche + Reparatur Wasserschaden', status: 'offen', vatMode: 'klein', items: [{ qty: 1, unitPriceCents: 45000 }] });
+  assert.equal(f, '261217_63_2026_Rechnung_Bertold_Höcker_Fehlersuche+Reparatur_Wasserschaden_unbezahlt.pdf');
+});
+t('Dateiname ohne Projekt nutzt erste Position', () => {
+  const f = invoiceFileName({ date: '2026-12-17', docType: 'rechnung', number: '63/2026', customerName: 'Bertold Höcker', serviceTitle: '', status: 'offen', vatMode: 'klein', items: [{ description: 'Fehlersuche + Reparatur Wasserschaden', qty: 1, unitPriceCents: 45000 }] });
+  assert.equal(f, '261217_63_2026_Rechnung_Bertold_Höcker_Fehlersuche+Reparatur_Wasserschaden_unbezahlt.pdf');
 });
 t('Status: teilbezahlt / überfällig', () => {
   const inv = { vatMode: 'klein', dueDate: '2020-01-01', items: [{ qty: 1, unitPriceCents: 10000 }], payments: [] };

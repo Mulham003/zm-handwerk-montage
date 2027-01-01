@@ -251,20 +251,25 @@ function renderPreview(calcArg, stArg) {
   const st = stArg || effectiveStatus(draft, calc);
   const label = DOC_LABELS[draft.docType] || DOC_LABELS.rechnung;
   const co = state.company;
-  const metaRow = (k, v) => v ? `<tr><td class="k">${k}</td><td><b>${esc(v)}</b></td></tr>` : '';
-  const statusText = st === 'bezahlt' ? 'Bezahlt' : st === 'teilbezahlt' ? 'teilbezahlt' : st === 'ueberfaellig' ? 'überfällig' : st === 'entwurf' ? 'Entwurf' : 'unbezahlt';
-  const statusColor = st === 'bezahlt' ? 'var(--green)' : st === 'teilbezahlt' ? 'var(--orange)' : st === 'entwurf' ? 'var(--gray)' : 'var(--red)';
-  const posRows = calc.lines.map((l, i) => `<tr><td>${String(i + 1).padStart(2, '0')}</td><td>${esc(l.description || '—')}${l.note ? `<br><small style="color:var(--gray)">${esc(l.note)}</small>` : ''}</td><td style="color:var(--gray)">${esc((l.qty) + ' ' + (l.unit || ''))}</td><td class="r">${fmtEuro(draft.docType === 'storno' ? -l.lineNetCents : l.lineNetCents)}</td></tr>`).join('') || '<tr><td colspan="4" style="color:var(--gray)">Keine Positionen</td></tr>';
+  const metaRow = (k, v) => v ? `<tr><td class="k">${k}</td><td class="v">${esc(v)}</td></tr>` : '';
+  const statusText = st === 'bezahlt' ? 'Bezahlt' : st === 'teilbezahlt' ? 'teilbezahlt' : st === 'ueberfaellig' ? 'Überfällig' : st === 'entwurf' ? 'Entwurf' : 'unbezahlt';
+  const statusColor = st === 'bezahlt' ? '#00a933' : st === 'teilbezahlt' ? '#d97706' : st === 'entwurf' ? '#66727e' : '#c9211e';
+  const posRows = calc.lines.map((l, i) => `<tr><td>${String(i + 1).padStart(2, '0')}</td><td>${esc(l.description || '-')}${l.note ? `<br><small class="note">${esc(l.note)}</small>` : ''}</td><td class="qty">${esc((l.qty) + ' ' + (l.unit || ''))}</td><td class="r">${fmtEuro(draft.docType === 'storno' ? -l.lineNetCents : l.lineNetCents)}</td></tr>`).join('') || '<tr><td></td><td class="qty">- keine Positionen -</td><td></td><td></td></tr>';
+  const vatRow = draft.vatMode === 'klein'
+    ? `<div class="r"><span class="k">Umsatzsteuer</span><b>0 %</b></div>`
+    : `<div class="r"><span class="k">Umsatzsteuer ${calc.rate} %</span><b>${fmtEuro(calc.vatCents)}</b></div>`;
   const sumRows = [
-    `<div class="r"><span style="color:var(--gray)">Zwischensumme</span><b>${fmtEuro(draft.docType === 'storno' ? -calc.subtotalNetCents : calc.subtotalNetCents)}</b></div>`,
-    calc.discountCents ? `<div class="r"><span style="color:var(--gray)">Rabatt</span><b>− ${fmtEuro(calc.discountCents)}</b></div>` : '',
-    `<div class="r"><span style="color:var(--gray)">Umsatzsteuer</span><b>${fmtEuro(calc.vatCents)}</b></div>`,
+    `<div class="r"><span class="k">Zwischensumme</span><b>${fmtEuro(draft.docType === 'storno' ? -calc.subtotalNetCents : calc.subtotalNetCents)}</b></div>`,
+    calc.discountCents ? `<div class="r"><span class="k">Rabatt</span><b>${fmtEuro(-calc.discountCents)}</b></div>` : '',
+    vatRow,
     `<div class="r grand"><span>GESAMTBETRAG</span><span>${fmtEuro(calc.grossCents)}</span></div>`,
-    ...((draft.payments || []).map((p) => `<div class="r"><span style="color:var(--gray)">bezahlt:</span><b style="color:var(--green)">− ${fmtEuro(p.amountCents)}</b></div>`)),
-    calc.alreadyInvoicedCents ? `<div class="r"><span style="color:var(--gray)">bereits abgerechnet:</span><b style="color:var(--green)">− ${fmtEuro(calc.alreadyInvoicedCents)}</b></div>` : '',
+    ...((draft.payments || []).map((p) => `<div class="r"><span class="k">bezahlt:</span><b style="color:#00a933">${fmtEuro(-Number(p.amountCents || 0))}</b></div>`)),
+    calc.alreadyInvoicedCents ? `<div class="r"><span class="k">bereits abgerechnet:</span><b style="color:#00a933">${fmtEuro(-calc.alreadyInvoicedCents)}</b></div>` : '',
     (calc.paidCents || calc.alreadyInvoicedCents) ? `<div class="r grand"><span>RESTBETRAG</span><span>${fmtEuro(calc.remainingCents)}</span></div>` : '',
   ].join('');
   const jobSame = !draft.jobAddress || draft.jobAddress === draft.customerAddress;
+  const greet = draft.customerName ? `Sehr geehrte/r ${String(draft.customerName).trim()},` : 'Sehr geehrte Damen und Herren,';
+  const addrArr = String(co.address || '').split('\n').map((x) => x.trim()).filter(Boolean);
   const brandHtml = co.logo
     ? `<img class="brand-logo" src="${esc(co.logo)}" alt="Logo">`
     : `${esc((co.name || 'ZAKARIA MAAT').toUpperCase())}<small>${esc((co.brand || '').toUpperCase())}</small>`;
@@ -272,24 +277,33 @@ function renderPreview(calcArg, stArg) {
     <div class="ph"><div class="brand">${brandHtml}</div>
     <div class="doctitle">${esc(label.title)}${draft.number ? `<small>${esc(label.nrLabel)} ${esc(draft.number)}</small>` : ''}</div></div>
     <hr class="head">
-    <div class="contact"><span>${esc(co.phone)}</span><span>${esc(co.email)}</span><span style="color:var(--link)">${esc(co.website)}</span></div>
-    <div style="font-size:11px;color:var(--gray);margin-top:14px">${esc(co.name)} · ${esc((co.address || '').replace(/\n/g, ' · '))}</div>
-    <div class="addrmeta"><div>${esc(draft.customerName)}<br>${esc(draft.customerAddress).replace(/\n/g, '<br>')}</div>
-    <table class="metaTable">${metaRow('Rechnungsdatum', fmtDate(draft.date))}${metaRow('Leistungsdatum', fmtDate(draft.serviceDate))}${metaRow('Steuernummer', co.taxNumber)}${metaRow('Zahlbar bis', fmtDate(draft.dueDate))}
-    <tr><td class="k">Bezahlung:</td><td><b style="color:${statusColor}">${statusText}</b></td></tr></table></div>
-    <div class="joblabel">AUFTRAGSADRESSE / LEISTUNGSORT ${jobSame ? '<span style="color:var(--ink);font-weight:normal">entspricht Rechnungsadresse</span>' : ''}</div>
-    ${jobSame ? '' : `<div style="font-size:11px;margin-top:4px">${esc(draft.jobAddress).replace(/\n/g, '<br>')}</div>`}
+    <div class="contact"><span>${esc(co.phone)}</span><span>${esc(co.email)}</span><span class="weblink">${esc(co.website)}</span></div>
+    <div class="sender"><span class="k">${esc(co.name)} · </span>${addrArr[0] ? `<span class="street">${esc(addrArr[0])}</span>` : ''}${addrArr.length > 1 ? `<span class="k"> · ${esc(addrArr.slice(1).join(' · '))}</span>` : ''}</div>
+    <div class="addrmeta"><div class="cust">${[draft.customerName, ...String(draft.customerAddress || '').split('\n')].filter((x) => x && x.trim()).map(esc).join('<br>')}</div>
+    <table class="metaTable">${metaRow('Rechnungsdatum', draft.date ? fmtDate(draft.date) : '')}${metaRow('Leistungsdatum', draft.serviceDate ? fmtDate(draft.serviceDate) : '')}${metaRow('Zahlbar bis', draft.dueDate ? fmtDate(draft.dueDate) : '')}${metaRow('Steuernummer', co.taxNumber)}
+    <tr><td class="k" style="color:#000!important">Bezahlung:</td><td class="v"><b style="color:${statusColor}">${statusText}</b></td></tr></table></div>
+    <div class="joblabel">AUFTRAGSADRESSE / LEISTUNGSORT ${jobSame ? '<span class="jobsame">entspricht Rechnungsadresse</span>' : ''}</div>
+    ${jobSame ? '' : `<div class="jobaddr">${esc(draft.jobAddress).replace(/\n/g, '<br>')}</div>`}
     ${draft.serviceTitle ? `<div class="jobtitle">${esc(draft.serviceTitle)}</div>` : ''}
-    ${draft.intro ? `<div style="font-size:11px">${esc(draft.intro)}</div>` : ''}
-    <table class="pos"><thead><tr><th>POS.</th><th>LEISTUNG</th><th>MENGE</th><th style="text-align:right">BETRAG in €</th></tr></thead><tbody>${posRows}</tbody></table>
-    ${draft.notes ? `<div style="color:var(--link);font-size:10.5px;margin-top:10px">${esc(draft.notes)}</div>` : ''}
-    <div style="display:flex;justify-content:space-between;margin-top:16px">
-      <div style="font-size:11px;color:var(--gray);max-width:250px">${draft.vatMode === 'klein' ? '<b>Hinweis:</b> Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.' : ''}</div>
+    <div class="greet">${esc(greet)}</div>
+    ${draft.intro ? `<div class="introline">${esc(draft.intro)}</div>` : ''}
+    <table class="pos"><colgroup><col style="width:6.8%"><col style="width:49.5%"><col style="width:25.4%"><col style="width:18.3%"></colgroup><thead><tr><th>POS.</th><th>LEISTUNG</th><th>MENGE</th><th class="r">BETRAG in €</th></tr></thead><tbody>${posRows}</tbody></table>
+    <div class="sumband">
+      <div class="hintcol">${draft.vatMode === 'klein' ? '<b>Hinweis:</b> Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.' : ''}${draft.vatMode === 'klein' && draft.notes ? '<br>' : ''}${draft.notes ? `<span class="notes">${esc(draft.notes)}</span>` : ''}</div>
       <div class="sumbox">${sumRows}</div></div>
-    ${draft.showPaymentInfo !== false && co.iban ? `<div style="margin-top:20px;font-size:10px;color:#766e69"><b style="color:var(--link)">ZAHLUNGSINFORMATION</b><br>Kontoinhaber: ${esc(co.name)} · IBAN: ${esc(co.iban)}<br>BIC: ${esc(co.bic || '')} &nbsp; Verwendungszweck: <b>${esc(draft.number || '')}</b></div>` : ''}
-    <div style="font-size:11px;margin-top:34px">${esc(co.closing || DEFAULT_CLOSING).replace(/\n/g, '<br>')}<br>${esc(co.name)}</div>
-    <div class="foot"><div><b>HANDWERKERADRESSE</b><br>${esc(co.name)}<br>${esc(co.address).replace(/\n/g, '<br>')}</div><div><b>KONTAKT</b><br>${esc(co.phone)}<br>${esc(co.email)}</div><div><b>WEB</b><br><span style="color:var(--link)">${esc(co.website)}</span></div></div>`;
+    ${draft.showPaymentInfo !== false && co.iban ? `<div class="paywrap"><div class="payinfo"><b class="pl">ZAHLUNGSINFORMATION</b><br>Kontoinhaber: ${esc(co.name)} &nbsp;?&nbsp; IBAN: ${esc(co.iban)}<br><b>BIC: ${esc(co.bic || '')}</b> &nbsp; <b>Verwendungszweck: ${esc(draft.number || '')}</b></div><div class="qrbox"><img src="assets/qr-website.png" alt="QR"><div class="qrlabels"><span>WEBSITE</span><span>?FFNEN</span></div></div></div>` : ''}
+    <div class="closing">${esc(co.closing || DEFAULT_CLOSING).replace(/\n/g, '<br>')}<br>${esc(co.name)}</div>
+    <div class="foot"><div class="fc1"><b>HANDWERKERADRESSE</b><br>${esc(co.name)}<br>${addrArr[0] ? `<span class="street">${esc(addrArr[0])}</span>` : ''}${addrArr.length > 1 ? `<span class="k"> · ${esc(addrArr.slice(1).join(' '))}</span>` : ''}</div><div class="fc2"><b>KONTAKT</b><br>${esc(co.phone)}<br>${esc(co.email)}</div><div class="fc3"><b>WEBSEITE</b><br><span class="weblink">${esc(co.website)}</span></div></div>`;
+  fitPreview();
 }
+function fitPreview() {
+  const wrap = document.querySelector('.preview-wrap'); const page = $('#preview');
+  if (!wrap || !page) return;
+  const avail = wrap.clientWidth - 20;
+  const scale = avail > 80 ? Math.min(1, avail / 794) : 1;
+  page.style.zoom = scale < 1 ? String(Math.round(scale * 1000) / 1000) : '';
+}
+window.addEventListener('resize', fitPreview);
 function syncDraftFromFormSilent() {
   // Wie syncDraftFromForm, aber ohne Seiteneffekte (fuer Preview aus renderPreview heraus)
   const prevNumber = draft.number;

@@ -81,28 +81,62 @@ table.items input,table.items select{padding:7px;font-size:14px}
 .totals .green{color:var(--green)!important}
 .payline{display:flex;justify-content:space-between;gap:8px;background:#f4f7f9;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:14px}
 .preview-wrap{background:#dfe5ea;border-radius:var(--radius);padding:10px;overflow:auto}
-.a4{background:#fff;width:794px;max-width:100%;min-height:1120px;margin:0 auto;padding:44px 48px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-family:Arial,sans-serif;color:var(--ink)}
+.a4{background:#fff;width:794px;max-width:none;flex:0 0 auto;min-height:1123px;margin:0 auto;padding:53px 57px 62px 76px;box-shadow:0 4px 18px rgba(0,0,0,.2);font-family:Arial,Helvetica,sans-serif;color:var(--doc-ink,#1d2733);font-size:13.3px;line-height:1.35}
 .a4 .ph{display:flex;justify-content:space-between;align-items:flex-start}
-.a4 .brand{font-weight:800;font-size:22px;color:var(--ink);line-height:1.1}
-.a4 .brand small{display:block;font-size:11px;color:var(--gray);letter-spacing:.06em}
-.a4 .doctitle{text-align:right;font-weight:800;font-size:22px}
-.a4 .doctitle small{display:block;font-size:11px;color:var(--blue)}
-.a4 hr.head{border:none;border-top:2px solid var(--ink);margin:10px 0 6px}
-.a4 .contact{display:flex;gap:22px;font-size:9.5px;color:var(--gray)}
-.a4 .addrmeta{display:flex;justify-content:space-between;margin-top:16px;font-size:11px}
-.a4 .metaTable{font-size:11px}.a4 .metaTable td{padding:1px 0}.a4 .metaTable .k{color:var(--gray);padding-right:16px}
-.a4 .joblabel{font-weight:bold;color:var(--blue);font-size:11px;margin-top:20px}
-.a4 .jobtitle{font-weight:bold;font-size:16px;margin:18px 0 8px}
-.a4 table.pos{width:100%;border-collapse:collapse;font-size:11px;margin-top:14px}
-.a4 table.pos th{color:var(--blue);text-align:left;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line);padding:6px 4px}
-.a4 table.pos td{border-bottom:1px solid var(--line);padding:7px 4px;vertical-align:top}
-.a4 table.pos .r{text-align:right;font-weight:bold}
-.a4 .foot{border-top:1px solid var(--line);margin-top:34px;padding-top:8px;display:flex;gap:26px;font-size:9px;color:var(--gray)}
-.a4 .foot b{color:var(--blue)}
-.a4 .sumrow{display:flex;justify-content:flex-end}
-.a4 .sumbox{width:230px;font-size:11px}
-.a4 .sumbox .r{display:flex;justify-content:space-between;padding:2px 0}
-.a4 .sumbox .grand{border-top:2px solid var(--ink);font-weight:bold;font-size:12px}
+.a4 .brand{font-weight:700;font-size:22px;color:var(--doc-ink,#1d2733);line-height:1.15}
+.a4 .brand small{display:block;font-size:13.3px;color:#66727e;font-weight:700;margin-top:1px}
+.a4 .doctitle{text-align:right;font-weight:700;font-size:33.3px;line-height:1.1;letter-spacing:.01em}
+.a4 .doctitle small{display:block;font-size:13.3px;color:var(--doc-accent,#213a52);margin-top:4px}
+.a4 hr.head{border:none;border-top:2px solid var(--doc-ink,#1d2733);margin:14px 0 0}
+.a4 .contact{display:flex;font-size:12px;color:#66727e;margin-top:7px}
+.a4 .contact span{flex:1}
+.a4 .contact span:nth-child(2){text-align:left}
+.a4 .contact .weblink{text-decoration:underline;color:#66727e}
+.a4 .sender{font-size:10.7px;margin-top:28px;color:#66727e}
+.a4 .sender .street{color:#000}
+.a4 .addrmeta{display:flex;justify-content:space-between;margin-top:14px;font-size:14.7px}
+.a4 .cust{line-height:1.46;color:var(--doc-ink,#1d2733);width:357px;max-width:357px}
+.a4 .metaTable{font-size:13.3px;border-collapse:collapse;width:280px;min-width:280px;align-self:flex-start}
+.a4 .metaTable td{padding:4px 0;white-space:nowrap}
+.a4 .metaTable .k{color:#66727e;text-align:left;padding-right:26px}
+.a4 .metaTable .v{text-align:right;font-weight:700;color:var(--doc-ink,#1d2733)}
+.a4 .metaTable tr:last-child .k{color:#000!important;padding-top:12px}
+.a4 .metaTable tr:nth-last-child(2) td{padding-bottom:16px}
+.a4 .joblabel{font-weight:700;color:var(--doc-accent,#213a52);font-size:13.3px;margin-top:32px}
+.a4 .joblabel .jobsame{color:var(--doc-ink,#1d2733);font-weight:400;font-size:14px;margin-left:2px}
+.a4 .jobaddr{font-size:14px;margin-top:8px}
+.a4 .jobtitle{font-weight:700;font-size:18.7px;margin:18px 0 6px;line-height:1.3}
+.a4 .greet{font-size:14.7px;margin-top:18px}
+.a4 .introline{font-size:14.7px;margin-top:2px}
+.a4 table.pos{width:calc(100% + 10px);margin-left:-5px;border-collapse:collapse;font-size:12px;margin-top:24px}
+.a4 table.pos th{color:var(--doc-accent,#213a52);text-align:left;border-top:1.5px solid var(--doc-ink,#1d2733);border-bottom:1px solid #c6ccd2;padding:6px 5px 7px;font-weight:700}
+.a4 table.pos td{border-bottom:1px solid #c6ccd2;padding:8px 5px;vertical-align:top}
+.a4 table.pos .r{text-align:right;font-weight:700}
+.a4 table.pos .qty{color:#66727e}
+.a4 table.pos .note{color:#66727e;font-size:10px}
+.a4 .sumband{display:flex;justify-content:space-between;margin-top:10px;font-size:12px}
+.a4 .hintcol{color:#66727e;max-width:300px;padding-left:0}
+.a4 .hintcol .notes{color:#66727e}
+.a4 .sumbox{width:212px;margin-right:5px}
+.a4 .sumbox .r{display:flex;justify-content:space-between;padding:2px 0;gap:8px}
+.a4 .sumbox .r .k{color:#66727e}
+.a4 .sumbox .grand{border-bottom:2px solid var(--doc-ink,#1d2733);font-weight:700;padding-bottom:4px;margin-bottom:3px}
+.a4 .paywrap{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.a4 .payinfo{font-size:12px;color:#766e69;margin-top:16px;margin-left:-5px;flex:1}
+.a4 .qrbox{text-align:right;margin-right:1px;flex:0 0 auto;margin-top:14px}
+.a4 .qrbox img{width:49px;height:49px;display:block;margin-left:auto}
+.a4 .qrbox .qrlabels{font-size:12px;font-weight:700;color:var(--doc-accent,#213a52);margin-top:3px;line-height:1.35}
+.a4 .qrbox .qrlabels span{display:block}
+.a4 .payinfo .pl{color:#2a6099;font-size:12px;letter-spacing:.02em}
+.a4 .closing{font-size:14.7px;margin-top:26px}
+.a4 .foot{border-top:1px solid #c6ccd2;margin-top:42px;padding-top:2px;display:flex;font-size:12px;line-height:1.42;color:#66727e;margin-left:-5px;margin-right:-5px}
+.a4 .foot b{color:var(--doc-accent,#213a52);font-size:13.3px;display:inline-block;padding:2px 0 3px}
+.a4 .foot .fc1{width:30.3%;padding-right:0}
+.a4 .foot .fc2{width:33.8%;padding-right:0;word-break:break-word;overflow-wrap:anywhere}
+.a4 .foot .fc3{width:35.9%}
+.a4 .foot .weblink{text-decoration:underline;color:#66727e}
+.a4 .foot .street{font-size:12px}
+.a4 .foot .k{font-size:12px}
 .hidden{display:none!important}
 small.hint{color:var(--gray);display:block;font-size:12px;margin-top:4px;font-weight:400;text-transform:none;letter-spacing:0}
 .provider{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:#fbfcfd}

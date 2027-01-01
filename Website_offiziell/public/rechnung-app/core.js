@@ -114,10 +114,15 @@ export function duplicateNumbers(invoices) {
   return [...new Set(dups)];
 }
 export function sanitizeFilePart(s) {
+  // Dateiname-tauglich, aber Umlaute und "+" bleiben erhalten (z. B. "Bertold_Höcker", "Fehlersuche+Reparatur").
   return String(s || '')
-    .replace(/[äöüÄÖÜß]/g, (c) => ({ ä: 'ae', ö: 'oe', ü: 'ue', Ä: 'Ae', Ö: 'Oe', Ü: 'Ue', ß: 'ss' }[c] || c))
-    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60);
+    .normalize('NFC')
+    .replace(/\s*\+\s*/g, '+')
+    .replace(/[^\p{L}\p{N}+_-]+/gu, '_')
+    .replace(/_+/g, '_')
+    .replace(/^[_-]+|[_-]+$/g, '')
+    .slice(0, 60)
+    .replace(/[_-]+$/g, '');
 }
 export function invoiceFileName(inv, calc) {
   const c = calc || calcInvoice(inv);
@@ -127,7 +132,8 @@ export function invoiceFileName(inv, calc) {
   const kind = (DOC_LABELS[inv.docType] || DOC_LABELS.rechnung).kind;
   const status = effectiveStatus(inv, c);
   const statusFile = status === 'bezahlt' ? 'bezahlt' : status === 'teilbezahlt' ? 'teilbezahlt' : status === 'offen' || status === 'ueberfaellig' ? 'unbezahlt' : 'entwurf';
-  const parts = [d, nr, kind, sanitizeFilePart(inv.customerName), sanitizeFilePart(inv.serviceTitle), statusFile].filter(Boolean);
+  const topicRaw = inv.serviceTitle || ((inv.items || []).find((i) => i && i.description) || {}).description || '';
+  const parts = [d, nr, kind, sanitizeFilePart(inv.customerName), sanitizeFilePart(topicRaw), statusFile].filter(Boolean);
   return parts.join('_').replace(/_+/g, '_') + '.pdf';
 }
 export function normalizeText(s) {
